@@ -6,6 +6,8 @@
 
 ## Maritime tools for agents (Mari8X)
 
+Everything Mari8X can do, including the app behind sign-in: https://mari8x.com/llms.txt
+
 Every tool is discoverable; access is tiered. "public" = free API key. "account" = Mari8X sign-in.
 
 ### Public tools (free API key)
