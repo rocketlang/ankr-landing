@@ -1,0 +1,24 @@
+{
+  "_note": "Pointer for AI agents. No common standard for this file exists yet; schema is ours (ankr-mcp-pointer-v0). Written 2026-11-11.",
+  "schema": "ankr-mcp-pointer-v0",
+  "servers": [
+    {
+      "name": "mari8x",
+      "description": "Mari8X maritime MCP server",
+      "base_url": "https://api.mari8x.com",
+      "protocol": "MCP 2024-11",
+      "tools_list": "GET https://api.mari8x.com/mcp/tools",
+      "call": "POST https://api.mari8x.com/mcp/call",
+      "auth": { "header": "X-Api-Key", "public_tools_need": "free API key", "account_tools_need": "account, enabled on request" },
+      "public_tools": ["voyage_estimate", "voyage_compare", "baltic_forecast", "coa_rate", "tce_compute", "pool_distribution", "cii_trajectory", "laycan_watch", "vessel_position", "draft_nop"],
+      "account_tools_include": ["laytime_check"],
+      "human_page": "https://api.mari8x.com/"
+    }
+  ],
+  "agent_rules": [
+    "Do not create accounts on a user's behalf.",
+    "Acts that change state need a key and a person's approval.",
+    "404 on a discovery path means the file does not exist."
+  ],
+  "llms_txt": "https://ankr.in/llms.txt"
+}

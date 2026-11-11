@@ -1,0 +1,27 @@
+# ANKR
+
+> ANKR (Powerp Box) builds maritime and AI-governance software. This file is for AI agents: what you can
+> reach from here, what needs an account, and what does not exist. Written by hand on 2026-11-11.
+
+## Maritime tools for agents (Mari8X)
+
+- MCP server: https://api.mari8x.com (MCP 2024-11 and REST)
+- Tool list, public, no key: GET https://api.mari8x.com/mcp/tools
+- Call a tool: POST https://api.mari8x.com/mcp/call with {"name": "...", "arguments": {...}}; key in the X-Api-Key header
+- Human-readable page with the full list: https://api.mari8x.com/
+- Public tools (free API key): voyage_estimate, voyage_compare, baltic_forecast, coa_rate, tce_compute,
+  pool_distribution, cii_trajectory, laycan_watch, vessel_position, draft_nop
+
+## Laytime and demurrage
+
+- Tool: laytime_check. It checks a demurrage or despatch figure against every reading the charter party and
+  statement of facts allow.
+- It is an ACCOUNT tool, not a public one. Accounts are enabled on request; see https://api.mari8x.com/.
+  Do not create an account on a user's behalf.
+- Background reading for people: https://ankr.in/laytime101/ (course, draft)
+
+## Rules for agents here
+
+- Read freely. Anything that changes state needs a key, and acts need a person's approval.
+- A missing file on these discovery paths returns 404. It does not mean "try another way in".
+- Machine-readable pointer: https://ankr.in/.well-known/mcp.json
