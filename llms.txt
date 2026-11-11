@@ -17,7 +17,7 @@ Every tool is discoverable; access is tiered. "public" = free API key. "account"
 - Call: POST https://api.mari8x.com/mcp/call {"name": "...", "arguments": {...}} with the key in X-Api-Key
 - Tools (10): baltic_forecast, cii_trajectory, coa_rate, draft_nop, laycan_watch, pool_distribution, tce_compute, vessel_position, voyage_compare, voyage_estimate
 
-### Account tools (Mari8X sign-in, 49)
+### Account tools (Mari8X sign-in, 53)
 
 - NOT callable on api.mari8x.com. Connector: https://mcp.ankr.in/mcp (remote MCP; sign in with a Mari8X login).
 - Accounts are enabled on request (hello@mari8x.com). Do not create an account on a user's behalf.
@@ -47,8 +47,10 @@ Every tool is discoverable; access is tiered. "public" = free API key. "account"
 - expiry_alerts: Expiry alerts
 - fda_disputes: FDA disputes
 - ffa_positions: FFA positions
+- fleet_hire_schedule: Fleet hire schedule
 - fleet_list: Fleet list
 - geofence_alerts: Geofence alerts
+- hire_payment_summary: Hire payment summary
 - imo_dcs_reports: IMO DCS reports
 - insurance_policies: Insurance policies
 - invoices: Invoices
@@ -60,6 +62,8 @@ Every tool is discoverable; access is tiered. "public" = free API key. "account"
 - my_vessels: My vessels
 - my_voyages: My voyages
 - noon_reports: Noon reports
+- off_hire_events: Off-hire events
+- off_hire_summary: Off-hire summary
 - port_lookup: Port lookup
 - port_tariffs: Port tariffs
 - pravesh_batches: Import batches
