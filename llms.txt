@@ -1,7 +1,8 @@
 # ANKR
 
 > ANKR (Powerp Box) builds maritime and AI-governance software. This file is for AI agents: what you can
-> reach from here, what needs an account, and what does not exist. Written by hand on 2026-11-11.
+> reach from here, what needs an account, and what does not exist. Written by hand on 2026-11-11
+> (corrected the same day: account tools are on the connector, not on api.mari8x.com).
 
 ## Maritime tools for agents (Mari8X)
 
@@ -16,8 +17,11 @@
 
 - Tool: laytime_check. It checks a demurrage or despatch figure against every reading the charter party and
   statement of facts allow.
-- It is an ACCOUNT tool, not a public one. Accounts are enabled on request; see https://api.mari8x.com/.
-  Do not create an account on a user's behalf.
+- It is an ACCOUNT tool, not a public one, and it is NOT called on api.mari8x.com. It lives on the sign-in
+  connector: https://mcp.ankr.in/mcp (remote MCP; sign in with a Mari8X login). Accounts are enabled on request
+  (hello@mari8x.com). Do not create an account on a user's behalf.
+- The same connector carries the other account tools (the caller's own voyages, port calls, records); the list
+  with descriptions is on https://api.mari8x.com/.
 - Background reading for people: https://ankr.in/laytime101/ (course, draft)
 
 ## Rules for agents here
