@@ -21,7 +21,7 @@ Every tool is discoverable; access is tiered. "public" = free API key. "account"
 - Accounts are enabled on request (hello@mari8x.com). Do not create an account on a user's behalf.
 - Names, descriptions and "needs" for all of them: GET https://api.mari8x.com/mcp/tools (field account_tools).
 - Input schemas are published only for pure calculations that read no stored data:
-  (none)
+  laytime_check, voyage_estimate
 
 - bills_of_lading: Bills of lading
 - bunker_stems: Bunker stems
@@ -79,7 +79,7 @@ Check which server you are calling before you build the arguments.
 ## Laytime and demurrage
 
 - Tool: laytime_check (account tool, connector https://mcp.ankr.in/mcp). Checks a demurrage or despatch figure against every reading a charter party and statement of facts allow.
-- Input schema public: no (behind sign-in)
+- Input schema public: yes (pure calculation, reads no stored data)
 - Background reading for people: https://ankr.in/laytime101/ (course, draft)
 
 ## Rules for agents here

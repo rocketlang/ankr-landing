@@ -86,7 +86,10 @@
         "voyage_pnl",
         "voyage_port_calls"
       ],
-      "schemas_public_for": []
+      "schemas_public_for": [
+        "laytime_check",
+        "voyage_estimate"
+      ]
     }
   ],
   "same_name_different_tool": [
