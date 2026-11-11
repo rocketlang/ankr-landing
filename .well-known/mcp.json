@@ -1,48 +1,101 @@
 {
-  "_note": "Pointer for AI agents. No common standard for this file exists yet; schema is ours (ankr-mcp-pointer-v0). Written 2026-11-11. Corrected 2026-11-11: account tools are on mcp.ankr.in, not api.mari8x.com.",
-  "schema": "ankr-mcp-pointer-v0",
+  "_note": "Pointer for AI agents, compiled by agent-face from the servers' own listings. No common standard for this file exists yet; the schema is ours.",
+  "schema": "ankr-mcp-pointer-v1",
   "servers": [
     {
       "name": "mari8x",
-      "description": "Mari8X maritime MCP server",
+      "description": "Mari8X maritime MCP server, public tools",
       "base_url": "https://api.mari8x.com",
       "protocol": "MCP 2024-11",
       "tools_list": "GET https://api.mari8x.com/mcp/tools",
       "call": "POST https://api.mari8x.com/mcp/call",
+      "needs": "public",
       "auth": {
         "header": "X-Api-Key",
-        "public_tools_need": "free API key"
+        "get_key": "POST https://api.mari8x.com/key"
       },
-      "public_tools": [
-        "voyage_estimate",
-        "voyage_compare",
+      "tools": [
         "baltic_forecast",
-        "coa_rate",
-        "tce_compute",
-        "pool_distribution",
         "cii_trajectory",
+        "coa_rate",
+        "draft_nop",
         "laycan_watch",
+        "pool_distribution",
+        "tce_compute",
         "vessel_position",
-        "draft_nop"
-      ],
-      "human_page": "https://api.mari8x.com/",
-      "note": "Public tools only. Account tools (including laytime_check) are not callable here; see the mari8x-account server."
+        "voyage_compare",
+        "voyage_estimate"
+      ]
     },
     {
       "name": "mari8x-account",
-      "description": "Mari8X account connector: the caller's own records, and calculations such as laytime_check",
+      "description": "Mari8X account connector: the caller's own records, and calculations",
       "url": "https://mcp.ankr.in/mcp",
       "protocol": "remote MCP with sign-in",
+      "needs": "account",
       "auth": "Mari8X login (accounts enabled on request: hello@mari8x.com)",
-      "tools_include": [
-        "laytime_check"
+      "listed_at": "GET https://api.mari8x.com/mcp/tools (account_tools)",
+      "tools": [
+        "bills_of_lading",
+        "bunker_stems",
+        "carbon_credits",
+        "cargo_enquiries",
+        "cargoes",
+        "charter_parties",
+        "charters",
+        "claims",
+        "coa_nominations",
+        "compliance_items",
+        "contracts_of_affreightment",
+        "counterparty_risks",
+        "crew_assignments",
+        "customs_declarations",
+        "delay_alerts",
+        "delivery_orders",
+        "disbursement_accounts",
+        "esg_reports",
+        "ets_allowances",
+        "expiry_alerts",
+        "fda_disputes",
+        "ffa_positions",
+        "fleet_list",
+        "geofence_alerts",
+        "imo_dcs_reports",
+        "insurance_policies",
+        "invoices",
+        "latest_voyage_pnl_for_vessel",
+        "laytime_calculations",
+        "laytime_check",
+        "letters_of_credit",
+        "market_rate_summary",
+        "my_vessels",
+        "my_voyages",
+        "noon_reports",
+        "port_lookup",
+        "port_tariffs",
+        "pravesh_batches",
+        "pravesh_dry_run",
+        "pravesh_stage",
+        "preferred_vendors",
+        "sanction_screenings",
+        "statement_of_facts",
+        "time_charters",
+        "vessel_certificates",
+        "vessel_emissions",
+        "voyage_estimate",
+        "voyage_pnl",
+        "voyage_port_calls"
       ],
-      "human_page": "https://api.mari8x.com/"
+      "schemas_public_for": []
     }
   ],
+  "same_name_different_tool": [
+    "voyage_estimate"
+  ],
   "agent_rules": [
+    "Every tool is discoverable; access is tiered (public = free key, account = sign-in).",
     "Do not create accounts on a user's behalf.",
-    "Acts that change state need a key and a person's approval.",
+    "Acts that change state need a key or a sign-in, and a person's approval.",
     "404 on a discovery path means the file does not exist."
   ],
   "llms_txt": "https://ankr.in/llms.txt"

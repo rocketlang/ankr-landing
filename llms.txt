@@ -1,31 +1,89 @@
 # ANKR
 
 > ANKR (Powerp Box) builds maritime and AI-governance software. This file is for AI agents: what you can
-> reach from here, what needs an account, and what does not exist. Written by hand on 2026-11-11
-> (corrected the same day: account tools are on the connector, not on api.mari8x.com).
+> reach from here, what each thing needs, and what does not exist. It is compiled from the tool servers' own
+> listings by agent-face (never written by hand); a tool missing here is missing there too.
 
 ## Maritime tools for agents (Mari8X)
 
-- MCP server: https://api.mari8x.com (MCP 2024-11 and REST)
-- Tool list, public, no key: GET https://api.mari8x.com/mcp/tools
-- Call a tool: POST https://api.mari8x.com/mcp/call with {"name": "...", "arguments": {...}}; key in the X-Api-Key header
-- Human-readable page with the full list: https://api.mari8x.com/
-- Public tools (free API key): voyage_estimate, voyage_compare, baltic_forecast, coa_rate, tce_compute,
-  pool_distribution, cii_trajectory, laycan_watch, vessel_position, draft_nop
+Every tool is discoverable; access is tiered. "public" = free API key. "account" = Mari8X sign-in.
+
+### Public tools (free API key)
+
+- Server: https://api.mari8x.com (MCP 2024-11 and REST)
+- List with input schemas, no key needed: GET https://api.mari8x.com/mcp/tools
+- Call: POST https://api.mari8x.com/mcp/call {"name": "...", "arguments": {...}} with the key in X-Api-Key
+- Tools (10): baltic_forecast, cii_trajectory, coa_rate, draft_nop, laycan_watch, pool_distribution, tce_compute, vessel_position, voyage_compare, voyage_estimate
+
+### Account tools (Mari8X sign-in, 49)
+
+- NOT callable on api.mari8x.com. Connector: https://mcp.ankr.in/mcp (remote MCP; sign in with a Mari8X login).
+- Accounts are enabled on request (hello@mari8x.com). Do not create an account on a user's behalf.
+- Names, descriptions and "needs" for all of them: GET https://api.mari8x.com/mcp/tools (field account_tools).
+- Input schemas are published only for pure calculations that read no stored data:
+  (none)
+
+- bills_of_lading: Bills of lading
+- bunker_stems: Bunker stems
+- carbon_credits: Carbon credits
+- cargo_enquiries: Cargo enquiries
+- cargoes: Cargoes
+- charter_parties: Charter parties
+- charters: Charters
+- claims: Claims
+- coa_nominations: COA nominations
+- compliance_items: Compliance items
+- contracts_of_affreightment: Contracts of affreightment
+- counterparty_risks: Counterparty risk scores
+- crew_assignments: Crew assignments
+- customs_declarations: Customs declarations
+- delay_alerts: Delay alerts
+- delivery_orders: Delivery orders
+- disbursement_accounts: Disbursement accounts
+- esg_reports: ESG reports
+- ets_allowances: EU ETS allowances
+- expiry_alerts: Expiry alerts
+- fda_disputes: FDA disputes
+- ffa_positions: FFA positions
+- fleet_list: Fleet list
+- geofence_alerts: Geofence alerts
+- imo_dcs_reports: IMO DCS reports
+- insurance_policies: Insurance policies
+- invoices: Invoices
+- latest_voyage_pnl_for_vessel: Latest voyage result for a vessel
+- laytime_calculations: Laytime calculations
+- laytime_check: Laytime check
+- letters_of_credit: Letters of credit
+- market_rate_summary: Market rate summary
+- my_vessels: My vessels
+- my_voyages: My voyages
+- noon_reports: Noon reports
+- port_lookup: Port lookup
+- port_tariffs: Port tariffs
+- pravesh_batches: Import batches
+- pravesh_dry_run: Import dry run
+- pravesh_stage: Stage an import for approval
+- preferred_vendors: Preferred vendors
+- sanction_screenings: Sanction screenings
+- statement_of_facts: Statement of facts
+- time_charters: Time charters
+- vessel_certificates: Vessel certificates
+- vessel_emissions: Vessel emissions
+- voyage_estimate: Voyage estimate
+- voyage_pnl: Voyage pnl
+- voyage_port_calls: Voyage port calls
+
+Same name on both servers, different tools with different inputs: voyage_estimate.
+Check which server you are calling before you build the arguments.
 
 ## Laytime and demurrage
 
-- Tool: laytime_check. It checks a demurrage or despatch figure against every reading the charter party and
-  statement of facts allow.
-- It is an ACCOUNT tool, not a public one, and it is NOT called on api.mari8x.com. It lives on the sign-in
-  connector: https://mcp.ankr.in/mcp (remote MCP; sign in with a Mari8X login). Accounts are enabled on request
-  (hello@mari8x.com). Do not create an account on a user's behalf.
-- The same connector carries the other account tools (the caller's own voyages, port calls, records); the list
-  with descriptions is on https://api.mari8x.com/.
+- Tool: laytime_check (account tool, connector https://mcp.ankr.in/mcp). Checks a demurrage or despatch figure against every reading a charter party and statement of facts allow.
+- Input schema public: no (behind sign-in)
 - Background reading for people: https://ankr.in/laytime101/ (course, draft)
 
 ## Rules for agents here
 
-- Read freely. Anything that changes state needs a key, and acts need a person's approval.
+- Read freely. Anything that changes state needs a key or a sign-in, and acts need a person's approval.
 - A missing file on these discovery paths returns 404. It does not mean "try another way in".
-- Machine-readable pointer: https://ankr.in/.well-known/mcp.json
+- Machine-readable form of this file: https://ankr.in/.well-known/mcp.json
