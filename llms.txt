@@ -10,6 +10,8 @@ Everything Mari8X can do, including the app behind sign-in: https://mari8x.com/l
 
 The Digital University (a cited tutor, free tier, no key): https://study8x.ankr.in/llms.txt
 
+Security checks and the xShield app (xShieldAI): https://xshieldai.com/llms.txt
+
 Every tool is discoverable; access is tiered. "public" = free API key. "account" = Mari8X sign-in.
 
 ### Public tools (free API key)
