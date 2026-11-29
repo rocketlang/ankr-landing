@@ -29,6 +29,9 @@ body { background: var(--paper); color: var(--ink); font: 15px/1.5 var(--body); 
 .eyebrow { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 h1 { font: 700 clamp(30px, 5vw, 44px)/1 var(--display); margin: 4px 0 0; text-wrap: balance; }
 .lede { max-width: 70ch; margin: 6px 0 0; color: var(--muted); }
+.film { margin: 14px 0 4px; } .film summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+.film video { display: block; width: 100%; max-width: 860px; margin-top: 10px; border-radius: 6px; background: #000; aspect-ratio: 16 / 9; }
+.film .note { max-width: 70ch; font-size: 13px; color: var(--muted); }
 .marks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .pill { font: 500 12px/1 var(--mono); padding: 6px 9px; border-radius: 999px; border: 1px solid var(--rule); color: var(--muted); }
 .pill.warn { border-color: var(--accent); color: var(--accent); }
@@ -72,6 +75,11 @@ canvas { width: 100%; height: auto; display: block; border-radius: 4px; border: 
     <p class="lede">Design a harbour, drive it with the tide, and watch the water answer: levels, currents, where it goes slack. Put one of the nine designed ships anywhere and read her under-keel clearance from the live water. The second sheet shows eddies shedding behind a breakwater head.</p>
     <div class="marks"><span class="pill warn">teaching-grade, synthetic basin</span><span class="pill warn">designed training ships, not real vessels</span><span class="pill">2D depth-averaged: no turbulence; that needs 3D CFD</span></div>
   </header>
+
+  <!--FILM--><details class="film" id="film"><summary>Watch the demo: two minutes, narrated</summary>
+    <video controls preload="none" playsinline src="port-basin-demo.mp4"><a href="port-basin-demo.mp4">Download the demo film (MP4)</a></video>
+    <p class="note">Recorded from this page by the Demo Officer on 29 Nov 2026; the voice is ankr-voice, and every spoken word was checked back against the script. Designed ships, synthetic basins.</p>
+  </details><!--/FILM-->
 
   <div class="tabs" role="tablist">
     <button role="tab" id="tab-basin" aria-selected="true" aria-controls="p-basin">Basin and tide</button>
@@ -393,6 +401,7 @@ canvas { width: 100%; height: auto; display: block; border-radius: 4px; border: 
   for (let k = 0; k < 2500; k++) PB.basin.step(B, dt, tideAt);
   shipAt = [45, 30]; draw(); readShip();
   if (location.hash === '#eddies') openTab('tab-eddy');
+  const film = document.getElementById('film'); if (film && film.tagName === 'DETAILS' && location.hash === '#film') film.open = true;
   requestAnimationFrame(tick);
 })();
 </script>
