@@ -84,6 +84,7 @@
         "sanction_screenings",
         "statement_of_facts",
         "time_charters",
+        "ukc_window",
         "vessel_certificates",
         "vessel_emissions",
         "voyage_estimate",
@@ -92,6 +93,7 @@
       ],
       "schemas_public_for": [
         "laytime_check",
+        "ukc_window",
         "voyage_estimate"
       ]
     }
