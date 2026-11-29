@@ -21,13 +21,13 @@ Every tool is discoverable; access is tiered. "public" = free API key. "account"
 - Call: POST https://api.mari8x.com/mcp/call {"name": "...", "arguments": {...}} with the key in X-Api-Key
 - Tools (10): baltic_forecast, cii_trajectory, coa_rate, draft_nop, laycan_watch, pool_distribution, tce_compute, vessel_position, voyage_compare, voyage_estimate
 
-### Account tools (Mari8X sign-in, 54)
+### Account tools (Mari8X sign-in, 55)
 
 - NOT callable on api.mari8x.com. Connector: https://mcp.ankr.in/mcp (remote MCP; sign in with a Mari8X login).
 - Accounts are enabled on request (hello@mari8x.com). Do not create an account on a user's behalf.
 - Names, descriptions and "needs" for all of them: GET https://api.mari8x.com/mcp/tools (field account_tools).
 - Input schemas are published only for pure calculations that read no stored data:
-  laytime_check, ukc_window, voyage_estimate
+  laytime_check, ship_basin, ukc_window, voyage_estimate
 
 - bills_of_lading: Bills of lading
 - bunker_stems: Bunker stems
@@ -75,6 +75,7 @@ Every tool is discoverable; access is tiered. "public" = free API key. "account"
 - pravesh_stage: Stage an import for approval
 - preferred_vendors: Preferred vendors
 - sanction_screenings: Sanction screenings
+- ship_basin: Designed ship in a channel
 - statement_of_facts: Statement of facts
 - time_charters: Time charters
 - ukc_window: Under-keel clearance and tidal window

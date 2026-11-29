@@ -82,6 +82,7 @@
         "pravesh_stage",
         "preferred_vendors",
         "sanction_screenings",
+        "ship_basin",
         "statement_of_facts",
         "time_charters",
         "ukc_window",
@@ -93,6 +94,7 @@
       ],
       "schemas_public_for": [
         "laytime_check",
+        "ship_basin",
         "ukc_window",
         "voyage_estimate"
       ]
