@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Port Basin Glossary</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a field notebook that climbs. A ladder of seven rungs across the top (Zero → Beyond); each card reads like a
+   notebook entry: the everyday picture in the margin voice, plain words, then the science under a fold with its proof. */
+:root {
+  --paper: #f6f4ef; --card: #fffdf8; --ink: #1d2328; --muted: #5d666d; --rule: #ddd8cc;
+  --sea: #1f5d78; --sea-soft: #dcebf1; --proof: #2f6b3f; --accent: #b4532a;
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #121619; --card: #1a2025; --ink: #e6e8e6; --muted: #9aa4aa; --rule: #2c353b;
+  --sea: #7cc0dc; --sea-soft: #1d3440; --proof: #7fca8f; --accent: #e7895a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #121619; --card: #1a2025; --ink: #e6e8e6; --muted: #9aa4aa; --rule: #2c353b;
+  --sea: #7cc0dc; --sea-soft: #1d3440; --proof: #7fca8f; --accent: #e7895a; color-scheme: dark }
+body { background: var(--paper); color: var(--ink); font: 16px/1.55 var(--body); }
+.wrap { max-width: 1160px; margin: 0 auto; padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 22px; }
+.eyebrow { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font: 700 clamp(32px, 5.5vw, 52px)/1.02 var(--display); margin: 6px 0 0; text-wrap: balance; }
+.lede { max-width: 66ch; margin: 8px 0 0; color: var(--muted); font-size: 17px; }
+.ladder { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+@media (max-width: 760px) { .ladder { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.rung { border: 1px solid var(--rule); background: var(--card); border-radius: 6px; padding: 10px; text-align: left; cursor: pointer; display: grid; gap: 2px; color: var(--ink); font: inherit; }
+.rung .n { font: 500 11px var(--mono); color: var(--muted); }
+.rung .t { font: 600 15px/1.2 var(--display); }
+.rung .s { font-size: 12.5px; color: var(--muted); }
+.rung[aria-pressed="true"] { border-color: var(--sea); background: var(--sea-soft); }
+.rung:focus-visible, .btn:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--sea); outline-offset: 2px; }
+.tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.tools input[type="search"] { font: inherit; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 6px; background: var(--card); color: var(--ink); min-width: 0; flex: 1 1 240px; max-width: 420px; }
+.btn { font: 600 14px var(--body); border: 1px solid var(--rule); background: var(--card); color: var(--ink); border-radius: 6px; padding: 7px 12px; cursor: pointer; }
+.count { font: 400 13px var(--mono); color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.card { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 16px 16px 14px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.card .lv { font: 500 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--sea); }
+.card h2 { font: 600 21px/1.15 var(--display); margin: 0; }
+.pic { margin: 0; font-style: italic; color: var(--muted); border-left: 3px solid var(--sea-soft); padding-left: 10px; }
+.plain { margin: 0; }
+details { border-top: 1px dashed var(--rule); padding-top: 8px; }
+summary { cursor: pointer; font: 600 13.5px var(--body); color: var(--sea); }
+.sci { margin: 8px 0 0; font-size: 15px; }
+.proof { margin: 8px 0 0; font: 400 12.5px/1.5 var(--mono); color: var(--proof); overflow-wrap: anywhere; }
+.proof span { color: var(--muted); }
+.demo { border-top: 1px dashed var(--rule); padding-top: 10px; display: grid; gap: 8px; }
+.demo label { font-size: 13.5px; color: var(--muted); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.demo input[type="range"] { accent-color: var(--sea); flex: 1 1 140px; }
+.demo .read { font: 600 15px var(--mono); color: var(--ink); }
+.demo svg { width: 100%; height: auto; max-width: 100%; }
+.demo svg text { font: 11px var(--mono); fill: var(--muted); }
+.foot { font-size: 13.5px; color: var(--muted); max-width: 84ch; }
+.foot a, .try { color: var(--sea); }
+.try { font: 600 13.5px var(--body); text-decoration: none; }
+.try:hover { text-decoration: underline; }
+.card.hit { border-color: var(--sea); box-shadow: 0 0 0 3px var(--sea-soft); }
+.empty { color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Port Basin 101 · zero to hero</div>
+    <h1>Every word, from the bathtub to the Kelvin wake</h1>
+    <p class="lede">For civil engineers, port designers, mariners, researchers and anyone curious about AI and water. Each idea comes in three layers: an everyday picture, plain words, and then the science, with the check that proves our model gets it right.</p>
+  </header>
+
+  <nav class="ladder" id="ladder" aria-label="Levels, from Zero to Beyond"></nav>
+
+  <div class="tools">
+    <input type="search" id="q" placeholder="Search: squat, tide, eddy, Kelvin…" aria-label="Search the glossary">
+    <button class="btn" type="button" id="all">Show every level</button>
+    <button class="btn" type="button" id="open">Open all the science</button>
+    <span class="count" id="count"></span>
+  </div>
+
+  <section class="grid" id="cards" aria-live="polite"></section>
+
+  <p class="foot">Every figure in a proof line is a word-for-word quote from the file named beside it, checked by a script before this page is built. The ships are designed training ships, the basins are invented, and the models are teaching-grade: they prove the arithmetic, never a real port. The Kelvin demo computes the wake angle from the water-wave dispersion relation (theory); the basin model's own wake run is in progress. To try the ideas live: <a href="./" target="_blank" rel="noopener">Port Basin</a>.</p>
+</div>
+
+<script>
+(function () {
+  const G = {
+ "about": "Port Basin 101 glossary, zero to hero. Three layers per idea: the everyday picture, plain words, the science. Every figure in a proof is a verbatim quote from the file named beside it, checked by build-glossary.mjs before the page is built (rule PB1-007).",
+ "levels": [
+  {
+   "id": "zero",
+   "name": "Zero",
+   "sub": "Water and ships"
+  },
+  {
+   "id": "deck",
+   "name": "On deck",
+   "sub": "A ship moving in water"
+  },
+  {
+   "id": "money",
+   "name": "Money",
+   "sub": "Tides, time and cost"
+  },
+  {
+   "id": "computer",
+   "name": "The computer's way",
+   "sub": "How a model moves water"
+  },
+  {
+   "id": "proof",
+   "name": "How we know",
+   "sub": "Checks with known answers"
+  },
+  {
+   "id": "hero",
+   "name": "Hero",
+   "sub": "Swirls and waves"
+  },
+  {
+   "id": "beyond",
+   "name": "Beyond",
+   "sub": "Bigger tools and honest labels"
+  }
+ ],
+ "terms": [
+  {
+   "id": "chart-datum",
+   "level": "zero",
+   "term": "Chart datum",
+   "picture": "The zero mark painted on a harbour wall, set low enough that the water rarely drops below it.",
+   "plain": "Charts measure every depth down from one agreed low-water level, and tide tables measure the tide up from the same level, so the two can simply be added.",
+   "science": "A low-water reference surface (for example lowest astronomical tide, or MLLW in the US). Depth available = charted depth + height of tide, provided both use the same datum; our engine refuses a sum across two different datums.",
+   "try": "basin"
+  },
+  {
+   "id": "draft",
+   "level": "zero",
+   "term": "Draft",
+   "picture": "How far a floating bottle sinks when you add water to it.",
+   "plain": "How deep the bottom of the ship sits below the water surface. More cargo, deeper draft.",
+   "science": "The vertical distance from the waterline to the keel. Read from the ship's hydrostatic table for a given displacement; fresh or dock water makes her sit a little deeper (fresh water allowance).",
+   "try": "basin"
+  },
+  {
+   "id": "ukc",
+   "level": "zero",
+   "term": "Under-keel clearance",
+   "picture": "The gap between the bottom of a boat and the riverbed under it.",
+   "plain": "How much water is left between the ship's bottom and the seabed. Too little and she touches.",
+   "science": "UKC = charted depth − siltation + tide − draft − squat − allowances. Bowditch writes the same relation as a minimum depth.",
+   "proof": {
+    "quote": "Minimum Depth = Ship's Draft – Height of Tide + Safety Margin + Squat.",
+    "source": "ukc-window/test/bowditch.test.ts"
+   },
+   "try": "basin"
+  },
+  {
+   "id": "block-coefficient",
+   "level": "zero",
+   "term": "Block coefficient",
+   "picture": "A shoebox against a canoe: the box fills its own outline, the canoe does not.",
+   "plain": "How full or fine a ship's underwater shape is. A bulk carrier is boxy, a fast ferry is slim.",
+   "science": "Cb = underwater volume ÷ (length × beam × draft). Fuller ships (higher Cb) squat more at the same speed."
+  },
+  {
+   "id": "tidal-window",
+   "level": "zero",
+   "term": "Tidal window",
+   "picture": "A door that opens only when the tide is high enough.",
+   "plain": "The hours when there is enough water for a deep ship to pass the shallowest point safely.",
+   "science": "The set of departure times for which the required clearance holds at every controlling point at the time she reaches it.",
+   "try": "basin"
+  },
+  {
+   "id": "squat",
+   "level": "deck",
+   "term": "Squat",
+   "picture": "Running a spoon fast just under the surface of a bowl of soup: the soup dips over it.",
+   "plain": "A moving ship sinks a little deeper than when she is still, and more in shallow water and at higher speed.",
+   "science": "Faster water under the hull has lower pressure (Bernoulli), so the ship sinks and trims. Barrass's rule of thumb estimates the maximum squat from Cb, blockage and speed.",
+   "proof": {
+    "quote": "blockage squat: S 0.07113, Cb 0.7849, 10 kn → 0.55458 m",
+    "source": "ukc-window/test/ships.test.ts"
+   },
+   "try": "basin"
+  },
+  {
+   "id": "blockage",
+   "level": "deck",
+   "term": "Blockage",
+   "picture": "Pushing your hand through water in a narrow bucket against an open pond.",
+   "plain": "How much of the channel's cross-section the ship fills. The tighter the squeeze, the faster water must rush past her.",
+   "science": "S = ship's midship section ÷ channel section. Barrass's formula with blockage: squat = Cb × S^0.81 × V^2.08 / 20 (metres, V in knots).",
+   "try": "basin"
+  },
+  {
+   "id": "barrass",
+   "level": "deck",
+   "term": "Barrass's formula",
+   "picture": "A sailor's rule of thumb written down and checked against many ships.",
+   "plain": "A quick way to estimate squat without a computer model. Good for planning, not a promise.",
+   "science": "An empirical fit from trials; it gives the maximum squat at bow or stern, which is not the same quantity as the mean sinkage a depth-averaged model gives."
+  },
+  {
+   "id": "return-flow",
+   "level": "deck",
+   "term": "Return flow and drawdown",
+   "picture": "Wading forward in a narrow pool: the water rushes backwards past you and the level drops a little.",
+   "plain": "Water pushed aside by a moving ship flows back past her, and the water level along the banks drops.",
+   "science": "Schijf's one-dimensional canal theory: continuity plus Bernoulli across the section gives the return flow and the drawdown. Our 2D model is compared with it as a bracket.",
+   "proof": {
+    "quote": "18 % high: a bracket, 1D theory against a 2D model",
+    "source": "ship-basin/bench/RESULTS.md"
+   }
+  },
+  {
+   "id": "bank-effect",
+   "level": "deck",
+   "term": "Bank effect",
+   "picture": "A car overtaking a truck on a narrow road feels pulled sideways.",
+   "plain": "A ship close to a bank is sucked toward it at the stern and pushed away at the bow, so she starts to turn.",
+   "science": "Uneven drawdown between the bank side and the open side gives a side force toward the bank and a yaw moment turning the bow off.",
+   "proof": {
+    "quote": "the classic bank effect: stern sucked in, bow pushed off",
+    "source": "ship-basin/bench/RESULTS.md"
+   }
+  },
+  {
+   "id": "passing-ship",
+   "level": "deck",
+   "term": "Passing-ship effect",
+   "picture": "A big truck passing a parked bicycle: first a push, then a pull, then a push.",
+   "plain": "A ship passing close to a ship tied at a quay drags it forward and back and pulls it sideways, straining its mooring lines.",
+   "science": "Surge flips sign as the passer goes by; sway draws the moored ship toward her when abeam; both grow with about the square of speed and fall with separation.",
+   "proof": {
+    "quote": "+170.5 kN at relX 5 m",
+    "source": "ship-basin/bench/RESULTS.md"
+   }
+  },
+  {
+   "id": "froude",
+   "level": "deck",
+   "term": "Depth Froude number",
+   "picture": "A boat outrunning its own bow wave.",
+   "plain": "How fast a ship goes compared with the fastest a long wave can travel in that depth. Near 1, everything changes.",
+   "science": "Fh = V / √(gh). Below 1 (subcritical) the shallow-water model makes no wave drag; above 1 waves must form, she feels wave resistance, and she rises."
+  },
+  {
+   "id": "laytime",
+   "level": "money",
+   "term": "Laytime",
+   "picture": "The free hours a hotel gives you to check out.",
+   "plain": "The time the charterer is allowed, by contract, to load or discharge the ship.",
+   "science": "Allowed time from the charter party (rate, quantity, exceptions such as Sundays and holidays), counted from the start event to completion; the laytime engine computes every hour with its source."
+  },
+  {
+   "id": "demurrage",
+   "level": "money",
+   "term": "Demurrage",
+   "picture": "The late fee when you keep the rental car too long.",
+   "plain": "Money owed to the shipowner for every day the ship is kept beyond the laytime.",
+   "science": "(time used − time allowed) × daily rate, once laytime has run out; once on demurrage, most exceptions stop counting."
+  },
+  {
+   "id": "tide-wait",
+   "level": "money",
+   "term": "Waiting for the tide",
+   "picture": "Waiting in the car for the level crossing to open.",
+   "plain": "A ship that arrives when the water is too low must wait for the window, and somebody pays for those hours.",
+   "science": "The wait is computed from the window; whether it counts as laytime depends on the charter party, so it goes to the laytime engine as a disputed point with two readings, priced both ways.",
+   "proof": {
+    "quote": "USD 12,000 if the wait counts, USD 7,000 if excepted",
+    "source": "ukc-window/test/tidewait.test.ts"
+   }
+  },
+  {
+   "id": "shallow-water",
+   "level": "computer",
+   "term": "Shallow-water equations",
+   "picture": "Water in a baking tray: waves much longer than the water is deep.",
+   "plain": "A simplified description of water where the depth is small compared with the waves, so the water moves as one column from top to bottom.",
+   "science": "Depth-averaged mass and momentum equations: η_t + ∇·(Hu) = 0, u_t + u·∇u + g∇η = friction + mixing. They miss vertical structure and wave dispersion.",
+   "try": "basin"
+  },
+  {
+   "id": "grid",
+   "level": "computer",
+   "term": "Grid and cells",
+   "picture": "Laying a chessboard over a map of the harbour.",
+   "plain": "The computer chops the water into small boxes and keeps one level and one current per box.",
+   "science": "A staggered C-grid: water levels at cell centres, velocities on cell faces, so the flux between two boxes is exactly what one loses and the other gains.",
+   "try": "basin"
+  },
+  {
+   "id": "time-step",
+   "level": "computer",
+   "term": "Time step and CFL",
+   "picture": "A film is a series of still frames; too few frames and a fast ball jumps across the screen.",
+   "plain": "The computer moves time forward in small jumps. If a jump is too big for the fastest wave, the answer explodes.",
+   "science": "The Courant–Friedrichs–Lewy condition: dt ≤ C·Δx / (√(gh) + |u|), with C below 1."
+  },
+  {
+   "id": "conservation",
+   "level": "computer",
+   "term": "Conservation",
+   "picture": "Moving marbles between boxes: you can shuffle them, never create or lose one.",
+   "plain": "Water must never appear from nowhere or vanish in the arithmetic.",
+   "science": "A finite-volume scheme moves the same flux out of one cell and into its neighbour, so total volume is exact to rounding in a closed basin.",
+   "proof": {
+    "quote": "volume drift below 1e-12",
+    "source": "ship-basin/bench/RESULTS.md"
+   },
+   "try": "basin"
+  },
+  {
+   "id": "wetting-drying",
+   "level": "computer",
+   "term": "Wetting and drying",
+   "picture": "A beach at low tide, then covered again.",
+   "plain": "Tidal flats dry out and flood again; the model must never leave a negative depth.",
+   "science": "Fluxes take the depth of the cell they leave, and no cell may send out more water than it holds; a film below 1 cm cannot flow.",
+   "proof": {
+    "quote": "flat dries to the 1 cm threshold; depth never below zero",
+    "source": "ship-basin/bench/RESULTS.md"
+   },
+   "try": "basin"
+  },
+  {
+   "id": "pressure-patch",
+   "level": "computer",
+   "term": "Ship as a pressure patch",
+   "picture": "Pressing your palm onto the surface of a bath and sliding it along.",
+   "plain": "Instead of drawing the hull, we press the water surface down by the ship's draft and move the dent; the water does the rest.",
+   "science": "A surface pressure head P equal to the draft over the waterplane, in hydrostatic balance at rest (η = −P); moving, the water itself makes sinkage, drawdown and return flow.",
+   "proof": {
+    "quote": "Bernoulli + continuity from the measured water ahead: 0.342 m",
+    "source": "ship-basin/bench/RESULTS.md"
+   }
+  },
+  {
+   "id": "known-answer",
+   "level": "proof",
+   "term": "Known answer and benchmark",
+   "picture": "Checking a new calculator with 2 + 2 before trusting it with your taxes.",
+   "plain": "Before a model is shown on a port, it must reproduce problems whose answers are already known.",
+   "science": "Verification: exact solutions, closed-form formulas and published benchmarks with reference values; a result is labelled with the grade it has earned."
+  },
+  {
+   "id": "seiche",
+   "level": "proof",
+   "term": "Seiche (Merian's formula)",
+   "picture": "Carrying a full bathtub of water: it sloshes end to end at its own rhythm.",
+   "plain": "Every closed basin has a natural sloshing time, set by its length and depth.",
+   "science": "Merian's formula for the fundamental period: T = 2L / √(gh).",
+   "proof": {
+    "quote": "period within 1 % of Merian's 2L/√(gh) = 201.9 s",
+    "source": "ship-basin/bench/RESULTS.md"
+   },
+   "try": "basin"
+  },
+  {
+   "id": "quarter-wave",
+   "level": "proof",
+   "term": "Harbour resonance",
+   "picture": "Blowing across a bottle: one note rings louder than all others.",
+   "plain": "A basin open at one end amplifies waves of one particular period, sometimes dangerously for moored ships.",
+   "science": "An open-closed basin resonates at the quarter-wave period T = 4L / √(gh).",
+   "proof": {
+    "quote": "quarter-wave 4L/√(gh) = 803.7 s",
+    "source": "ship-basin/bench/RESULTS.md"
+   },
+   "try": "basin"
+  },
+  {
+   "id": "bernoulli",
+   "level": "proof",
+   "term": "Bernoulli's law",
+   "picture": "Water speeds up where a river narrows, and its surface drops there.",
+   "plain": "Where water moves faster its pressure and its surface drop. That is why ships squat.",
+   "science": "Along a streamline in steady flow, ½u² + gη + p/ρ is constant; with continuity (uh constant) it predicts the dip over a bump.",
+   "proof": {
+    "quote": "Bernoulli + continuity 6.93 / 7.11 mm",
+    "source": "ship-basin/bench/RESULTS.md"
+   }
+  },
+  {
+   "id": "taylor-green",
+   "level": "proof",
+   "term": "Taylor–Green vortex",
+   "picture": "Stirring a cup of tea and watching the swirl fade.",
+   "plain": "A neat pattern of spinning cells whose fading speed is known exactly, a test for the model's mixing.",
+   "science": "An exact solution of the viscous equations: energy decays as exp(−4νπ²t/L²) in a box of side L.",
+   "proof": {
+    "quote": "exact exp(−4νπ²t/L²) = 0.13891",
+    "source": "ship-basin/bench/RESULTS.md"
+   }
+  },
+  {
+   "id": "ghia",
+   "level": "proof",
+   "term": "Lid-driven cavity (Ghia)",
+   "picture": "A box of water with a conveyor belt for a lid.",
+   "plain": "A classic test: the moving lid stirs one big eddy, and the speeds across it were published in 1982 for everyone to compare.",
+   "science": "Ghia, Ghia & Shin (1982), Table I: centre-line velocity at Reynolds number 100.",
+   "proof": {
+    "quote": "largest gap 0.0057 of lid speed over 15 points",
+    "source": "ship-basin/bench/RESULTS.md"
+   }
+  },
+  {
+   "id": "strouhal",
+   "level": "proof",
+   "term": "Cylinder benchmark and Strouhal number",
+   "picture": "A flag flapping behind a pole in the wind.",
+   "plain": "Water flowing past a post sheds swirls left and right at a steady beat; the beat is the test.",
+   "science": "Strouhal number St = f·D/U. The DFG 2D-2 benchmark (Re 100) gives a reference range; our lattice Boltzmann solver and OpenFOAM both land in it.",
+   "proof": {
+    "quote": "St = 0.2960 over 23 periods",
+    "source": "ship-basin/bench/RESULTS.md"
+   },
+   "try": "eddies"
+  },
+  {
+   "id": "mutation-test",
+   "level": "proof",
+   "term": "Break it on purpose (mutation test)",
+   "picture": "Unplugging a smoke alarm's sensor to make sure the alarm notices.",
+   "plain": "We deliberately put an error into a copy of the model and check that the tests catch it. A test that cannot fail proves nothing.",
+   "science": "Mutation testing: a small change to the code (a sign, a coefficient) must turn at least one test red."
+  },
+  {
+   "id": "sponge",
+   "level": "proof",
+   "term": "Sponge (absorbing boundary)",
+   "picture": "A beach that swallows waves instead of a wall that bounces them back.",
+   "plain": "At the edge of the model, waves should leave, not echo back and spoil the answer.",
+   "science": "A layer that gently relaxes the level and the flow to rest; its reflection is measured with a single wave.",
+   "proof": {
+    "quote": "plain end 99.6 % reflected",
+    "source": "ship-basin/bench/RESULTS.md"
+   },
+   "try": "basin"
+  },
+  {
+   "id": "numerical-diffusion",
+   "level": "proof",
+   "term": "Numerical diffusion (first order)",
+   "picture": "A photocopy of a photocopy: each copy a little blurrier.",
+   "plain": "Simple ways of moving things across the grid smear them slightly; refining the grid shrinks the smear.",
+   "science": "First-order upwind schemes add an error proportional to Δx; halving the cells roughly halves it, which is how we tell a numerical error from physics.",
+   "proof": {
+    "quote": "a first-order error that refines away",
+    "source": "ship-basin/bench/RESULTS.md"
+   }
+  },
+  {
+   "id": "advection",
+   "level": "hero",
+   "term": "Advection",
+   "picture": "A river carrying a floating leaf, and the river carrying its own speed along.",
+   "plain": "Moving water carries its own momentum with it; without that, water could never break away behind a corner.",
+   "science": "The u·∇u term in the momentum equation; without it the bump dip and the lee eddy disappear.",
+   "proof": {
+    "quote": "without advection 0.56 mm (8 %)",
+    "source": "ship-basin/bench/RESULTS.md"
+   },
+   "try": "eddies"
+  },
+  {
+   "id": "eddy",
+   "level": "hero",
+   "term": "Eddy",
+   "picture": "The swirl behind a rock in a stream, where leaves go round and round.",
+   "plain": "Water that breaks away at a corner turns back on itself and circles. Silt settles there and boats get pushed.",
+   "science": "Flow separation and recirculation in the lee of a breakwater tip.",
+   "proof": {
+    "quote": "eddy in the lee: 159 reversed faces",
+    "source": "ship-basin/bench/RESULTS.md"
+   },
+   "try": "eddies"
+  },
+  {
+   "id": "smagorinsky",
+   "level": "hero",
+   "term": "Eddy viscosity (Smagorinsky)",
+   "picture": "Honey stirs smoothly, water churns: the model needs a little 'stickiness' to stand for churning it cannot see.",
+   "plain": "Small swirls too fine for the grid mix the water; we add mixing that grows where the flow shears strongly.",
+   "science": "ν = (Cs·Δx)²·|S|, with Cs around 0.1. Too much damps the eddies away.",
+   "proof": {
+    "quote": "Smagorinsky 0.15 with a 0.05 m²/s background left only a 1.5 % return flow",
+    "source": "ship-basin/bench/RESULTS.md"
+   },
+   "try": "eddies"
+  },
+  {
+   "id": "reynolds",
+   "level": "hero",
+   "term": "Reynolds number",
+   "picture": "Syrup pours smoothly, a tap gushes and churns.",
+   "plain": "A number saying whether a flow is calm and orderly or swirly and chaotic.",
+   "science": "Re = U·L/ν. Behind a breakwater head, our solver shows a steady eddy at about 78 and shedding eddies at about 104.",
+   "try": "eddies"
+  },
+  {
+   "id": "turbulence",
+   "level": "hero",
+   "term": "Turbulence (the honest limit)",
+   "picture": "Smoke from a candle: straight at first, then a chaotic tangle.",
+   "plain": "Real churning water is three-dimensional and chaotic. A flat, depth-averaged model cannot show it, and says so.",
+   "science": "Turbulence needs 3D resolution or 3D models; every result here carries its grade, and 3D studies go to OpenFOAM.",
+   "try": "eddies"
+  },
+  {
+   "id": "lattice-boltzmann",
+   "level": "hero",
+   "term": "Lattice Boltzmann method",
+   "picture": "Imagining the water as crowds of particles hopping between squares on a board and bumping into each other.",
+   "plain": "A different way to compute flow: simple hops and collisions on a grid add up to real fluid behaviour.",
+   "science": "D2Q9 lattice with BGK collisions; viscosity ν = (τ − ½)/3 in lattice units; proven on the cavity and cylinder benchmarks.",
+   "proof": {
+    "quote": "largest gap 0.0057 of lid speed over 15 points",
+    "source": "ship-basin/bench/RESULTS.md"
+   },
+   "try": "eddies"
+  },
+  {
+   "id": "dispersion",
+   "level": "hero",
+   "term": "Dispersion",
+   "picture": "Throwing a stone in a pond: the long ripples race ahead of the short ones.",
+   "plain": "In deeper water, waves of different lengths travel at different speeds. Plain shallow-water models make them all travel alike.",
+   "science": "The dispersion relation ω² = gk·tanh(kh) (Airy). Shallow-water theory keeps only ω = k√(gh), so short waves come out far too quick.",
+   "proof": {
+    "quote": "kh 3: 11.080 / 11.080 / 11.346 / 6.534",
+    "source": "ship-basin/test/dispersion.test.ts"
+   }
+  },
+  {
+   "id": "boussinesq",
+   "level": "hero",
+   "term": "Boussinesq-type model (Madsen–Sørensen)",
+   "picture": "Adding a correction to a cheap map so it shows the hills properly.",
+   "plain": "An upgrade to the shallow-water equations that lets waves of different lengths travel at their proper speeds.",
+   "science": "Madsen–Sørensen (B = 1/15): ω² = ghk²(1 + B(kh)²)/(1 + (B + 1/3)(kh)²), close to Airy up to kh ≈ 3."
+  },
+  {
+   "id": "kelvin",
+   "level": "hero",
+   "term": "Kelvin wake and its angle",
+   "picture": "The V behind a swimming duck: it is always the same width, whether the duck paddles fast or slow.",
+   "plain": "In deep water every ship's wake fits inside a V of the same angle, about 19.5° each side, whatever her speed.",
+   "science": "By stationary phase the cusp angle is the largest ray angle tan α = n tan θ / (1 + tan²θ − n), n = group speed ÷ phase speed; n = ½ in deep water gives asin(1/3) = 19.47°. In shallow water the angle widens.",
+   "demo": "kelvin"
+  },
+  {
+   "id": "group-velocity",
+   "level": "hero",
+   "term": "Group velocity",
+   "picture": "A crowd doing a stadium wave: the wave moves along, each person only stands and sits.",
+   "plain": "The speed at which a bunch of waves, and their energy, travels. In deep water it is half the speed of the crests.",
+   "science": "c_g = dω/dk; the ratio n = c_g/c sets the wake angle."
+  },
+  {
+   "id": "dalembert",
+   "level": "hero",
+   "term": "d'Alembert's paradox and wave resistance",
+   "picture": "A boat gliding with no waves at all would feel no push back.",
+   "plain": "In the simplest water models, a slow ship that makes no waves feels no drag. Above the critical speed she must make waves and pays for them.",
+   "science": "In nondispersive shallow water, steady subcritical motion has zero wave resistance; our small subcritical force halves with each grid refinement toward zero.",
+   "proof": {
+    "quote": "subcritical +3.30 / +1.72 kN",
+    "source": "ship-basin/bench/RESULTS.md"
+   }
+  },
+  {
+   "id": "flushing",
+   "level": "hero",
+   "term": "Flushing time and tidal prism",
+   "picture": "Rinsing a dirty glass by pouring in clean water again and again.",
+   "plain": "How long the tide takes to clean out a harbour. Each tide swaps some harbour water for sea water.",
+   "science": "Release dye, track the e-folding time (down to 1/e); the tidal prism estimate brackets it.",
+   "proof": {
+    "quote": "e-folding 19.7 h = 1.6 cycles",
+    "source": "ship-basin/bench/RESULTS.md"
+   }
+  },
+  {
+   "id": "slack-zone",
+   "level": "hero",
+   "term": "Slack zone and siltation",
+   "picture": "Dust gathering in the quiet corner of a room, never in the doorway.",
+   "plain": "Where the current stays weak all tide long, mud settles and the harbour silts up.",
+   "science": "Cells whose peak tidal speed stays below a threshold; the threshold depends on the sediment and must name its source."
+  },
+  {
+   "id": "cfd",
+   "level": "beyond",
+   "term": "CFD",
+   "picture": "A wind tunnel inside a computer.",
+   "plain": "Computational fluid dynamics: computing how air or water flows instead of building a model and testing it.",
+   "science": "Numerical solution of the Navier–Stokes equations, in 2D or 3D, laminar or with turbulence models."
+  },
+  {
+   "id": "openfoam",
+   "level": "beyond",
+   "term": "OpenFOAM",
+   "picture": "A professional, free workshop full of fluid tools.",
+   "plain": "A widely used open-source CFD toolbox. We installed it through our adoption gate and proved it on the same cylinder test.",
+   "science": "OpenFOAM (Foundation), GPL-3.0-or-later; run here with foamRun -solver incompressibleFluid; agrees with our own solver within 1 %.",
+   "proof": {
+    "quote": "Same benchmark, two solvers: OpenFOAM 0.2989 and the ship-basin lattice Boltzmann solver 0.2960 agree within 1 %.",
+    "source": "ship-basin/bench/RESULTS.md"
+   }
+  },
+  {
+   "id": "mesh",
+   "level": "beyond",
+   "term": "Mesh",
+   "picture": "A fishing net laid over the shape you want to study, finer where details matter.",
+   "plain": "The 3D version of the grid: cells shaped to fit around hulls, cylinders and breakwaters.",
+   "science": "In OpenFOAM, blockMesh or snappyHexMesh; quality checked by checkMesh (non-orthogonality, skewness)."
+  },
+  {
+   "id": "gpl",
+   "level": "beyond",
+   "term": "GPL licence",
+   "picture": "A recipe you may use and sell meals from, but if you hand out a changed recipe you must share it too.",
+   "plain": "OpenFOAM is free to run and to use for paid studies; only handing out a modified version carries a duty to share its source.",
+   "science": "GNU General Public License v3 or later; network use alone does not trigger it (unlike the AGPL)."
+  },
+  {
+   "id": "twin",
+   "level": "beyond",
+   "term": "Simulator against digital twin",
+   "picture": "A flight simulator against a live screen of a real plane in the air.",
+   "plain": "A simulator shows how water and ships behave in a made-up harbour. A twin mirrors a real one, fed by real measurements.",
+   "science": "A twin needs a real survey, a real tide gauge and real ship data, and checks its predictions against them; until then the label stays 'synthetic'."
+  },
+  {
+   "id": "synthetic",
+   "level": "beyond",
+   "term": "Synthetic and teaching-grade",
+   "picture": "A practice exam: real questions, made-up candidates.",
+   "plain": "Our ships are designed training ships and our basins are invented. The results prove the arithmetic, never a real port.",
+   "science": "Every result carries its grade (teaching-grade, synthetic, what it does not resolve) until a real channel and gauge are in the loop.",
+   "try": "basin"
+  }
+ ]
+}
+;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let level = null, openAll = false;
+
+  $('ladder').innerHTML = G.levels.map((l, i) => {
+    const n = G.terms.filter((t) => t.level === l.id).length;
+    return '<button class="rung" type="button" data-l="' + l.id + '" aria-pressed="false"><span class="n">' + (i === 0 ? 'start' : 'step ' + i) + ' · ' + n + ' words</span><span class="t">' + esc(l.name) + '</span><span class="s">' + esc(l.sub) + '</span></button>';
+  }).join('');
+  document.querySelectorAll('.rung').forEach((b) => b.addEventListener('click', () => { level = level === b.dataset.l ? null : b.dataset.l; render(); }));
+  $('all').addEventListener('click', () => { level = null; $('q').value = ''; render(); });
+  $('open').addEventListener('click', () => { openAll = !openAll; $('open').textContent = openAll ? 'Fold the science away' : 'Open all the science'; render(); });
+  $('q').addEventListener('input', render);
+
+  function card(t) {
+    const lv = G.levels.find((l) => l.id === t.level);
+    let h = '<article class="card" id="' + t.id + '"><div class="lv">' + esc(lv.name) + '</div><h2>' + esc(t.term) + '</h2>';
+    h += '<p class="pic">' + esc(t.picture) + '</p><p class="plain">' + esc(t.plain) + '</p>';
+    h += '<details' + (openAll ? ' open' : '') + '><summary>The science</summary><p class="sci">' + esc(t.science) + '</p>';
+    if (t.proof) h += '<p class="proof">Proof: “' + esc(t.proof.quote) + '” <span>— ' + esc(t.proof.source) + '</span></p>';
+    h += '</details>';
+    if (t.try) h += '<a class="try" href="./#' + t.try + '" target="_blank" rel="noopener">Try it in Port Basin →</a>';
+    if (t.demo === 'kelvin') h += '<div class="demo"><label for="fh">Depth Froude number <input id="fh" type="range" min="0.10" max="0.99" step="0.01" value="0.30"> <span class="read" id="fhv"></span></label><svg id="wake" viewBox="0 0 320 170" role="img" aria-label="The wake V behind a ship for the chosen depth Froude number"></svg><div class="count" id="wakeNote"></div></div>';
+    return h + '</article>';
+  }
+  function render() {
+    const q = $('q').value.trim().toLowerCase();
+    const list = G.terms.filter((t) => (!level || t.level === level) && (!q || (t.term + ' ' + t.picture + ' ' + t.plain + ' ' + t.science).toLowerCase().includes(q)));
+    document.querySelectorAll('.rung').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === level)));
+    $('cards').innerHTML = list.length ? list.map(card).join('') : '<p class="empty">No word matches. Try another, or show every level.</p>';
+    $('count').textContent = list.length + ' of ' + G.terms.length + ' words';
+    if ($('fh')) { $('fh').addEventListener('input', drawWake); drawWake(); }
+  }
+
+  // Kelvin demo: cusp angle from the Airy dispersion relation by stationary phase (theory, not the basin model)
+  function cuspDeg(Fh) {
+    const g = 9.81, h = 1, V = Fh * Math.sqrt(g * h), om = (k) => Math.sqrt(g * k * Math.tanh(k * h)), c = (k) => om(k) / k;
+    const cg = (k) => (om(k * (1 + 1e-6)) - om(k * (1 - 1e-6))) / (2e-6 * k); let best = 0;
+    for (let i = 1; i < 600; i++) {
+      const th = (Math.PI / 2) * i / 600, target = V * Math.cos(th); let lo = 1e-6, hi = 1e4; if (c(lo) < target) continue;
+      for (let it = 0; it < 80; it++) { const m = Math.sqrt(lo * hi); if (c(m) > target) lo = m; else hi = m; }
+      const k = Math.sqrt(lo * hi), n = cg(k) / c(k), t = Math.tan(th); best = Math.max(best, Math.atan(n * t / (1 + t * t - n)));
+    }
+    return best * 180 / Math.PI;
+  }
+  function drawWake() {
+    const Fh = parseFloat($('fh').value), a = cuspDeg(Fh), r = a * Math.PI / 180;
+    $('fhv').textContent = Fh.toFixed(2) + ' → ' + a.toFixed(2) + '°';
+    const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+    const sx = 300, sy = 85, L = 270, dy = Math.min(80, L * Math.tan(r)), d = Math.min(80, L * Math.tan(19.47 * Math.PI / 180));
+    $('wake').innerHTML =
+      '<polygon points="' + sx + ',' + sy + ' ' + (sx - L) + ',' + (sy - dy) + ' ' + (sx - L) + ',' + (sy + dy) + '" fill="' + css('--sea-soft') + '"/>' +
+      '<line x1="' + sx + '" y1="' + sy + '" x2="' + (sx - L) + '" y2="' + (sy - d) + '" stroke="' + css('--muted') + '" stroke-dasharray="3 3"/>' +
+      '<line x1="' + sx + '" y1="' + sy + '" x2="' + (sx - L) + '" y2="' + (sy + d) + '" stroke="' + css('--muted') + '" stroke-dasharray="3 3"/>' +
+      '<line x1="' + sx + '" y1="' + sy + '" x2="' + (sx - L) + '" y2="' + (sy - dy) + '" stroke="' + css('--sea') + '" stroke-width="2"/>' +
+      '<line x1="' + sx + '" y1="' + sy + '" x2="' + (sx - L) + '" y2="' + (sy + dy) + '" stroke="' + css('--sea') + '" stroke-width="2"/>' +
+      '<polygon points="' + (sx + 12) + ',' + sy + ' ' + (sx - 6) + ',' + (sy - 5) + ' ' + (sx - 6) + ',' + (sy + 5) + '" fill="' + css('--ink') + '"/>' +
+      '<text x="8" y="14">dashed: deep water 19.47°</text><text x="8" y="164">solid: this depth, ' + a.toFixed(1) + '° each side</text>';
+    $('wakeNote').textContent = Fh < 0.5 ? 'Slow for the depth: the V is the deep-water Kelvin wedge, about 19.5°.' : Fh < 0.9 ? 'The sea floor starts to matter: the V widens.' : 'Close to the critical speed: the V opens up toward a straight line across.';
+  }
+  // open at the card named in the address (#squat): every level, its science unfolded, highlighted
+  function goTo() {
+    const id = location.hash.slice(1); if (!id || !G.terms.some((t) => t.id === id)) return;
+    level = null; $('q').value = ''; render();
+    const el = document.getElementById(id); if (!el) return;
+    const d = el.querySelector('details'); if (d) d.open = true;
+    document.querySelectorAll('.card.hit').forEach((c) => c.classList.remove('hit')); el.classList.add('hit');
+    el.scrollIntoView({ block: 'center' });
+  }
+  window.addEventListener('hashchange', goTo);
+  render(); goTo();
+})();
+</script>
+
+</body>
+</html>
