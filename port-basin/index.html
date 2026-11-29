@@ -46,6 +46,7 @@ input[type="range"] { accent-color: var(--deep); }
 :focus-visible { outline: 2px solid var(--deep); outline-offset: 2px; }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 16px; align-items: start; }
 @media (max-width: 900px) { .split { grid-template-columns: minmax(0, 1fr); } }
+.c3 { aspect-ratio: 5 / 3; height: auto; cursor: grab; }
 canvas { width: 100%; height: auto; display: block; border-radius: 4px; border: 1px solid var(--rule); image-rendering: pixelated; touch-action: none; background: var(--paper); }
 .side { display: grid; gap: 12px; min-width: 0; }
 .read { border-left: 3px solid var(--rule); padding: 2px 0 2px 12px; display: grid; gap: 2px; }
@@ -80,6 +81,7 @@ canvas { width: 100%; height: auto; display: block; border-radius: 4px; border: 
   <section class="sheet" id="p-basin" role="tabpanel" aria-labelledby="tab-basin">
     <div class="bar">
       <button class="btn" id="play" type="button">Pause</button>
+      <button class="btn ghost" id="v3d" type="button" aria-pressed="false">3D view</button>
       <label for="range">Tidal range, m <input id="range" type="number" step="0.1" min="0" max="8" value="3.0" style="width:5em"></label>
       <label for="speed">Speed <input id="speed" type="range" min="20" max="600" step="20" value="160"></label>
       <label for="phys">Physics<a class="q" href="glossary.html#advection" target="_blank" rel="noopener" aria-label="What is advection? Opens the glossary">?</a> <select id="phys"><option value="eddies" selected>with advection and eddies</option><option value="linear">tide only (no advection)</option></select></label>
@@ -98,6 +100,8 @@ canvas { width: 100%; height: auto; display: block; border-radius: 4px; border: 
     <div class="split">
       <div style="display:grid;gap:8px;min-width:0">
         <canvas id="cv" width="600" height="360" aria-label="Plan of the harbour: colour shows current speed or water depth; the sea is on the left"></canvas>
+        <canvas id="cv3" class="c3" aria-label="3D view of the harbour: seabed, water surface and breakwaters; drag to turn it" hidden></canvas>
+        <div class="bar" id="v3bar" hidden><button class="btn ghost" type="button" id="zin">Zoom in</button><button class="btn ghost" type="button" id="zout">Zoom out</button><button class="btn ghost" type="button" id="zreset">Reset view</button><span class="mono">Drag to turn. Paint and place the ship on the plan view.</span></div>
         <div class="mono" id="mark"></div>
         <div class="scale"><span id="sc-lo">0</span><span class="ramp" id="ramp"></span><span id="sc-hi">0.5 m/s</span></div>
         <div class="mono" id="arrowkey">Arrows: current direction; an arrow 4 cells long (80 m) = 0.5 m/s, longer ones capped.</div>
@@ -221,6 +225,57 @@ canvas { width: 100%; height: auto; display: block; border-radius: 4px; border: 
     ctx.restore();
   }
 
+  // ── 3D harbour (SB-T2.14): hand-projected quads, as the Dock simulator draws, no library ──
+  // Rule SB-013: computed quantities only; both exaggerations are printed on the view.
+  const E_DEPTH = 6, E_RELIEF = 300, STEP = 2; // ×15 made the water float above the seabed and the channel read as a ridge
+  let yaw = -0.65, pitch = 0.6, zoom = 1, show3d = false;
+  function draw3D() {
+    const c = $('cv3'), dpr = window.devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight; if (!w || !h) return;
+    c.width = w * dpr; c.height = h * dpr; const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+    const s = zoom * Math.min(w / (NX * DX * 1.15), h / (NY * DX * 0.85)), cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const P = (x, y, z) => { const x1 = x * cyw - y * syw, y1 = x * syw + y * cyw; return [w / 2 + x1 * s, h * 0.55 - (z * cp - y1 * sp) * s, y1 * cp + z * sp]; };
+    const X = (i) => (i - NX / 2) * DX, Y = (j) => (j - NY / 2) * DX;
+    const tideZ = tideAt(B.t), land = (i, j) => B.kind[j * NX + i] === 1, H = (i, j) => PB.basin.totalDepth(B, i, j);
+    const bedZ = (i, j) => (land(i, j) ? 4 : -B.depth[j * NX + i]) * E_DEPTH;
+    const surfZ = (i, j) => tideZ * E_DEPTH + (B.eta[j * NX + i] - tideZ) * E_RELIEF;
+    const deep = hex(css('--deep')), sand = hex(css('--land')), paper = hex(css('--paper')), acc = hex(css('--accent'));
+    const faces = [];
+    for (let j = 0; j + STEP < NY; j += STEP) for (let i = 0; i + STEP < NX; i += STEP) {
+      const cn = [[i, j], [i + STEP, j], [i + STEP, j + STEP], [i, j + STEP]];
+      const bed = cn.map(([a, b]) => P(X(a), Y(b), bedZ(a, b)));
+      const anyLand = cn.some(([a, b]) => land(a, b)), dmean = cn.reduce((m, [a, b]) => m + (land(a, b) ? 0 : B.depth[b * NX + a]), 0) / 4;
+      faces.push({ p: bed, d: bed.reduce((m, q) => m + q[2], 0) / 4, col: anyLand ? sand : mix(sand, deep, Math.max(0, Math.min(1, dmean / 15)) * 0.8), a: 1 });
+      const wet = cn.every(([a, b]) => !land(a, b) && H(a, b) > 0.02);
+      if (wet) {
+        const sf = cn.map(([a, b]) => P(X(a), Y(b), surfZ(a, b)));
+        // light from the relief: brighter where the surface faces the light
+        const zx = (surfZ(i + STEP, j) - surfZ(i, j)) / (STEP * DX), zy = (surfZ(i, j + STEP) - surfZ(i, j)) / (STEP * DX);
+        const lit = Math.max(0, Math.min(1, 0.55 + 6 * (-zx * 0.6 - zy * 0.4)));
+        const spd = PB.basin.speedAt(B, i + 1, j + 1), base = spd < 0.5 ? mix(paper, deep, 0.35 + spd) : mix(deep, acc, Math.min(1, (spd - 0.5) / 0.5));
+        faces.push({ p: sf, d: sf.reduce((m, q) => m + q[2], 0) / 4 - 0.01, col: mix(base, paper, (1 - lit) * 0.35), a: 0.72 });
+      }
+    }
+    faces.sort((a, b) => b.d - a.d);
+    for (const f of faces) { g.beginPath(); f.p.forEach((q, k) => (k ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]))); g.closePath(); g.globalAlpha = f.a; g.fillStyle = `rgb(${f.col[0]},${f.col[1]},${f.col[2]})`; g.fill(); }
+    g.globalAlpha = 1;
+    if (shipAt) { const [i, j] = shipAt, top = P(X(i), Y(j), surfZ(i, j)), up = P(X(i), Y(j), surfZ(i, j) + 120); g.strokeStyle = css('--ink'); g.lineWidth = 2; g.beginPath(); g.moveTo(top[0], top[1]); g.lineTo(up[0], up[1]); g.stroke(); g.fillStyle = css('--ink'); g.fillRect(up[0] - 4, up[1] - 4, 8, 8); }
+    g.fillStyle = css('--muted'); g.font = '12px ' + css('--mono');
+    g.fillText(`depths ×${E_DEPTH} · surface relief ×${E_RELIEF} · tide ${tideZ >= 0 ? '+' : ''}${tideZ.toFixed(2)} m · teaching-grade, synthetic`, 10, h - 10);
+  }
+  $('v3d').addEventListener('click', () => {
+    show3d = !show3d; $('v3d').setAttribute('aria-pressed', String(show3d)); $('v3d').textContent = show3d ? 'Plan view' : '3D view';
+    $('cv').hidden = show3d; $('cv3').hidden = !show3d; $('v3bar').hidden = !show3d; if (show3d) draw3D();
+  });
+  (() => { // drag to turn; buttons to zoom
+    const c = $('cv3'); let drag = null;
+    c.addEventListener('pointerdown', (e) => { drag = [e.clientX, e.clientY, yaw, pitch]; c.setPointerCapture(e.pointerId); c.style.cursor = 'grabbing'; });
+    c.addEventListener('pointermove', (e) => { if (!drag) return; yaw = drag[2] + (e.clientX - drag[0]) * 0.008; pitch = Math.max(0.15, Math.min(1.35, drag[3] + (e.clientY - drag[1]) * 0.006)); draw3D(); });
+    c.addEventListener('pointerup', () => { drag = null; c.style.cursor = 'grab'; });
+    $('zin').addEventListener('click', () => { zoom = Math.min(4, zoom * 1.25); draw3D(); });
+    $('zout').addEventListener('click', () => { zoom = Math.max(0.5, zoom / 1.25); draw3D(); });
+    $('zreset').addEventListener('click', () => { yaw = -0.65; pitch = 0.6; zoom = 1; draw3D(); });
+  })();
+
   // ── a designed ship read from the live water ──
   const order = Object.keys(PB.DESIGNED_SHIPS);
   $('ship').innerHTML = order.map((k) => `<option value="${k}">${PB.DESIGNED_SHIPS[k].name}</option>`).join('');
@@ -273,7 +328,7 @@ canvas { width: 100%; height: auto; display: block; border-radius: 4px; border: 
     if (running && !$('p-basin').hidden) {
       const n = Math.max(1, Math.round(parseFloat($('speed').value) / 2));
       for (let k = 0; k < n; k++) PB.basin.step(B, dt, tideAt);
-      draw(); readShip();
+      draw(); readShip(); if (show3d) draw3D();
     }
     if (eddy && eddyRunning && !$('p-eddy').hidden) { PB.lbm.run(eddy, 12); drawEddy(); }
     requestAnimationFrame(tick);
