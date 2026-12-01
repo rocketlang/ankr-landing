@@ -83,6 +83,12 @@ not by running the vendor's own tooling.</p>
       came from. Python 3, standard library, <code>openssl</code> and <code>tar</code>.
       Sizes and SHA-256 of both are given below.</span>
   </div>
+  <div class="card">
+    <span class="n"><a href="/verify-custinel-envelopes.py">⬇ verify-custinel-envelopes.py</a></span>
+    <span class="d">Since 1 December: checks the vendor's public sample of signed attest
+      envelopes, the genuine ones and the tampered ones. Python 3, standard library only,
+      no other tool. No network. Apache-2.0. Size and SHA-256 are given below.</span>
+  </div>
 </div>
 
 <div class="res">python3 verify-tactiq-release.py /path/to/release-dir<br>
@@ -243,6 +249,35 @@ sha256sum tactiq-altered-sets.py tactiq-altered-sets-rc14.pack.tar.gz</div>
   quote files are unchanged, and our result is still 32 passed, 0 failed. So the sentence
   above, "beyond the vendor's note", describes the note as it stood when we checked it, not
   as it stands now.</p>
+</div>
+
+<div class="limit">
+  <h3>Added on 1 December: a checker for the envelope sample</h3>
+  <p>The vendor publishes a sample of 21 signed attest envelopes from its bench board,
+  dated 18 November, with a set of deliberately tampered copies, in
+  <a href="https://github.com/revenue7-eng/tactiq-attest">github.com/revenue7-eng/tactiq-attest</a>
+  under <code>docs/envelope-sample</code>. Its README says that any implementation of the
+  same check should reach the same verdicts. <a href="/verify-custinel-envelopes.py">verify-custinel-envelopes.py</a>
+  is one, written from that README and the bytes, without running or reading the vendor's
+  own tool.</p>
+  <p>For each envelope it checks the TPM quote and its signature under the sample's
+  attestation key, that the quote is bound to the envelope's message, that the device, the
+  counter and the PCR digest in the message agree with the quote, that the digest equals the
+  published reference, and that the counters rise. Every tampered copy must be refused; one
+  that passes fails the run. It lists every reason a file fails, not only the first.</p>
+  <div class="res">python3 -I verify-custinel-envelopes.py /path/to/envelope-sample</div>
+  <div class="res" style="overflow-wrap:anywhere">12,848 bytes d2636db15e92eedeeeeab4158b4c4bbdbdcad8edc0d5ebcfe2aed85960efc24c verify-custinel-envelopes.py<br>
+<br>
+sha256sum verify-custinel-envelopes.py</div>
+  <p><strong>What it does not establish.</strong> That the attestation key belongs to the
+  board: the key comes from the sample itself, not from a signed registration record, so a
+  pass shows only that the envelopes and the key go together, as the README also says. That
+  the reference values are right: they are taken as published, and recomputing them needs
+  images that are not in the sample. Freshness: a replayed envelope passes unless the
+  highest counter already accepted is given with <code>--highest-accepted</code>.</p>
+  <p>The vendor had the script before it was put here, and has asked to carry a copy in
+  his own repository, credited. That copy is his to change. The copy on this page is the
+  one our own runs use, and its hash above is how to tell the two apart.</p>
 </div>
 
 
