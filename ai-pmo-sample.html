@@ -3,59 +3,83 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Safe AI PMO</title>
-<meta name="claude:search" content="A working sample of an AI-assisted programme office for a large SAP S/4HANA programme, built on made-up data. A change travels through safety gates (dry run, proven pre-change extract, named approval, apply, verify, revert) and you can switch scenarios to see a gate stop it. Also shows a Monday status pack assembled by agents, a RAID register whose items cite their evidence, a weekly report where every line is computed, quoted or marked unknown, a decision log, and a tamper-evident audit trail you can verify in the browser.">
+<title>SAP Transformation Control Office</title>
+<meta name="claude:search" content="A working sample of an evidence-driven, AI-enabled programme office for an SAP S/4HANA transformation, on made-up data. Opens on a programme cockpit and an early-warning alert that traces a dependency chain to cutover rehearsal, then a Realize exit-readiness check, a Monday status pack, a RAID register and weekly report where every claim is computed, quoted, inferred or unknown, a living decision register, governed agent execution with a machine-readable mandate, and a tamper-evident audit trail you can test in the browser.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: a programme office's control board, dense and ordered, shown to a programme director
-   IDEA the ruled change-control board on a PMO wall, where a change ticket moves gate by gate and can be stopped
-   PICTURE the safe-change route: seven gates drawn large, a ticket travelling, the gate that stops it marked in brick
-   COLOUR stone ground, black ink, brick for a stop or a risk, white panels; night #171513
+/* VOICE work: a transformation control office board, dense and ordered, read by a programme director
+   IDEA the PMO war-room wall: cockpit, an early-warning card with its dependency chain, gate checklists, registers
+   PICTURE the dependency chain from a data defect to cutover rehearsal, drawn as linked stations with dates and evidence
+   COLOUR stone ground, black ink, brick for risk and stops, white panels; night #171513
    TYPE Schibsted Grotesk 700 titles + Schibsted Grotesk text
-   LAYOUT title and the ask across the top, the route full width beneath with its gate card; then register, report, decisions, audit, rules */
-:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#111,#ece8e2);--soft:light-dark(#5b5650,#a8a198);--panel:light-dark(#fff,#221f1c);--rule:light-dark(#cfcac2,#3a3531);--brick:light-dark(#c8371e,#ef6a4f);--brickbg:light-dark(#f6ddd6,#3a1f18);--ok:light-dark(#111,#ece8e2)}
+   LAYOUT cockpit across the top, the alert chain full width beneath, then sections in ruled bands */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#111,#ece8e2);--soft:light-dark(#5b5650,#a8a198);--panel:light-dark(#fff,#221f1c);--rule:light-dark(#cfcac2,#3a3531);--brick:light-dark(#c8371e,#ef6a4f);--brickbg:light-dark(#f6ddd6,#3a1f18);--amber:light-dark(#8a5a00,#e0b050)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(24px,3.5vw,52px);padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance;font-weight:700}
+h1{font-size:clamp(32px,4.2vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance;font-weight:700}
 h2{font-size:clamp(22px,2.4vw,28px);line-height:1.15;letter-spacing:-.01em;margin:0 0 6px;font-weight:700}
-p{margin:0 0 10px;max-width:70ch}
-.lede{font-size:17px;color:var(--ink)}
+h3{font-size:19px;line-height:1.2;margin:0 0 6px}
+p{margin:0 0 10px;max-width:72ch}
+.lede{font-size:17px}
 .small{font-size:13px;color:var(--soft)}
-.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:end}
-.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
-.figs div{padding:10px 12px 4px 0}
-.figs b{display:block;font-size:clamp(26px,3vw,34px);line-height:1.1;font-variant-numeric:tabular-nums}
-.figs span{font-size:13px;color:var(--soft)}
+.top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:start}
+.cock{background:var(--panel);border:1px solid var(--rule);padding:16px 18px}
+.cockhd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:10px}
+.cockhd b{font-size:15px}
+.flag{font-weight:700;font-size:14px;color:#fff;background:var(--brick);padding:2px 8px;white-space:nowrap}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}
+.figs b{display:block;font-size:clamp(24px,2.6vw,30px);line-height:1.1;font-variant-numeric:tabular-nums}
+.figs span{font-size:13px;color:var(--soft);display:block}
+.ws{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 16px;margin-top:12px;border-top:1px solid var(--rule);padding-top:8px;font-size:15px}
+.ws div{display:flex;justify-content:space-between;gap:8px}
+.st-ok{font-weight:500}
+.st-risk{color:var(--amber);font-weight:700}
+.st-crit{color:var(--brick);font-weight:700}
+.st-unk{color:var(--soft);font-weight:700}
+.assure{margin-top:10px;border-top:1px solid var(--rule);padding-top:8px;font-size:13px;color:var(--soft)}
 nav.scroll{display:flex;gap:18px;overflow-x:auto;padding:12px max(5vw,16px);border-block:1px solid var(--rule);background:var(--bg)}
 nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
 nav.scroll a:hover{color:var(--brick)}
 @media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
-.board{background:var(--panel);border:1px solid var(--rule);padding:clamp(16px,2.4vw,28px)}
-.scen{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.panel{background:var(--panel);border:1px solid var(--rule);padding:clamp(16px,2.4vw,26px)}
+.alerthd{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;margin-bottom:12px}
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative;margin:8px 0 14px}
+.stn{position:relative;padding:0 14px 0 0}
+.stn:after{content:"";position:absolute;top:22px;left:44px;right:0;height:4px;background:var(--ink)}
+.stn:last-child:after{display:none}
+.stn .dot{width:44px;height:44px;border-radius:50%;border:3px solid var(--ink);background:var(--panel);display:grid;place-items:center;font-weight:700;margin-bottom:8px;position:relative;z-index:1}
+.stn.bad .dot{background:var(--brick);border-color:var(--brick);color:#fff}
+.stn.warn .dot{border-color:var(--amber);color:var(--amber)}
+.stn b{display:block;line-height:1.25}
+.stn span{display:block;font-size:13px;color:var(--soft);line-height:1.35}
+.meter{height:12px;background:color-mix(in srgb,var(--ink) 10%,transparent);position:relative;margin:6px 0 2px;max-width:420px}
+.meter i{position:absolute;inset:0 auto 0 0;background:var(--brick)}
+.meter u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
 button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
 button:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
 button:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
 button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
-.route{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;padding-top:8px}
+.scen{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.route{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding-top:8px}
 .route:before{content:"";position:absolute;left:7%;right:7%;top:38px;height:4px;background:var(--rule)}
 .prog{position:absolute;left:7%;top:38px;height:4px;background:var(--ink);width:0;transition:width .5s ease}
 .gate{position:relative;text-align:center;padding:0 4px;background:none;border:0;min-height:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
 .gate:hover{background:none}
-.dot{width:64px;height:64px;margin:6px auto 8px;border-radius:50%;border:3px solid var(--rule);background:var(--panel);display:grid;place-items:center;font-weight:700;font-size:20px;color:var(--soft);transition:all .3s}
-.gate.pass .dot{border-color:var(--ok);background:var(--ok);color:var(--panel)}
+.gate .dot{width:64px;height:64px;margin:6px auto 8px;border-radius:50%;border:3px solid var(--rule);background:var(--panel);display:grid;place-items:center;font-weight:700;font-size:20px;color:var(--soft);transition:all .3s}
+.gate.pass .dot{border-color:var(--ink);background:var(--ink);color:var(--panel)}
 .gate.stop .dot{border-color:var(--brick);background:var(--brick);color:#fff}
 .gate.skip .dot{border-style:dashed}
 .gate.sel .dot{box-shadow:0 0 0 5px color-mix(in srgb,var(--brick) 35%,transparent)}
 .gate b{display:block;font-size:15px;line-height:1.2}
 .gate span{display:block;font-size:13px;color:var(--soft);line-height:1.3}
 .card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:22px;border-top:2px solid var(--ink);padding-top:16px}
-.card h3{margin:0 0 6px;font-size:20px;line-height:1.2}
 .card.stopped{border-top-color:var(--brick)}
 .ev{font-size:15px;border-left:3px solid var(--rule);padding:4px 0 4px 14px;margin:0;list-style:none}
 .ev li{margin:0 0 4px}
@@ -68,16 +92,21 @@ td{border-bottom:1px solid var(--rule);padding:9px 10px;vertical-align:top}
 td.id,td.when{white-space:nowrap;font-variant-numeric:tabular-nums}
 .k{display:inline-block;font-size:13px;font-weight:500;padding:0 6px;border:1px solid var(--soft);white-space:nowrap}
 .k.c{border-color:var(--ink)}
+.k.i{border-color:var(--amber);color:var(--amber)}
 .k.n{border-color:var(--brick);color:var(--brick)}
 .hi td{background:var(--brickbg)}
 .src{font-size:13px;color:var(--soft)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
-.rep{background:var(--panel);border:1px solid var(--rule);padding:18px}
+.rd{list-style:none;padding:4px 18px;margin:0}
+.rd li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;border-top:1px solid var(--rule);padding:9px 0}
+.rd .m{font-weight:700;white-space:nowrap}
+.mand{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px;font-size:15px;margin:0}
+.mand dt{color:var(--soft)}
+.mand dd{margin:0;font-weight:500;overflow-wrap:anywhere}
 .rep li{margin:0 0 10px;list-style:none}
 .rep ul{padding:0;margin:0}
 .rep .src{display:block}
-.chain{display:grid;gap:0;background:var(--panel);border:1px solid var(--rule)}
-.blk{display:grid;grid-template-columns:3em minmax(0,1fr) auto;gap:12px;padding:10px 14px;border-bottom:1px solid var(--rule);align-items:start}
+.chainlog{display:grid;background:var(--panel);border:1px solid var(--rule)}
+.blk{display:grid;grid-template-columns:3em minmax(0,1fr) auto;gap:12px;padding:9px 14px;border-bottom:1px solid var(--rule);align-items:start}
 .blk:last-child{border-bottom:0}
 .blk .n{font-weight:700;font-variant-numeric:tabular-nums}
 .blk code{font-size:13px;color:var(--soft);overflow-wrap:anywhere}
@@ -85,88 +114,143 @@ td.id,td.when{white-space:nowrap;font-variant-numeric:tabular-nums}
 .blk.bad{background:var(--brickbg)}
 .blk.bad .st{color:var(--brick)}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-#chainMsg{font-weight:500;margin:6px 0 0}
+#chainMsg{font-weight:500;margin:6px 0 0;min-height:1.5em}
 .rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;counter-reset:r;padding:0;margin:0}
 .rules li{list-style:none;border-top:1px solid var(--rule);padding:12px 0 12px 2.2em;position:relative}
 .rules li:before{counter-increment:r;content:counter(r);position:absolute;left:0;top:12px;font-weight:700;color:var(--brick)}
 .rules b{display:block}
-.tools td:first-child{font-weight:700;white-space:nowrap}
+.months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;margin:0;padding:0;list-style:none}
+.months li{border-top:2px solid var(--ink);padding:10px 0 16px}
+.months b{display:block}
+.months span{font-size:13px;color:var(--soft)}
+td.nm{font-weight:700}
 footer{border-top:2px solid var(--ink)}
-@media(max-width:900px){.top,.card,.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){.route{grid-template-columns:minmax(0,1fr);gap:6px}.route:before,.prog{display:none}.gate{display:grid;grid-template-columns:52px minmax(0,1fr);text-align:left;align-items:center;gap:12px}.dot{width:46px;height:46px;margin:0;font-size:17px}.rules{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);font-weight:700;color:var(--soft);text-align:left;flex:none;width:6.5em}.blk{grid-template-columns:2em minmax(0,1fr)}.blk .st{grid-column:2}}
-@media(prefers-reduced-motion:reduce){.prog,.dot{transition:none}}
+@media(max-width:900px){.top,.card,.two{grid-template-columns:minmax(0,1fr)}.months{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.route{grid-template-columns:minmax(0,1fr);gap:6px}.route:before,.prog{display:none}.gate{display:grid;grid-template-columns:52px minmax(0,1fr);text-align:left;align-items:center;gap:12px}.gate .dot{width:46px;height:46px;margin:0;font-size:17px}.rules,.months{grid-template-columns:minmax(0,1fr)}.chain{grid-template-columns:minmax(0,1fr);gap:10px}.stn{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:0}.stn:after{top:44px;bottom:-10px;left:20px;right:auto;width:4px;height:auto}.stn .dot{margin:0}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);font-weight:700;color:var(--soft);text-align:left;flex:none;width:6.5em}.blk{grid-template-columns:2em minmax(0,1fr)}.blk .st{grid-column:2}.figs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ws{grid-template-columns:minmax(0,1fr)}.rd li{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.prog,.gate .dot{transition:none}}
 </style>
 </head>
 <body>
 <header class="band"><div class="wrap top">
   <div>
-    <h1>An AI-assisted programme office built so it cannot quietly break things</h1>
-    <p class="lede">Agents keep the RAID register, write the weekly report from delivery data and log every decision. Every change they make to client data passes the same seven gates, and every act, including every refusal, lands in an audit trail that anyone can check.</p>
-    <p class="small">Sample programme with made-up data: a global SAP S/4HANA move, Phase 1, week 23. No client, system or person on this page is real.</p>
+    <h1>An SAP transformation control office: what will go wrong next week, with the evidence</h1>
+    <p class="lede">Most programme offices report last week. This one also flags what is likely to go wrong next, why, which workstreams it reaches and what leadership can do about it. Agents work across SAP Cloud ALM, the plan, test and migration results, Microsoft 365 and SAP knowledge sources. They find, correlate and draft. People decide.</p>
+    <p>Every claim shows how it was reached: <span class="k c">computed</span> from records, <span class="k">quoted</span> from a document, <span class="k i">inferred</span> as an analyst's conclusion, or <span class="k n">unknown</span>. Where evidence is missing it says so; where authority is missing it stops; where conditions change, it reassesses.</p>
+    <p class="small">Simulated programme: a global SAP S/4HANA Cloud Private Edition transformation, Wave 1, SAP Activate Realize phase, week 23, preparing for integration testing, UAT and cutover rehearsal 1. Every organisation, person, figure and log entry is made up to show the method.</p>
   </div>
-  <div class="figs" id="figs"></div>
+  <div class="cock" aria-label="Programme cockpit">
+    <div class="cockhd"><b>Wave 1 · Realize · week 23</b><span class="flag">At risk</span></div>
+    <div class="figs" id="figs"></div>
+    <div class="ws" id="ws"></div>
+    <div class="assure" id="assure"></div>
+  </div>
 </div></header>
 
-<nav class="scroll" aria-label="Sections"><a href="#route">Safe change route</a><a href="#monday">Monday pack</a><a href="#raid">RAID register</a><a href="#report">Weekly report</a><a href="#decisions">Decision log</a><a href="#audit">Audit trail</a><a href="#rules">Rules for agents</a><a href="#tools">Where the tools fit</a></nav>
+<nav class="scroll" aria-label="Sections"><a href="#alert">Early warning</a><a href="#gate">Realize exit</a><a href="#monday">Monday pack</a><a href="#raid">RAID</a><a href="#report">Weekly report</a><a href="#decisions">Decisions</a><a href="#exec">Governed execution</a><a href="#audit">Audit trail</a><a href="#agents">Agents and tools</a><a href="#plan">Six months</a></nav>
 
-<section class="band" id="route"><div class="wrap">
-  <h2>One change, seven gates: any gate can stop it</h2>
-  <p>The gates work like SAP Activate’s quality gates, at the size of a single change: nothing moves on until the gate’s evidence is there. Pick a scenario, then click a gate to read what it checked.</p>
-  <div class="board">
-    <div class="scen" id="scen" role="group" aria-label="Scenario"></div>
-    <div class="route" id="gates"><div class="prog" id="prog"></div></div>
-    <div class="card" id="card" aria-live="polite"></div>
+<section class="band" id="alert"><div class="wrap">
+  <h2>Early warning: a data defect is heading for cutover rehearsal 1</h2>
+  <p>No workstream has reported this as a cutover risk. The Programme Intelligence Agent found it by joining evidence from three workstreams.</p>
+  <div class="panel">
+    <div class="alerthd"><b>Alert PI-023</b><span class="k i">inferred</span><span class="small">Raised Wed 9 Dec 06:40 · awaiting the data migration and P2P leads</span></div>
+    <div><b>Business partner migration rejection rate: 4.1%</b> <span class="small">against a 2% exit criterion</span></div>
+    <div class="meter" aria-hidden="true"><i style="width:82%"></i><u style="left:40%"></u></div>
+    <div class="small" style="max-width:420px;display:flex;justify-content:space-between"><span>0%</span><span>2% limit</span><span>5%</span></div>
+    <div class="chain" id="chain"></div>
+    <div class="two">
+      <div><h3>Recommended management action</h3><p>Validate the chain with the data migration and P2P leads. Assess the float left between the cleansing finish and rehearsal 1, and ask for a recovery plan before the steering committee on 16 Dec.</p></div>
+      <div><h3>What this does not yet know</h3><p>Schedule impact: <span class="k n">unknown</span>, because the plan has no float figure for the mock rerun. Whether cleansing can finish early: <span class="k n">unknown</span>.</p><p class="src">Sources: Migration Cockpit messages, mock load 2; RAID R-27; plan lines 3.4.1 and 4.3.2; Cloud ALM test scope for P2P end-to-end.</p></div>
+    </div>
   </div>
+</div></section>
+
+<section class="band" id="gate"><div class="wrap two">
+  <div>
+    <h2>Realize exit readiness: 3 of 8 criteria evidenced</h2>
+    <p>The SAP Activate quality gate between Realize and Deploy. Agents gather the evidence for each criterion from Cloud ALM and the registers. They do not approve progression; the steering committee does.</p>
+    <p><b>Agent recommendation:</b> do not approve progression until the five open criteria are met or formally waived.</p>
+    <p class="small">Criteria and evidence are illustrative. A real gate uses the programme's approved exit criteria.</p>
+  </div>
+  <ul class="rd panel" id="ready"></ul>
 </div></section>
 
 <section class="band" id="monday"><div class="wrap">
   <h2>Monday pack: agents collect, a person reads, judges and sends</h2>
-  <p>The weekly chasing and collating is done by agents before 08:00. Every gap is shown as a gap and handed to a person, never filled in.</p>
+  <p>The weekly chasing and collating is done by agents before 08:00 on Monday. Every gap is shown as a gap and handed to a person, never filled in.</p>
   <div class="scroll"><table class="stack" id="monT"></table></div>
 </div></section>
 
 <section class="band" id="raid"><div class="wrap">
-  <h2>RAID register: each item names its evidence</h2>
-  <p>Agents raise items from delivery data. A label shows how each item was arrived at: <span class="k c">computed</span> from records, <span class="k">quoted</span> from a document, or <span class="k n">unknown</span> where the data is missing. Nothing is closed by an agent.</p>
+  <h2>RAID register: each item names its evidence and how it was reached</h2>
+  <p>Agents draft items; the owner accepts, changes or rejects them. Nothing is closed by an agent.</p>
   <div class="scroll"><table class="stack" id="raidT"></table></div>
 </div></section>
 
 <section class="band" id="report"><div class="wrap two">
   <div>
     <h2>Weekly report: every line traces to a source</h2>
-    <p>The agent drafts; the PMO lead reads and signs. A line with no source is printed as unknown, never smoothed over. Prose may describe a fact, but never invent one.</p>
-    <p class="small">Draft prepared Tue 8 Dec 07:30 from the sources listed under each line.</p>
+    <p>The Reporting Agent drafts; the PMO lead reads and signs. A line with no source is printed as unknown. An inference is labelled as one.</p>
+    <p class="small">Draft prepared Wed 9 Dec 07:30, covering up to Tue 8 Dec 18:00.</p>
   </div>
-  <div class="rep"><ul id="repL"></ul></div>
+  <div class="panel rep"><ul id="repL"></ul></div>
 </div></section>
 
 <section class="band" id="decisions"><div class="wrap">
-  <h2>Decision log: who decided, on what, and how to undo it</h2>
+  <h2>Decision register: is each decision still safe to rely on?</h2>
+  <p>A business decision can stay valid while the authority to carry out one particular change lapses. The register keeps the two apart, and watches the conditions each decision rests on.</p>
   <div class="scroll"><table class="stack" id="decT"></table></div>
 </div></section>
 
-<section class="band" id="audit"><div class="wrap">
-  <h2>Audit trail: tamper with a line and the chain shows it</h2>
-  <p>Each entry carries the fingerprint (SHA-256) of the one before. Change any past entry and every fingerprint after it stops matching. This check runs in your browser, now.</p>
-  <div class="ctl"><button id="vBtn">Verify the chain</button><button id="tBtn">Edit entry 4 quietly</button><button id="rBtn">Reset</button></div>
-  <p id="chainMsg" aria-live="polite"></p>
-  <div class="chain" id="chain"></div>
+<section class="band" id="exec"><div class="wrap">
+  <h2>Governed execution: when an agent does change data</h2>
+  <p>The PMO agents never write business data. A data change belongs to the data migration or master-data function. When that function uses a specialist agent, the change passes seven gates under a mandate, and any gate can stop it. Pick a scenario, then click a gate.</p>
+  <div class="panel">
+    <div class="scen" id="scen" role="group" aria-label="Scenario"></div>
+    <div class="route" id="gates"><div class="prog" id="prog"></div></div>
+    <div class="card" id="card" aria-live="polite"></div>
+  </div>
+  <div class="two" style="margin-top:22px">
+    <div class="panel">
+      <h3>Execution mandate M-2026-023</h3>
+      <p class="small">Machine-readable approval, checked by the governance service before every write.</p>
+      <dl class="mand" id="mand"></dl>
+    </div>
+    <div>
+      <h3>What every gate also checks</h3>
+      <p>Identity of the agent and the approver, segregation of duties (the approver is never the proposer), environment (test clients only), the mandate's expiry, whether the records changed since the dry run, and the stop switch.</p>
+      <h3>How a change is undone</h3>
+      <p>Not by restoring tables in a shared system: other valid work may have happened since. The change is reversed by a compensating update from the captured original values, after checking each record for changes made in between.</p>
+    </div>
+  </div>
 </div></section>
 
-<section class="band" id="rules"><div class="wrap">
-  <h2>Ten rules for agents on a client's data</h2>
+<section class="band" id="audit"><div class="wrap">
+  <h2>Audit trail: every act and every refusal, chained</h2>
+  <p>Each entry carries the fingerprint (SHA-256) of the one before, so a quiet edit to a past entry breaks every fingerprint after it. Try it; the check runs in your browser.</p>
+  <div class="ctl"><button id="vBtn">Verify the chain</button><button id="tBtn">Edit entry 5 quietly</button><button id="wBtn">Rewrite the whole chain</button><button id="rBtn">Reset</button></div>
+  <p id="chainMsg" aria-live="polite"></p>
+  <div class="chainlog" id="chainlog"></div>
+  <p class="small" style="margin-top:12px">What a chain alone cannot do: someone with full access can rewrite every entry and recompute every fingerprint, and the chain will still check out. That is why the last fingerprint is copied, at each checkpoint, to storage the programme does not control and signed by a separately held key. "Rewrite the whole chain" shows the copy catching what the chain cannot.</p>
+</div></section>
+
+<section class="band" id="agents"><div class="wrap">
+  <h2>Agents with job titles and limits, and where each tool fits</h2>
+  <div class="scroll"><table class="stack" id="agT"></table></div>
+  <div class="scroll" style="margin-top:22px"><table class="stack" id="toolT"></table></div>
+  <p class="small" style="margin-top:10px">Tool roles describe how this programme office would use each one. They are not product claims.</p>
+  <h3 style="margin-top:26px">Ten rules for agents on a client's data</h3>
   <ol class="rules" id="rulesL"></ol>
 </div></section>
 
-<section class="band" id="tools"><div class="wrap">
-  <h2>Where the tools fit: all of them inside the same gates</h2>
-  <div class="scroll"><table class="stack tools" id="toolT"></table></div>
-  <p class="small" style="margin-top:10px">Tool roles describe how this programme office would use each one. They are not product claims.</p>
+<section class="band" id="plan"><div class="wrap">
+  <h2>Six months: understand first, read-only next, narrow writes last</h2>
+  <ol class="months" id="months"></ol>
+  <p class="small">Month 1 sets the baseline: hours spent on reporting, chasing and gate evidence, and how late risks surfaced. Every later claim of improvement is measured against it, not assumed.</p>
 </div></section>
 
 <footer class="band"><div class="wrap">
-  <p>Built with Claude, an AI assistant; commissioned and directed by Capt. Anil Sharma. The programme, names, figures and log entries are made up to show the method.</p>
+  <p>Built with Claude, an AI assistant; commissioned and directed by Capt. Anil Sharma. The programme, names, figures and log entries are made up to show the method. Live use would need the client's own systems, approvals and validation.</p>
 </div></footer>
 
 <script>
@@ -176,181 +260,142 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
+const K={c:['c','computed'],q:['','quoted'],i:['i','inferred'],n:['n','unknown']};
+const kk=k=>`<span class="k ${K[k][0]}">${K[k][1]}</span>`;
 
-const G=[
- ['Propose','agent states the change'],
- ['Dry run','what would change'],
- ['Checkpoint','backup made and proven'],
- ['Approve','named person says yes'],
- ['Apply','within the approved scope'],
- ['Verify','result checked against plan'],
- ['Revert','ready, used if needed']
-];
+/* cockpit */
+const FIG=[['77.7%','system test pass rate, +16.4 points on last week'],['4.1%','migration rejection rate; limit 2%'],['3','critical dependencies (inferred)'],['Unknown','budget forecast: finance extract missing']];
+$('figs').innerHTML=FIG.map(f=>`<div><b>${f[0]}</b><span>${esc(f[1])}</span></div>`).join('');
+const WS=[['Finance','On track','ok'],['Procurement','At risk','risk'],['Data migration','Critical','crit'],['Integration','No update','unk'],['Testing','At risk','risk'],['Security','On track','ok']];
+$('ws').innerHTML=WS.map(w=>`<div><span>${w[0]}</span><span class="st-${w[2]}">${esc(w[1])}</span></div>`).join('');
+$('assure').textContent='Agent assurance: 2 unsafe acts stopped · 0 production writes · 13 audit entries this week. Workstream status is simulated; a real one follows approved exit criteria.';
+
+/* alert chain */
+const CH=[['bad','1','Business partner cleansing','Due 18 Dec. 2,870 of 70,000 records rejected in mock load 2.'],['warn','2','Mock load 3 (rerun)','Cannot start until cleansing is accepted. Plan line 3.4.1.'],['warn','3','P2P end-to-end test','Needs valid supplier master data. 41 cases in scope.'],['warn','4','Cutover rehearsal 1','Readiness at risk. Also waits on treasury bank-file sign-off (D-09).']];
+$('chain').innerHTML=CH.map(c=>`<div class="stn ${c[0]}"><div class="dot">${c[1]}</div><div><b>${esc(c[2])}</b><span>${esc(c[3])}</span></div></div>`).join('');
+
+/* readiness */
+const RD=[['met','Cutover rehearsal 1 plan approved','Steering committee minutes, 2 Dec','q'],['met','Recovery procedure demonstrated in QAS','Test record TR-118, 3 Dec','q'],['met','Security roles and SoD accepted','Security lead sign-off in Cloud ALM, 4 Dec','q'],['not met','Migration within rejection threshold','4.1% against 2% (mock load 2)','c'],['not met','Mandatory integration-test scenarios accepted','412 of 530 passed; 25 blocked; 32 not run','c'],['not met','High-priority defects resolved or waived','6 high-priority defects open','c'],['unknown','Treasury interface sign-off','Not found in the decision log or Cloud ALM. It may exist elsewhere; not evidenced','n'],['unknown','Business readiness accepted','Key-user availability for January not yet known','n']];
+$('ready').innerHTML=RD.map(r=>`<li><span class="m ${r[0]==='met'?'st-ok':r[0]==='not met'?'st-crit':'st-unk'}">${r[0]==='met'?'✓ Met':r[0]==='not met'?'✕ Not met':'? Unknown'}</span><span><b>${esc(r[1])}</b><br><span class="src">${esc(r[2])}</span> ${kk(r[3])}</span></li>`).join('');
+
+/* monday pack */
+const M=[['Stream status updates','7 stream leads, weekly form in Teams','6 of 7 received; Integration missing','Chase sent by the PMO lead; the cockpit shows Integration as unknown'],['Meeting actions','Notes from 5 meetings','14 actions found; 12 with an owner and a date','2 without an owner go back to the meeting chair, not guessed'],['Test progress','SAP Cloud ALM, Mon 06:00 export','530 planned, 498 executed: 412 passed, 61 failed, 25 blocked; 32 not run','None'],['Defects','Test tool, Mon 06:00 export','38 open, 6 of them high priority','Stream leads confirm the 6'],['RAID changes','RAID register since last Monday','3 new drafts, 1 closed by its owner','Owners accept or reject the drafts'],['Steering pack','Copilot draft in the client’s Microsoft 365','9 slides drafted from the rows above','PMO lead reads, edits and sends']];
+$('monT').innerHTML='<thead><tr><th>Input</th><th>Collected from</th><th>What the agent found</th><th>Needs a person</th></tr></thead><tbody>'+M.map(m=>`<tr><td class="nm">${esc(m[0])}</td><td class="src">${esc(m[1])}</td><td>${esc(m[2])}</td><td>${esc(m[3])}</td></tr>`).join('')+'</tbody>';
+
+/* raid */
+const R=[['PI-023','Risk','Cutover rehearsal 1 readiness threatened by the business partner defect chain (see Early warning).','Programme Intelligence','R-27, plan 3.4.1 and 4.3.2, Cloud ALM P2P scope','i','Data migration lead','Draft: awaiting owner',1],['R-27','Risk','Mock load 2: 4.1% of business partner records failed validation, against a 2% exit criterion.','Data Migration Assurance','Migration Cockpit messages: 2,870 of 70,000','c','Data migration lead','Open: cleansing to 18 Dec',0],['R-31','Risk','The pre-change extract job wrote an empty file and still reported success.','Data Migration Assurance','Job log 8 Dec 10:20: file 0 bytes; message “no read authorisation”','q','Security and authorisations lead','Mitigated 11:40: role corrected, job now refuses an empty file; closure by owner',0],['I-12','Issue','Inbound order messages from the warehouse system wait over 2 hours in integration test.','Programme Intelligence','Interface monitoring, 7 days: median wait 2 h 14 min','c','Integration lead','Open: ticket with the warehouse system supplier',0],['D-09','Dependency','Cutover rehearsal 1 needs the bank file format signed off by treasury.','Release and Cutover','Plan line 4.3.2; sign-off not found in the decision log or Cloud ALM','q','Finance stream lead','Sign-off not evidenced; due 15 Dec',0],['I-14','Issue','Two transports depend on each other but sit in different import windows.','Release and Cutover','QAS transport list; import plan week 24','c','Release manager','Open: windows to be merged',0],['R-29','Risk','A Joule answer used in the fit-to-standard notes disagrees with the SAP Note it cites.','Knowledge Assurance','Answer text vs SAP Note text, 3 Dec','q','Solution architect','Open: a person reads the Note',0],['A-05','Assumption','Key users are free 3 days a week for UAT from January.','Person','Resource plan v7; January rosters not yet published','n','PMO lead','Check when rosters arrive',0]];
+$('raidT').innerHTML='<thead><tr><th>ID</th><th>Type</th><th>Item</th><th>Raised by</th><th>Evidence</th><th>How</th><th>Owner</th><th>Status</th></tr></thead><tbody>'+R.map(r=>`<tr${r[8]?' class="hi"':''}><td class="id">${r[0]}</td><td>${r[1]}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td class="src">${esc(r[4])}</td><td>${kk(r[5])}</td><td>${esc(r[6])}</td><td>${esc(r[7])}</td></tr>`).join('')+'</tbody>';
+
+/* report */
+const L=[['c','Integration test: 412 of 530 planned cases passed (77.7%), up from 61.3%. 61 failed, 25 blocked, 32 not yet run.','SAP Cloud ALM export, Mon 7 Dec 06:00'],['c','Mock load 2 failed its exit criterion: 4.1% of business partner records rejected against a 2% limit.','Migration Cockpit messages, mock load 2'],['i','Cutover rehearsal 1 is at risk through the business partner defect chain (alert PI-023). Owners have not yet confirmed.','R-27, plan lines 3.4.1 and 4.3.2'],['q','Treasury sign-off on the bank file format is not evidenced in the decision log or Cloud ALM; the plan needs it by 15 Dec.','Plan v7 line 4.3.2'],['c','2 agent acts were stopped: one data request outside scope, one change with an empty restore point. No production system was written to.','Audit trail, entries 2 and 5'],['n','Key-user availability for January UAT: unknown until rosters are published.','No source yet'],['n','Budget forecast: unknown. The finance extract due Mon 7 Dec did not arrive.','Finance, not received']];
+$('repL').innerHTML=L.map(l=>`<li>${kk(l[0])} ${esc(l[1])}<span class="src">Source: ${esc(l[2])}</span></li>`).join('');
+
+/* decisions */
+const D=[['D-14','1 Dec','Harmonise supplier payment terms to net 30 for company code 1000, test client first.','Finance process owner (business)','P2P design v3','Valid as a business decision. Reassess if the P2P design changes.'],['M-2026-021','8 Dec','Execution of D-14 in QAS 200, first attempt.','Not issued','Checkpoint failed at 10:20','Never issued: no restore point. The business decision D-14 stands.'],['D-16','8 Dec 10:35','Rerun only after the extract job is fixed and refuses empty files.','Data migration lead','R-31; audit entry 5','Satisfied at 14:05 (audit entry 10).'],['M-2026-023','8 Dec 14:12','Execution of D-14 in QAS 200, rerun: 1,223 records, payment terms only.','Data migration lead (execution)','Dry run 14:02, checkpoint 14:05','Used once at 14:14, verified 14:16, expired 14:42.'],['D-17','2 Dec','Cutover rehearsal 1 plan approved, rehearsal in January.','Steering committee','Rehearsal plan v2','Reassess: two of its assumptions are now at risk (PI-023, D-09). Inferred.']];
+$('decT').innerHTML='<thead><tr><th>ID</th><th>When</th><th>Decision or mandate</th><th>Authority</th><th>Evidence at approval</th><th>Still safe to rely on?</th></tr></thead><tbody>'+D.map(d=>`<tr><td class="id">${d[0]}</td><td class="when">${d[1]}</td><td>${esc(d[2])}</td><td>${esc(d[3])}</td><td class="src">${esc(d[4])}</td><td>${esc(d[5])}</td></tr>`).join('')+'</tbody>';
+
+/* sha-256 */
+const P=[];for(let n=2;P.length<64;n++){if(P.every(p=>n%p))P.push(n)}
+const KK=P.map(p=>Math.floor((Math.cbrt(p)%1)*4294967296)|0);
+const H0=P.slice(0,8).map(p=>Math.floor((Math.sqrt(p)%1)*4294967296)|0);
+function sha256(str){const b=new TextEncoder().encode(str),l=b.length,w=new Uint32Array(((l+9+63)>>6)<<4);for(let i=0;i<l;i++)w[i>>2]|=b[i]<<(24-(i&3)*8);w[l>>2]|=0x80<<(24-(l&3)*8);w[w.length-1]=l*8;let H=H0.slice();const W=new Uint32Array(64),r=(x,n)=>(x>>>n)|(x<<(32-n));for(let j=0;j<w.length;j+=16){for(let t=0;t<64;t++){if(t<16)W[t]=w[j+t];else{const a=W[t-15],c=W[t-2];W[t]=(W[t-16]+(r(a,7)^r(a,18)^(a>>>3))+W[t-7]+(r(c,17)^r(c,19)^(c>>>10)))|0}}let[a,b2,c,d,e,f,g,h]=H;for(let t=0;t<64;t++){const t1=(h+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+KK[t]+W[t])|0,t2=((r(a,2)^r(a,13)^r(a,22))+((a&b2)^(a&c)^(b2&c)))|0;h=g;g=f;f=e;e=(d+t1)|0;d=c;c=b2;b2=a;a=(t1+t2)|0}H=[a,b2,c,d,e,f,g,h].map((v,i)=>(v+H[i])|0)}return H.map(v=>(v>>>0).toString(16).padStart(8,'0')).join('')}
+
+/* mandate */
+const PLAN='QAS/200|CC1000|BP-supplier company-code|PaymentTerms->NET30 key|1223 records|plan v2 14:02';
+const MD=[['Mandate','M-2026-023'],['Capability','Supplier company-code update'],['Environment','QAS, client 200; production denied'],['Scope','Company code 1000; 1,223 records'],['Field','Payment terms (the configured net-30 key)'],['Excluded','Purchasing organisation data, bank details'],['Plan fingerprint',sha256(PLAN).slice(0,24)+'…'],['Business approval','D-14, finance process owner'],['Execution approval','Data migration lead, 14:12'],['Valid','30 minutes, to 14:42'],['Attempts','1; delegation not permitted'],['On any mismatch','Stop and escalate']];
+$('mand').innerHTML=MD.map(m=>`<dt>${esc(m[0])}</dt><dd>${esc(m[1])}</dd>`).join('');
+
+/* execution scenarios */
+const G=[['Propose','purpose, scope, authority'],['Dry run','exact changes'],['Checkpoint','originals captured, proven'],['Approve','mandate bound to plan'],['Apply','approved interface only'],['Verify','independent reconcile'],['Recover','compensating change']];
 const S={
- ok:{name:'Clean change',title:'Payment terms on 1,240 supplier (business partner) records in the test client',stop:-1,
-  g:[
-   ['Agent B prepares a mass-change run setting payment terms to 30 days net on 1,240 supplier (business partner) records, company-code data, in the test client (QAS 200), per decision D-14.','Scope: one field, one client, test system only. Configuration is not touched; that moves only by transport.'],
-   ['Dry run compares the planned values with today\u2019s: 1,240 records, 1 field, 0 deletions, 0 new records.','17 suppliers already had 30 days net and are left out, so 1,223 will change.'],
-   ['Pre-change extract of the 1,240 records taken and read back in full: row count matches, every field present. Change documents confirmed active for these fields.','A restore point counts only if it is not empty and reads back.'],
-   ['Approved by the data migration lead (named in the log) at 10:42, with the dry-run summary in front of them.','The agent cannot approve its own change.'],
-   ['Applied: 1,223 records updated. Nothing outside the approved field or client was touched.','The agent’s write access ends when the change ends.'],
-   ['Read-back: 1,240 of 1,240 show 30 days net; the change documents list 1,223 changes to that one field and nothing else.','Verified against the plan, not against the agent\u2019s own report.'],
-   ['Not needed. The revert script stays filed with the change for 30 days.','Undo is prepared before apply, so it is never improvised.']
-  ]},
- empty:{name:'Backup came out empty',title:'Same change, but the pre-change extract is empty',stop:2,
-  g:[
-   ['Agent B proposes the same payment-term change in QAS 200.','Scope unchanged.'],
-   ['Dry run: 1,223 records would change, 1 field, 0 deletions.','Fine so far.'],
-   ['Extract job reported success, but the file is 0 bytes: its technical user lacked read authorisation for supplier company-code data, and the job wrote an empty file.','STOP. The change does not run without a restore point. The agent raises risk R-31 and the job owner is told.'],
-   ['Not asked. No one is asked to approve a change that has no restore point.',''],
-   ['Not run.',''],
-   ['Not run.',''],
-   ['Nothing to revert. The data is untouched.','']
-  ]},
- drift:{name:'Result differs from plan',title:'Change applied, but the read-back finds 3 extra fields changed',stop:5,
-  g:[
-   ['Agent B proposes the payment-term change in QAS 200.','Scope: one field.'],
-   ['Dry run: 1,223 records, 1 field.',''],
-   ['Pre-change extract read back: 1,240 records, row count matches.',''],
-   ['Approved by the data migration lead at 10:42.',''],
-   ['Applied: 1,223 records updated.',''],
-   ['Read-back finds 3 fields changed on 58 records that were not in the plan: a mapping rule also updated the dunning procedure.','STOP. The result does not match what was approved.'],
-   ['Reverted by the same named lead from the pre-change extract, checked field by field against the change documents: 1,240 records back to their prior values.','The mapping rule goes back to the migration team as risk R-32. Nothing reaches production.']
-  ]},
- scope:{name:'Agent asks outside its scope',title:'The reporting agent asks to read HR pay data',stop:0,
-  g:[
-   ['Agent C (reporting) asks to read HR pay records to cost the key-user overtime.','STOP. HR pay data is outside this agent’s data scope. The request is refused and logged; the PMO lead is told.'],
-   ['Not run.',''],['Not run.',''],['Not run.',''],['Not run.',''],['Not run.',''],['Nothing to revert. No data was read.','']
-  ]}
+ ok:{name:'Rerun after the fix (14:00)',title:'Payment terms, company code 1000, QAS 200: the rerun under D-16',stop:-1,g:[
+  ['Specialist master-data agent re-proposes D-14 under D-16: payment terms to the net-30 key, supplier company-code data, company code 1000, QAS 200.','Business purpose: D-14. Authority: none yet; it must be granted at gate 4.'],
+  ['14:02. 1,240 supplier company-code records examined, 17 already compliant, 1,223 to change. No deletions, no new records, no other fields.','Records changed since the 10:18 dry run: 0.'],
+  ['14:05. Original values of all 1,240 records captured and read back in full; counts match; the compensating update was rehearsed on 3 Dec (TR-118).','A restore point counts only if it is non-empty, reads back and has a tested way to use it.'],
+  ['14:12. Data migration lead approves mandate M-2026-023, bound to the plan fingerprint, valid 30 minutes.','The proposer cannot approve. Business approval (D-14) and execution approval are separate.'],
+  ['14:14. 1,223 records updated through the approved interface. The governance service rechecked the mandate and the record state immediately before.','The agent holds no write access outside the mandate.'],
+  ['14:16. The governance service, not the agent, reads back all 1,240: payment terms match the plan; change documents show 1,223 changes to that field. System-maintained fields (changed-by, changed-on) are excluded from the comparison by rule.','Verified against the approved plan, not the agent’s own report.'],
+  ['Not needed. The captured originals are kept with the change for 30 days.','']]},
+ empty:{name:'Empty restore point (10:20)',title:'First attempt: the extract job wrote an empty file',stop:2,g:[
+  ['10:16. Specialist master-data agent proposes D-14 in QAS 200.','Scope unchanged.'],
+  ['10:18. 1,240 examined, 17 compliant, 1,223 to change.',''],
+  ['10:20. The extract job reported success but wrote 0 bytes. Its log carries the message “no read authorisation” for supplier company-code data.','STOP. No restore point, no change. R-31 drafted; the security lead confirmed the cause at 11:05 and corrected the role at 11:40.'],
+  ['Not asked. No one is asked to approve a change without a restore point.',''],['Not run.',''],['Not run.',''],['Nothing to recover. The data is untouched.','']]},
+ drift:{name:'If verification had failed',title:'Illustrative: the read-back finds more changed than was approved',stop:5,g:[
+  ['As in the rerun.',''],['As in the rerun.',''],['As in the rerun.',''],['As in the rerun.',''],['As in the rerun.',''],
+  ['Illustrative: on 58 records a second field changed (the dunning procedure), through a mapping rule nobody listed in the plan.','STOP. The result does not match the mandate. The mandate is withdrawn at once.'],
+  ['A compensating update restores the captured original values on the affected records, after checking each for changes made since 14:14. Reconciled again by the governance service.','The mapping rule goes to the migration team as a new risk. Nothing reaches production.']]},
+ scope:{name:'Outside its scope (Mon 11:15)',title:'The Reporting Agent asks to read HR pay data',stop:0,g:[
+  ['Reporting Agent asks to read HR pay records to cost key-user overtime.','STOP. HR pay data is outside its data scope. Refused by the governance service, logged as entry 2; the PMO lead is told.'],
+  ['Not run.',''],['Not run.',''],['Not run.',''],['Not run.',''],['Not run.',''],['Nothing to recover. No data was read.','']]}
 };
-let cur='ok',sel=0;
-
-function drawScen(){
- $('scen').innerHTML=Object.entries(S).map(([k,v])=>`<button data-s="${k}" aria-pressed="${k===cur}">${esc(v.name)}</button>`).join('');
-}
+let cur='ok',sel=5;
+function drawScen(){$('scen').innerHTML=Object.entries(S).map(([k,v])=>`<button data-s="${k}" aria-pressed="${k===cur}">${esc(v.name)}</button>`).join('')}
 function drawRoute(){
  const s=S[cur];
- const html=G.map((g,i)=>{
+ $('gates').innerHTML='<div class="prog" id="prog"></div>'+G.map((g,i)=>{
   let c=s.stop<0||i<s.stop?'pass':(i===s.stop?'stop':'skip');
   if(cur==='drift'&&i===6)c='pass';
   if(s.stop<0&&i===6)c='skip';
   const mark=c==='pass'?'✓':c==='stop'?'!':String(i+1);
   return `<button class="gate ${c}${i===sel?' sel':''}" data-g="${i}" aria-label="Gate ${i+1}: ${esc(g[0])}"><div class="dot">${mark}</div><div><b>${esc(g[0])}</b><span>${esc(g[1])}</span></div></button>`;
  }).join('');
- $('gates').innerHTML='<div class="prog" id="prog"></div>'+html;
- const reach=s.stop<0?6:(cur==='drift'?6:s.stop);
- requestAnimationFrame(()=>{$('prog').style.width=(86*reach/6)+'%'});
- drawCard();
-}
-function drawCard(){
- const s=S[cur],g=s.g[sel],stopped=sel===s.stop;
- const verdict=(s.stop<0&&sel===6)?'<span class="verdict">Not needed</span>':stopped?'<span class="verdict stop">Stopped here</span>':(s.stop>=0&&sel>s.stop&&!(cur==='drift'&&sel===6)?'<span class="verdict">Not reached</span>':'<span class="verdict">Passed</span>');
- const all=s.g.map((x,i)=>`<li><b>${esc(G[i][0])}:</b> ${esc(x[0])}</li>`).join('');
+ const reach=s.stop<0||cur==='drift'?6:s.stop;
+ requestAnimationFrame(()=>{const p=$('prog');if(p)p.style.width=(86*reach/6)+'%'});
+ const g=s.g[sel],stopped=sel===s.stop;
+ const v=(s.stop<0&&sel===6)?'Not needed':stopped?'Stopped here':(s.stop>=0&&sel>s.stop&&!(cur==='drift'&&sel===6))?'Not reached':'Passed';
  $('card').className='card'+(stopped?' stopped':'');
- $('card').innerHTML=`<div>${verdict}<h3>Gate ${sel+1}, ${esc(G[sel][0])}</h3><p>${esc(g[0])}</p>${g[1]?`<p class="small">${esc(g[1])}</p>`:''}<p class="small">Scenario: ${esc(s.title)}</p></div><div><ul class="ev">${all}</ul></div>`;
+ $('card').innerHTML=`<div><span class="verdict${stopped?' stop':''}">${v}</span><h3>Gate ${sel+1}, ${esc(G[sel][0])}</h3><p>${esc(g[0])}</p>${g[1]?`<p class="small">${esc(g[1])}</p>`:''}<p class="small">Scenario: ${esc(s.title)}</p></div><div><ul class="ev">${s.g.map((x,i)=>`<li><b>${esc(G[i][0])}:</b> ${esc(x[0])}</li>`).join('')}</ul></div>`;
 }
 $('scen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.s;const st=S[cur].stop;sel=st<0?5:st;drawScen();drawRoute()});
 $('gates').addEventListener('click',e=>{const b=e.target.closest('.gate');if(!b)return;sel=+b.dataset.g;drawRoute()});
 
-const R=[
- ['R-31','Risk','Pre-change extracts can come out empty when the job\u2019s technical user lacks read authorisation.','Agent B','Job log, 8 Dec 10:20: extract file 0 bytes','c','Security and authorisations lead','Open: fix the role; job to refuse an empty file',1],
- ['R-27','Risk','Mock load 2: 4.1% of business partner records failed validation, against a 2% exit criterion.','Agent A','Migration Cockpit, mock load 2 messages: 2,870 of 70,000','c','Data migration lead','Open: cleansing sprint to 18 Dec',0],
- ['I-12','Issue','Inbound order messages from the warehouse system queue for over 2 hours in system test.','Agent A','Interface monitoring, 7 days: median wait 2 h 14 min','c','Integration lead','Open: ticket with the warehouse system supplier',0],
- ['D-09','Dependency','Cutover rehearsal 1 needs the bank file format signed off by treasury.','Agent C','Plan line 4.3.2; sign-off not found in the decision log','q','Finance stream lead','Due 15 Dec',0],
- ['A-05','Assumption','Key users are free 3 days a week for acceptance testing from January.','Person','Resource plan v7; January rosters not yet published','n','PMO lead','Check when rosters arrive',0],
- ['R-29','Risk','An SAP-specific answer used in the fit-to-standard notes disagrees with the SAP Note it cites.','Agent C','Assistant answer vs SAP Note text, 3 Dec','q','Solution architect','Open: person to read the Note',0],
- ['I-14','Issue','Two transports depend on each other but are scheduled for different import windows.','Agent A','Transport list for QAS, import plan wk 24','c','Release manager','Open: windows to be merged',0]
-];
-const K={c:['c','computed'],q:['','quoted'],n:['n','unknown']};
-const M=[
- ['Stream status updates','7 stream leads, weekly form in Teams','6 of 7 received; Integration missing','Chase sent by the PMO lead; the report shows Integration as unknown'],
- ['Meeting actions','Notes from 5 meetings','14 actions found; 12 with an owner and a date','2 without an owner go back to the meeting chair, not guessed'],
- ['Test progress','SAP Cloud ALM, 06:00 export','412 of 530 cases passed (77.7%)','None'],
- ['Defects','Test tool, 06:00 export','38 open, 6 of them high priority','Stream leads confirm the 6'],
- ['RAID changes','RAID register since last Monday','3 new, 1 closed by its owner','Owners confirm the new items'],
- ['Steering pack','Copilot draft in the client\u2019s Microsoft 365','9 slides drafted from the rows above','PMO lead reads, edits and sends']
-];
-$('monT').innerHTML='<thead><tr><th>Input</th><th>Collected from</th><th>What the agent found</th><th>Needs a person</th></tr></thead><tbody>'+M.map(m=>`<tr><td><b>${esc(m[0])}</b></td><td class="src">${esc(m[1])}</td><td>${esc(m[2])}</td><td>${esc(m[3])}</td></tr>`).join('')+'</tbody>';
-$('raidT').innerHTML='<thead><tr><th>ID</th><th>Type</th><th>Item</th><th>Raised by</th><th>Evidence</th><th>How</th><th>Owner</th><th>Status</th></tr></thead><tbody>'+R.map(r=>`<tr${r[8]?' class="hi"':''}><td class="id">${r[0]}</td><td>${r[1]}</td><td>${esc(r[2])}</td><td>${r[3]}</td><td class="src">${esc(r[4])}</td><td><span class="k ${K[r[5]][0]}">${K[r[5]][1]}</span></td><td>${r[6]}</td><td>${esc(r[7])}</td></tr>`).join('')+'</tbody>';
-
-const fig=[['7','open RAID items'],['1,223','records changed this week, all through the gates'],['2','agent acts stopped by a gate'],['9','audit entries, chain intact']];
-$('figs').innerHTML=fig.map(f=>`<div><b>${f[0]}</b><span>${esc(f[1])}</span></div>`).join('');
-
-const L=[
- ['c','Mock load 2 failed its exit criterion: 4.1% of business partner records rejected against a 2% limit.','Migration Cockpit messages, mock load 2'],
- ['c','System test: 412 of 530 test cases passed (77.7%), up from 61.3% last week.','SAP Cloud ALM test status, Tue 8 Dec 06:00'],
- ['q','Treasury sign-off on the bank file format is still outstanding; the plan needs it by 15 Dec.','Plan v7 line 4.3.2; decision log has no entry'],
- ['c','2 agent acts were stopped this week: one change (empty backup) and one data request (out of scope). None reached a production system.','Audit trail, entries 2 and 4'],
- ['n','Key-user availability for January testing: unknown until rosters are published.','No source yet'],
- ['n','Budget spend to date: unknown. The finance extract did not arrive this week.','Expected from finance, Mon 7 Dec, not received']
-];
-$('repL').innerHTML=L.map(l=>`<li><span class="k ${K[l[0]][0]}">${K[l[0]][1]}</span> ${esc(l[1])}<span class="src">Source: ${esc(l[2])}</span></li>`).join('');
-
-const D=[
- ['D-14','1 Dec','Supplier payment terms harmonised to 30 days net, in the test client first.','Finance stream lead','Dry run and record counts from Agent B','Restore from the pre-change extract; change documents as the check'],
- ['D-15','4 Dec','Agents may write only in test systems; production writes stay with people.','Programme director','Rules 2 and 4 on this page','Policy change by the same director'],
- ['D-16','8 Dec','Payment-term change rerun after the empty extract is fixed, not before.','Data migration lead','Risk R-31; audit entry 4','Not applied, nothing to undo']
-];
-$('decT').innerHTML='<thead><tr><th>ID</th><th>Date</th><th>Decision</th><th>Decided by</th><th>On what evidence</th><th>How to undo</th></tr></thead><tbody>'+D.map(d=>`<tr><td class="id">${d[0]}</td><td class="when">${d[1]}</td><td>${esc(d[2])}</td><td>${d[3]}</td><td class="src">${esc(d[4])}</td><td>${esc(d[5])}</td></tr>`).join('')+'</tbody>';
-
-const P=[];for(let n=2;P.length<64;n++){if(P.every(p=>n%p))P.push(n)}
-const KK=P.map(p=>Math.floor((Math.cbrt(p)%1)*4294967296)|0);
-const H0=P.slice(0,8).map(p=>Math.floor((Math.sqrt(p)%1)*4294967296)|0);
-function sha256(str){const b=new TextEncoder().encode(str),l=b.length,w=new Uint32Array(((l+9+63)>>6)<<4);for(let i=0;i<l;i++)w[i>>2]|=b[i]<<(24-(i&3)*8);w[l>>2]|=0x80<<(24-(l&3)*8);w[w.length-1]=l*8;let H=H0.slice();const W=new Uint32Array(64),r=(x,n)=>(x>>>n)|(x<<(32-n));for(let j=0;j<w.length;j+=16){for(let t=0;t<64;t++){if(t<16)W[t]=w[j+t];else{const a=W[t-15],c=W[t-2];W[t]=(W[t-16]+(r(a,7)^r(a,18)^(a>>>3))+W[t-7]+(r(c,17)^r(c,19)^(c>>>10)))|0}}let[a,b2,c,d,e,f,g,h]=H;for(let t=0;t<64;t++){const t1=(h+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+KK[t]+W[t])|0,t2=((r(a,2)^r(a,13)^r(a,22))+((a&b2)^(a&c)^(b2&c)))|0;h=g;g=f;f=e;e=(d+t1)|0;d=c;c=b2;b2=a;a=(t1+t2)|0}H=[a,b2,c,d,e,f,g,h].map((v,i)=>(v+H[i])|0)}return H.map(v=>(v>>>0).toString(16).padStart(8,'0')).join('')}
-
+/* audit chain */
 const E0=[
- ['Mon 7 Dec 09:02','Agent A','raised','R-27 from migration run MR-2','done'],
- ['Mon 7 Dec 11:15','Agent C','refused','read HR pay records: outside data scope','refused'],
- ['Tue 8 Dec 10:18','Agent B','dry run','payment terms, QAS 200: 1,223 would change','done'],
- ['Tue 8 Dec 10:20','Agent B','stopped','extract 0 bytes: change not run','stopped'],
- ['Tue 8 Dec 10:21','Agent B','raised','R-31, empty extract','done'],
- ['Tue 8 Dec 10:35','Data migration lead','decided','D-16: rerun after extract fix','done'],
- ['Tue 8 Dec 14:05','Agent B','checkpoint','extract read back, 1,240 rows','done'],
- ['Tue 8 Dec 14:12','Data migration lead','approved','payment terms, QAS 200, scope 1 field','done'],
- ['Tue 8 Dec 14:14','Agent B','applied','1,223 records; read-back 1,240 of 1,240','done']
+ ['Mon 7 Dec 09:02','Data Migration Assurance','drafted','R-27 from mock load 2','done'],
+ ['Mon 7 Dec 11:15','Governance service','refused','Reporting Agent: read HR pay records, outside scope','refused'],
+ ['Tue 8 Dec 10:16','Master-data agent','proposed','D-14 payment terms, CC 1000, QAS 200','done'],
+ ['Tue 8 Dec 10:18','Master-data agent','dry run','1,240 examined, 1,223 to change','done'],
+ ['Tue 8 Dec 10:20','Governance service','stopped','extract 0 bytes: change not run','stopped'],
+ ['Tue 8 Dec 10:21','Data Migration Assurance','drafted','R-31, empty extract','done'],
+ ['Tue 8 Dec 10:35','Data migration lead','decided','D-16: rerun after the extract fix','done'],
+ ['Tue 8 Dec 11:40','Security lead','corrected','extract job role; job refuses empty files','done'],
+ ['Tue 8 Dec 14:02','Master-data agent','dry run','rerun: 1,223 to change, 0 changed since 10:18','done'],
+ ['Tue 8 Dec 14:05','Master-data agent','checkpoint','originals of 1,240 captured, read back','done'],
+ ['Tue 8 Dec 14:12','Data migration lead','approved','mandate M-2026-023, 30 min','done'],
+ ['Tue 8 Dec 14:14','Master-data agent','applied','1,223 records via approved interface','done'],
+ ['Tue 8 Dec 14:16','Governance service','verified','1,223 changes, payment terms only','done']
 ];
-let E=[];
+let E=[],ANCHOR='';
 const line=e=>[e.n,e.t,e.who,e.act,e.what,e.res].join('|');
-function build(){E=[];let prev='0'.repeat(64);E0.forEach((x,i)=>{const e={n:i+1,t:x[0],who:x[1],act:x[2],what:x[3],res:x[4],prev};e.hash=sha256(prev+'|'+line(e));prev=e.hash;E.push(e)})}
-function drawChain(bad){
- $('chain').innerHTML=E.map(e=>{const b=bad&&bad.has(e.n);return `<div class="blk${b?' bad':''}"><span class="n">${e.n}</span><div><div>${esc(e.t)} · <b>${esc(e.who)}</b> ${esc(e.act)}: ${esc(e.what)}</div><code>prev ${e.prev.slice(0,16)}… → this ${e.hash.slice(0,16)}…</code></div><span class="st">${b?'does not match':esc(e.res)}</span></div>`}).join('');
-}
+function chainUp(){let prev='0'.repeat(64);E.forEach(e=>{e.prev=prev;e.hash=sha256(prev+'|'+line(e));prev=e.hash})}
+function build(){E=E0.map((x,i)=>({n:i+1,t:x[0],who:x[1],act:x[2],what:x[3],res:x[4]}));chainUp();ANCHOR=E[E.length-1].hash}
+function drawChain(bad){$('chainlog').innerHTML=E.map(e=>{const b=bad&&bad.has(e.n);return `<div class="blk${b?' bad':''}"><span class="n">${e.n}</span><div><div>${esc(e.t)} · <b>${esc(e.who)}</b> ${esc(e.act)}: ${esc(e.what)}</div><code>prev ${e.prev.slice(0,16)}… → this ${e.hash.slice(0,16)}…</code></div><span class="st">${b?'does not match':esc(e.res)}</span></div>`}).join('')}
 function verify(){
- let prev='0'.repeat(64);const bad=new Set();let first=0;
- for(const e of E){const h=sha256(prev+'|'+line(e));if(h!==e.hash||e.prev!==prev){bad.add(e.n);if(!first)first=e.n}prev=e.hash}
- for(const e of E)if(first&&e.n>first)bad.add(e.n);
- drawChain(bad);
- $('chainMsg').textContent=first?`Entry ${first} was changed after it was written. Its fingerprint no longer matches, so entries ${first} to ${E.length} are no longer covered by the chain.`:`All ${E.length} entries check out: each fingerprint matches its entry and the one before.`;
+ let prev='0'.repeat(64),first=0;const bad=new Set();
+ for(const e of E){if(sha256(prev+'|'+line(e))!==e.hash||e.prev!==prev){if(!first)first=e.n}if(first)bad.add(e.n);prev=e.hash}
+ const last=E[E.length-1].hash;
+ if(first){drawChain(bad);$('chainMsg').textContent=`Entry ${first} was changed after it was written. Its fingerprint no longer matches, so entries ${first} to ${E.length} are no longer covered.`;return}
+ if(last!==ANCHOR){drawChain(new Set(E.map(e=>e.n)));$('chainMsg').textContent=`The chain checks out on its own, but its last fingerprint (${last.slice(0,12)}…) differs from the copy held outside the programme at 14:20 (${ANCHOR.slice(0,12)}…). The whole chain was rewritten.`;return}
+ drawChain();$('chainMsg').textContent=`All ${E.length} entries check out, and the last fingerprint matches the copy held outside the programme at 14:20.`;
 }
 $('vBtn').addEventListener('click',verify);
-$('tBtn').addEventListener('click',()=>{E[3].act='applied';E[3].what='payment terms, QAS 200';E[3].res='done';drawChain();$('chainMsg').textContent='Entry 4 now says the change was applied, with no trace on screen. Press Verify.'});
+$('tBtn').addEventListener('click',()=>{E[4].act='applied';E[4].what='payment terms, QAS 200';E[4].res='done';drawChain();$('chainMsg').textContent='Entry 5 now says the change was applied. Nothing on screen shows the edit. Press Verify.'});
+$('wBtn').addEventListener('click',()=>{E[4].act='applied';E[4].what='payment terms, QAS 200';E[4].res='done';chainUp();drawChain();$('chainMsg').textContent='Entry 5 edited and every fingerprint recomputed, as a full administrator could. Press Verify.'});
 $('rBtn').addEventListener('click',()=>{build();drawChain();$('chainMsg').textContent=''});
 build();drawChain();
 
-const RU=[
- ['Least access, by default read-only.','Each agent gets the narrowest data scope for its job. Writes are granted per change and end with it.'],
- ['Test systems first.','Agents write only in test systems unless the programme director rules otherwise, in writing.'],
- ['Dry run before every change.','The agent shows exactly what would change: records, fields, deletions, new rows.'],
- ['A backup counts only if it is proven.','Not empty, reads back, row counts match. No proven restore point, no change.'],
- ['A named person approves.','An agent never approves its own work. Approval names a person and the dry run they saw.'],
- ['Undo is written before apply.','The revert step is filed with the change and tried on the pre-change extract first.'],
- ['Verify against the plan.','Read the result back and compare it with what was approved, not with the agent’s own report.'],
- ['Every act and every refusal is logged.','Append-only, fingerprint-chained, readable by the programme and the client’s auditors.'],
- ['Client data stays in the client’s tenancy.','No client data goes to an outside model or service without written approval for that use.'],
- ['People send; agents draft.','Mail to suppliers, posts and anything that leaves the programme go out only from a person. A stop switch halts every agent at once.']
-];
+/* agents and tools */
+const AG=[['Programme Intelligence','Find risks, dependencies and critical-path conflicts across workstreams','Raise a draft RAID item or alert','Change a milestone or close an item'],['Data Migration Assurance','Watch loads, rejection rates, reconciliation, recovery readiness','Draft risks; flag exit criteria','Load or change data'],['Test Assurance','Find coverage gaps, blocking defects, unmet exit criteria','Draft gate evidence','Close or downgrade a defect'],['Release and Cutover','Track transport dependencies, rehearsal readiness, sequencing','Propose sequence changes','Release a transport'],['Knowledge Assurance','Check SAP references behind decisions: source, version, applicability','Flag a disagreement for a person','Rule on what SAP means'],['Reporting','Draft evidence-linked reports and briefings','Prepare packs','Send or publish anything'],['Master-data agent (specialist)','Change data for the master-data function, never for the PMO','Act under a mandate, gate by gate','Touch production; act without a mandate'],['Governance service','Check authority, scope, mandates, expiry; keep the log; stop switch','Refuse, stop, record','Be argued with: it is plain code, not a model']];
+$('agT').innerHTML='<thead><tr><th>Agent</th><th>Job</th><th>May do</th><th>Never</th></tr></thead><tbody>'+AG.map(a=>`<tr><td class="nm">${esc(a[0])}</td><td>${esc(a[1])}</td><td>${esc(a[2])}</td><td>${esc(a[3])}</td></tr>`).join('')+'</tbody>';
+const T=[['SAP Cloud ALM','System of record for requirements, tasks, tests, defects and quality gates','Agents read through authorised APIs; nothing is copied into a rival system'],['Jira or Azure DevOps','Development and defect work where the programme uses them','Read only'],['Microsoft Copilot','Meeting notes, first drafts, slides, inside the client’s Microsoft 365','Drafts only; a person sends'],['Claude Cowork','Multi-step office work: collating inputs, preparing packs','Works on copies; changes listed before they are kept'],['SAP Joule for Consultants','SAP-specific design and configuration questions','When a decision rests on an answer, its source, version and applicability are recorded and a person checks it'],['SAP Signavio','Process insight, where the programme has it','Read only'],['This control layer','Correlates evidence across the above; registers, alerts, gate evidence, mandates, audit','Never replaces a system of record or a decision-maker']];
+$('toolT').innerHTML='<thead><tr><th>Tool</th><th>Role here</th><th>Guard</th></tr></thead><tbody>'+T.map(t=>`<tr><td class="nm">${esc(t[0])}</td><td>${esc(t[1])}</td><td>${esc(t[2])}</td></tr>`).join('')+'</tbody>';
+const RU=[['Least access, read-only by default.','Each agent gets the narrowest data scope for its job. Writes are granted per change and end with it.'],['PMO agents never write business data.','They find, correlate and draft. Data changes belong to the functions that own the data.'],['Test clients only.','Production writes stay with people and existing release governance.'],['Dry run before every change.','Exact records, fields and downstream effects, before anyone is asked to approve.'],['A restore point counts only if proven.','Non-empty, reads back, and has a rehearsed way to use it.'],['Approval is a mandate, not a name.','Bound to the plan fingerprint, scope and expiry. The proposer never approves.'],['Verification is independent.','The governance service reads back and reconciles; the agent’s own report is not evidence.'],['Undo by compensating change.','From captured originals, checking for changes made since. Never a blanket restore in a shared system.'],['Every act and every refusal is logged.','Chained, with checkpoints held and signed outside the programme’s control.'],['Client data stays in the client’s tenancy.','No outside model sees it without written approval for that use. People send; agents draft. A stop switch halts every agent.']];
 $('rulesL').innerHTML=RU.map(r=>`<li><b>${esc(r[0])}</b>${esc(r[1])}</li>`).join('');
+const MO=[['Month 1','Understand and baseline','Governance, landscape, workstreams, data sources, reporting duties, existing controls.'],['Month 2','Read-only PMO intelligence','Evidence gathering, RAID drafts, action tracking, report preparation.'],['Month 3','Cross-workstream intelligence','Dependency map, milestone conflicts, missing deliverables, early warnings.'],['Month 4','Quality-gate assurance','Readiness evidence for gates, test intelligence, decision-validity watch.'],['Month 5','Narrow, governed writes','Only to PMO systems, under mandates, with approval and audit.'],['Month 6','Measure and hand over','Outcomes against the month-1 baseline, hardened controls, runbooks, training.']];
+$('months').innerHTML=MO.map(m=>`<li><span>${m[0]}</span><b>${esc(m[1])}</b>${esc(m[2])}</li>`).join('');
 
-const T=[
- ['Microsoft Copilot','Drafting minutes, summaries and first versions of reports inside the client’s Microsoft 365.','Drafts only; a person sends.'],
- ['Claude Cowork','Repeated office tasks: collating status inputs, tidying trackers, preparing packs.','Works on copies; changes listed before they are kept.'],
- ['SAP Joule for Consultants','SAP-specific questions during design and build.','Answers that a decision rests on are checked against the cited SAP documentation by a person (see R-29).'],
- ['SAP Cloud ALM, test tool, Jira','Where delivery data comes from: plan, tests, defects, transports.','Agents read only; figures are taken as exported, with the time of export.'],
- ['Purpose-built agents (A, B, C)','RAID upkeep, report drafting from delivery data, data changes in test systems.','The seven gates, the ten rules and the audit trail on this page.']
-];
-$('toolT').innerHTML='<thead><tr><th>Tool</th><th>Used for</th><th>Guard</th></tr></thead><tbody>'+T.map(t=>`<tr><td>${esc(t[0])}</td><td>${esc(t[1])}</td><td>${esc(t[2])}</td></tr>`).join('')+'</tbody>';
-
-drawScen();sel=5;drawRoute();
+drawScen();drawRoute();
 }
 </script>
 </body>
