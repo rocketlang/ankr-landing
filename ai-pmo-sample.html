@@ -125,6 +125,35 @@ td.id,td.when{white-space:nowrap;font-variant-numeric:tabular-nums}
 .months span{font-size:13px;color:var(--soft)}
 td.nm{font-weight:700}
 footer{border-top:2px solid var(--ink)}
+.brief{margin-top:14px}
+.brief h2{margin:2px 0 4px}
+.bl{list-style:none;padding:0;margin:6px 0 4px;counter-reset:b}
+.bl li{position:relative;padding:9px 0 9px 2.4em;border-top:1px solid var(--rule)}
+.bl li:before{counter-increment:b;content:counter(b);position:absolute;left:0;top:9px;width:1.7em;height:1.7em;border-radius:50%;background:var(--ink);color:var(--panel);display:grid;place-items:center;font-weight:700;font-size:14px}
+.bl b{display:block}
+.bl a{color:var(--ink);font-weight:500}
+.tl{margin:8px 0 4px}
+.tlrow{display:grid;grid-template-columns:11em minmax(0,1fr);gap:10px;align-items:center;min-height:32px;border-top:1px solid var(--rule);font-size:15px}
+.tltrack{position:relative;height:32px}
+.bar{position:absolute;top:9px;height:14px;background:var(--ink);transition:left .3s,width .3s}
+.bar.bad{background:var(--brick)}
+.ms{position:absolute;top:9px;width:14px;height:14px;margin-left:-7px;transform:rotate(45deg);background:var(--ink)}
+.axis{position:relative;height:20px;font-size:13px;color:var(--soft)}
+.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+#overnight a,.bl a{color:var(--ink)}
+.sl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:10px}
+.sl label{font-size:15px}
+.sl input{display:block;width:100%;min-height:44px;accent-color:var(--brick)}
+.out{font-size:17px;font-weight:500;margin-top:6px}
+.chain.c6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.stn.ok .dot{background:var(--ink);color:var(--panel)}
+.stn.unk .dot{border-style:dashed;color:var(--soft)}
+.stn em{display:block;font-style:normal;font-size:13px;font-weight:700;margin-top:4px}
+.stn.ok em{color:var(--ink)}
+.stn.warn em{color:var(--amber)}
+.stn.unk em{color:var(--soft)}
+@media(max-width:900px){.chain.c6{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px}.chain.c6 .stn:nth-child(3):after{display:none}}
+@media(max-width:640px){.chain.c6{grid-template-columns:minmax(0,1fr)}.chain.c6 .stn:nth-child(3):after{display:block}.tlrow{grid-template-columns:7.5em minmax(0,1fr);font-size:13px}.sl{grid-template-columns:minmax(0,1fr)}.axis span:nth-child(even){display:none}}
 @media(max-width:900px){.top,.card,.two{grid-template-columns:minmax(0,1fr)}.months{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.route{grid-template-columns:minmax(0,1fr);gap:6px}.route:before,.prog{display:none}.gate{display:grid;grid-template-columns:52px minmax(0,1fr);text-align:left;align-items:center;gap:12px}.gate .dot{width:46px;height:46px;margin:0;font-size:17px}.rules,.months{grid-template-columns:minmax(0,1fr)}.chain{grid-template-columns:minmax(0,1fr);gap:10px}.stn{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:0}.stn:after{top:44px;bottom:-10px;left:20px;right:auto;width:4px;height:auto}.stn .dot{margin:0}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);font-weight:700;color:var(--soft);text-align:left;flex:none;width:6.5em}.blk{grid-template-columns:2em minmax(0,1fr)}.blk .st{grid-column:2}.figs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ws{grid-template-columns:minmax(0,1fr)}.rd li{grid-template-columns:minmax(0,1fr)}}
@@ -134,10 +163,14 @@ footer{border-top:2px solid var(--ink)}
 <body>
 <header class="band"><div class="wrap top">
   <div>
-    <h1>An SAP transformation control office: what will go wrong next week, with the evidence</h1>
-    <p class="lede">Most programme offices report last week. This one also flags what is likely to go wrong next, why, which workstreams it reaches and what leadership can do about it. Agents work across SAP Cloud ALM, the plan, test and migration results, Microsoft 365 and SAP knowledge sources. They find, correlate and draft. People decide.</p>
-    <p>Every claim shows how it was reached: <span class="k c">computed</span> from records, <span class="k">quoted</span> from a document, <span class="k i">inferred</span> as an analyst's conclusion, or <span class="k n">unknown</span>. Where evidence is missing it says so; where authority is missing it stops; where conditions change, it reassesses.</p>
+    <h1>SAP transformation control office</h1>
     <p class="small">Simulated programme: a global SAP S/4HANA Cloud Private Edition transformation, Wave 1, SAP Activate Realize phase, week 23, preparing for integration testing, UAT and cutover rehearsal 1. Demo date: Wed 9 Dec 2026, 08:00. SAP and the named products are real; the programme, its people, figures and log entries are simulated.</p>
+    <div class="panel brief" aria-label="Morning briefing">
+      <div class="cockhd"><b>Morning briefing · Wed 9 Dec · 08:00</b></div>
+      <h2>Three matters need your attention</h2>
+      <ol class="bl" id="briefL"></ol>
+      <p class="small" id="overnight"></p>
+    </div>
   </div>
   <div class="cock" aria-label="Programme cockpit">
     <div class="cockhd"><b>Wave 1 · Realize · week 23</b><span class="flag">At risk</span></div>
@@ -147,7 +180,12 @@ footer{border-top:2px solid var(--ink)}
   </div>
 </div></header>
 
-<nav class="scroll" aria-label="Sections"><a href="#alert">Early warning</a><a href="#gate">Realize exit</a><a href="#monday">Monday pack</a><a href="#raid">RAID</a><a href="#report">Weekly report</a><a href="#decisions">Decisions</a><a href="#exec">Governed execution</a><a href="#audit">Audit trail</a><a href="#agents">Agents and tools</a><a href="#plan">Six months</a></nav>
+<nav class="scroll" aria-label="Sections"><a href="#alert">Early warning</a><a href="#p2p">P2P readiness</a><a href="#gate">Realize exit</a><a href="#monday">Monday pack</a><a href="#raid">RAID</a><a href="#report">Weekly report</a><a href="#decisions">Decisions</a><a href="#exec">Governed execution</a><a href="#audit">Audit trail</a><a href="#agents">Agents and tools</a><a href="#plan">Six months</a></nav>
+
+<section class="band" id="about"><div class="wrap">
+  <p class="lede">Most programme offices report last week. This one also flags what is likely to go wrong next, why, which workstreams it reaches and what leadership can do about it. Agents work across SAP Cloud ALM, the plan, test and migration results, Microsoft 365 and SAP knowledge sources. They find, correlate and draft. People decide.</p>
+  <p>Every claim shows how it was reached: <span class="k c">computed</span> from records, <span class="k">quoted</span> from a document, <span class="k i">inferred</span> as an analyst's conclusion, or <span class="k n">unknown</span>. Where evidence is missing it says so; where authority is missing it stops; where conditions change, it reassesses.</p>
+</div></section>
 
 <section class="band" id="alert"><div class="wrap">
   <h2>Early warning: a data defect is heading for cutover rehearsal 1</h2>
@@ -158,10 +196,28 @@ footer{border-top:2px solid var(--ink)}
     <div class="meter" aria-hidden="true"><i style="width:82%"></i><u style="left:40%"></u></div>
     <div class="small" style="max-width:420px;display:flex;justify-content:space-between"><span>0%</span><span>2% limit</span><span>5%</span></div>
     <div class="chain" id="chain"></div>
+    <h3>If cleansing slips: the milestones against time</h3>
+    <div class="tl" id="tl"></div>
+    <div class="sl">
+      <label for="dly">Delay to cleansing: <b id="dlyV">4</b> working days<input type="range" id="dly" min="0" max="10" value="4"></label>
+      <label for="flt">Float before rehearsal 1 (assumed): <b id="fltV">2</b> working days<input type="range" id="flt" min="0" max="5" value="2"></label>
+    </div>
+    <p class="out" id="tlOut" aria-live="polite"></p>
+    <p class="small">Illustrative. Assumes finish-to-start links, one working calendar and no recovery action. The plan holds no float figure, so the float is an assumption you can change. A real forecast needs the approved schedule.</p>
     <div class="two">
       <div><h3>Recommended management action</h3><p>Validate the chain with the data migration and P2P leads. Assess the float left between the cleansing finish and rehearsal 1, and ask for a recovery plan before the steering committee on 16 Dec.</p></div>
       <div><h3>What this does not yet know</h3><p>Schedule impact: <span class="k n">unknown</span>, because the plan has no float figure for the mock rerun. Whether cleansing can finish early: <span class="k n">unknown</span>.</p><p class="src">Sources: Migration Cockpit messages, mock load 2; RAID R-27; plan lines 3.4.1 and 4.3.2; Cloud ALM test scope for P2P end-to-end.</p></div>
     </div>
+  </div>
+</div></section>
+
+<section class="band" id="p2p"><div class="wrap">
+  <h2>Procure-to-Pay: every step can pass and the process still fail</h2>
+  <p>Workstreams report separately, but the business runs end to end. Each step's status comes from Cloud ALM test results linked to the solution process, the RAID register and the decision log.</p>
+  <div class="panel">
+    <div class="chain c6" id="p2pC"></div>
+    <p><b>End-to-end readiness: not established.</b> Four steps look ready on their own; two are at risk and one is unknown. Only the end-to-end test proves the whole chain (41 cases, scheduled from 4 Jan).</p>
+    <p class="small">Tracked the same way: Order-to-Cash, Record-to-Report, Plan-to-Produce, and inventory and warehouse operations. Step figures are simulated.</p>
   </div>
 </div></section>
 
@@ -185,6 +241,13 @@ footer{border-top:2px solid var(--ink)}
   <h2>RAID register: each item names its evidence and how it was reached</h2>
   <p>Agents draft items; the owner accepts, changes or rejects them. Nothing is closed by an agent.</p>
   <div class="scroll"><table class="stack" id="raidT"></table></div>
+  <div class="panel" style="margin-top:22px">
+    <h3>Governed closure: an agent is asked to close R-27</h3>
+    <p class="small">Simulated, Wed 9 Dec 07:40. The procurement lead writes in Teams: “The supplier migration issue is fixed. Please close it.”</p>
+    <div class="scen" id="clsB" role="group" aria-label="Closure case"></div>
+    <ul class="rd" id="cls"></ul>
+    <p id="clsOut" style="margin-top:10px"></p>
+  </div>
 </div></section>
 
 <section class="band" id="report"><div class="wrap two">
@@ -398,6 +461,37 @@ const MO=[['Month 1','Understand and baseline','Governance, landscape, workstrea
 $('months').innerHTML=MO.map(m=>`<li><span>${m[0]}</span><b>${esc(m[1])}</b>${esc(m[2])}</li>`).join('');
 
 drawScen();drawRoute();
+
+/* morning briefing */
+const BR=[['Cutover rehearsal 1 may be threatened.','Migration defects run into P2P testing and the rehearsal (alert PI-023). Schedule impact not yet known.','Ask the data migration lead for a recovery assessment by 11 Dec.','#alert','See the alert'],['Treasury sign-off is not evidenced.','The bank file format sign-off is needed by 15 Dec for rehearsal preparation (D-09).','Get confirmation from the finance stream lead.','#gate','See exit readiness'],['Two sources are missing.','The finance extract (due Mon) and the Integration update have not arrived, so budget and Integration show unknown.','Chase both owners before the steering pack goes out for 16 Dec.','#monday','See the Monday pack']];
+$('briefL').innerHTML=BR.map(b=>`<li><b>${esc(b[0])}</b>${esc(b[1])}<br><span>Action: ${esc(b[2])}</span> <a href="${b[3]}">${esc(b[4])}</a></li>`).join('');
+$('overnight').innerHTML='Overnight: no data changes by any agent. One request to close R-27 was blocked at 07:40, because the latest evidence still shows 4.1%. <a href="#raid">See the closure check</a>';
+
+/* timeline with delay slider */
+const SPAN=53,AX=[[0,'7 Dec'],[7,'14 Dec'],[14,'21 Dec'],[21,'28 Dec'],[28,'4 Jan'],[35,'11 Jan'],[42,'18 Jan'],[49,'25 Jan']];
+const pct=d=>Math.max(0,Math.min(100,d/SPAN*100));
+function drawTl(){
+ const d=+$('dly').value,f=+$('flt').value,u=Math.max(0,d-f),left=Math.max(0,f-d);
+ $('dlyV').textContent=d;$('fltV').textContent=f;
+ const sh=Math.round(d*7/5),rs=Math.round(u*7/5),hit=u>0;
+ const rows=[['Treasury sign-off','ms',8,8,0,false],['Steering committee','ms',9,9,0,false],['BP cleansing','bar',2,11+sh,0,d>0],['Mock load 3','bar',14+sh,22+sh,0,false],['P2P end-to-end test','bar',28+sh,37+sh,0,hit],['Cutover rehearsal 1','bar',42+rs,46+rs,0,hit]];
+ $('tl').innerHTML=rows.map(r=>`<div class="tlrow"><span>${esc(r[0])}</span><div class="tltrack">${r[1]==='ms'?`<i class="ms" style="left:${pct(r[2])}%"></i>`:`<i class="bar${r[5]?' bad':''}" style="left:${pct(r[2])}%;width:${Math.max(1,pct(r[3])-pct(r[2]))}%"></i>`}</div></div>`).join('')+`<div class="tlrow" style="border-top:2px solid var(--ink)"><span></span><div class="axis">${AX.map(a=>`<span style="left:${pct(a[0])}%">${a[1]}</span>`).join('')}</div></div>`;
+ $('tlOut').textContent=d===0?`No delay: ${f} working day${f===1?'':'s'} of float remain before rehearsal 1.`:u===0?`A ${d}-day delay is absorbed by the float; ${left} working day${left===1?'':'s'} of float remain. Rehearsal 1 holds, with less margin.`:`A ${d}-day delay uses all ${f} day${f===1?'':'s'} of float. ${u} working day${u===1?'':'s'} reach rehearsal 1: it starts late or its scope must change. Management action needed.`;
+}
+$('dly').addEventListener('input',drawTl);$('flt').addEventListener('input',drawTl);drawTl();
+
+/* P2P chain */
+const PP=[['warn','Supplier master data','Business partner, data migration','At risk: R-27, 4.1% rejected'],['ok','Purchase requisition','MM','Ready: 18 of 18 cases passed'],['ok','Purchase order','MM, workflow','Ready: 24 of 24 passed'],['warn','Goods receipt','MM, EWM','At risk: I-12, 2 h message wait'],['ok','Invoice verification','MM, FI','Ready: 15 of 16 passed, 1 waived'],['unk','Payment and bank interface','FI, treasury','Unknown: sign-off not evidenced (D-09)']];
+$('p2pC').innerHTML=PP.map((p,i)=>`<div class="stn ${p[0]}"><div class="dot">${i+1}</div><div><b>${esc(p[1])}</b><span>${esc(p[2])}</span><em>${esc(p[3])}</em></div></div>`).join('');
+
+/* governed RAID closure */
+const CL={asked:{name:'As requested',checks:[[1,'Request recorded','Procurement lead, Teams, Wed 07:40, quoted word for word'],[0,'Requester is the owner, or holds the owner\u2019s delegation','R-27 belongs to the data migration lead; no delegation on record'],[1,'Latest migration result found','Mock load 2, 7 Dec, is the latest approved result'],[0,'Rejection rate within the 2% criterion','Still 4.1% (2,870 of 70,000)'],[0,'Acceptance evidence attached','None attached']],out:'Closure blocked. R-27 stays open. The agent tells the procurement lead exactly what is missing, copies the owner, and logs the request and the refusal. It changes nothing in the register.'},
+ evid:{name:'With new evidence (illustrative)',checks:[[1,'Request recorded','Data migration lead, with an attachment'],[1,'Requester is the owner','The data migration lead owns R-27'],[1,'Latest migration result found','Mock load 3 validation run, 17 Dec (illustrative)'],[1,'Rejection rate within the 2% criterion','1.6% (1,120 of 70,000)'],[1,'Acceptance evidence attached','Finance process owner\u2019s acceptance of the cleansed data']],out:'Ready to close. The agent drafts the closure and the owner confirms it; the agent does not close it. PI-023 and decision D-17 are reassessed at the same time, because they relied on the 4.1% figure.'}};
+let ccur='asked';
+function drawCl(){const c=CL[ccur];$('clsB').innerHTML=Object.entries(CL).map(([k,v])=>`<button data-c="${k}" aria-pressed="${k===ccur}">${esc(v.name)}</button>`).join('');
+ $('cls').innerHTML=c.checks.map(x=>`<li><span class="m ${x[0]?'st-ok':'st-crit'}">${x[0]?'\u2713 Yes':'\u2715 No'}</span><span><b>${esc(x[1])}</b><br><span class="src">${esc(x[2])}</span></span></li>`).join('');
+ const ok=c.checks.every(x=>x[0]);$('clsOut').innerHTML=`<b class="${ok?'st-ok':'st-crit'}">${ok?'Ready to close':'Closure blocked'}.</b> ${esc(c.out.replace(/^[^.]*\. /,''))}`;}
+$('clsB').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ccur=b.dataset.c;drawCl()});drawCl();
 }
 </script>
 </body>
