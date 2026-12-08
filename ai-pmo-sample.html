@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Safe AI PMO</title>
-<meta name="claude:search" content="A working sample of an AI-assisted programme office for a large SAP S/4HANA programme, built on made-up data. A change travels through safety gates (dry run, verified backup, named approval, apply, verify, revert) and you can switch scenarios to see a gate stop it. Also shows a RAID register whose items cite their evidence, a weekly report where every line is computed, quoted or marked unknown, a decision log, and a tamper-evident audit trail you can verify in the browser.">
+<meta name="claude:search" content="A working sample of an AI-assisted programme office for a large SAP S/4HANA programme, built on made-up data. A change travels through safety gates (dry run, proven pre-change extract, named approval, apply, verify, revert) and you can switch scenarios to see a gate stop it. Also shows a Monday status pack assembled by agents, a RAID register whose items cite their evidence, a weekly report where every line is computed, quoted or marked unknown, a decision log, and a tamper-evident audit trail you can verify in the browser.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -101,23 +101,29 @@ footer{border-top:2px solid var(--ink)}
 <body>
 <header class="band"><div class="wrap top">
   <div>
-    <h1>An AI-assisted programme office that cannot quietly break things</h1>
+    <h1>An AI-assisted programme office built so it cannot quietly break things</h1>
     <p class="lede">Agents keep the RAID register, write the weekly report from delivery data and log every decision. Every change they make to client data passes the same seven gates, and every act, including every refusal, lands in an audit trail that anyone can check.</p>
     <p class="small">Sample programme with made-up data: a global SAP S/4HANA move, Phase 1, week 23. No client, system or person on this page is real.</p>
   </div>
   <div class="figs" id="figs"></div>
 </div></header>
 
-<nav class="scroll" aria-label="Sections"><a href="#route">Safe change route</a><a href="#raid">RAID register</a><a href="#report">Weekly report</a><a href="#decisions">Decision log</a><a href="#audit">Audit trail</a><a href="#rules">Rules for agents</a><a href="#tools">Where the tools fit</a></nav>
+<nav class="scroll" aria-label="Sections"><a href="#route">Safe change route</a><a href="#monday">Monday pack</a><a href="#raid">RAID register</a><a href="#report">Weekly report</a><a href="#decisions">Decision log</a><a href="#audit">Audit trail</a><a href="#rules">Rules for agents</a><a href="#tools">Where the tools fit</a></nav>
 
 <section class="band" id="route"><div class="wrap">
   <h2>One change, seven gates: any gate can stop it</h2>
-  <p>Pick a scenario. Click a gate to read what it checked.</p>
+  <p>The gates work like SAP Activate’s quality gates, at the size of a single change: nothing moves on until the gate’s evidence is there. Pick a scenario, then click a gate to read what it checked.</p>
   <div class="board">
     <div class="scen" id="scen" role="group" aria-label="Scenario"></div>
     <div class="route" id="gates"><div class="prog" id="prog"></div></div>
     <div class="card" id="card" aria-live="polite"></div>
   </div>
+</div></section>
+
+<section class="band" id="monday"><div class="wrap">
+  <h2>Monday pack: agents collect, a person reads, judges and sends</h2>
+  <p>The weekly chasing and collating is done by agents before 08:00. Every gap is shown as a gap and handed to a person, never filled in.</p>
+  <div class="scroll"><table class="stack" id="monT"></table></div>
 </div></section>
 
 <section class="band" id="raid"><div class="wrap">
@@ -181,21 +187,21 @@ const G=[
  ['Revert','ready, used if needed']
 ];
 const S={
- ok:{name:'Clean change',title:'Payment terms on 1,240 vendor records in the test client',stop:-1,
+ ok:{name:'Clean change',title:'Payment terms on 1,240 supplier (business partner) records in the test client',stop:-1,
   g:[
-   ['Agent B proposes setting payment terms to 30 days net for 1,240 vendors in the test client (QAS 200), per decision D-14.','Scope: one field, one client, test system only.'],
-   ['Dry run compares the planned values with today’s: 1,240 records, 1 field, 0 deletions, 0 new records.','17 vendors already had 30 days net and are left out, so 1,223 will change.'],
-   ['Snapshot of the vendor tables taken before the change: 412 MB, restore list read back in full, row count 1,240 matches.','A backup counts only if it is not empty and reads back.'],
+   ['Agent B prepares a mass-change run setting payment terms to 30 days net on 1,240 supplier (business partner) records, company-code data, in the test client (QAS 200), per decision D-14.','Scope: one field, one client, test system only. Configuration is not touched; that moves only by transport.'],
+   ['Dry run compares the planned values with today\u2019s: 1,240 records, 1 field, 0 deletions, 0 new records.','17 suppliers already had 30 days net and are left out, so 1,223 will change.'],
+   ['Pre-change extract of the 1,240 records taken and read back in full: row count matches, every field present. Change documents confirmed active for these fields.','A restore point counts only if it is not empty and reads back.'],
    ['Approved by the data migration lead (named in the log) at 10:42, with the dry-run summary in front of them.','The agent cannot approve its own change.'],
    ['Applied: 1,223 records updated. Nothing outside the approved field or client was touched.','The agent’s write access ends when the change ends.'],
-   ['Read-back: 1,240 of 1,240 show 30 days net; 0 other fields differ from the snapshot.','Verified against the plan, not against the agent’s own report.'],
+   ['Read-back: 1,240 of 1,240 show 30 days net; the change documents list 1,223 changes to that one field and nothing else.','Verified against the plan, not against the agent\u2019s own report.'],
    ['Not needed. The revert script stays filed with the change for 30 days.','Undo is prepared before apply, so it is never improvised.']
   ]},
- empty:{name:'Backup came out empty',title:'Same change, but the pre-change snapshot is 0 bytes',stop:2,
+ empty:{name:'Backup came out empty',title:'Same change, but the pre-change extract is empty',stop:2,
   g:[
    ['Agent B proposes the same payment-term change in QAS 200.','Scope unchanged.'],
    ['Dry run: 1,223 records would change, 1 field, 0 deletions.','Fine so far.'],
-   ['Snapshot job reported success, but the file is 0 bytes. The service account could not read two tables and the job wrote an empty file.','STOP. The change does not run without a restore point. The agent raises risk R-31 and the job owner is told.'],
+   ['Extract job reported success, but the file is 0 bytes: its technical user lacked read authorisation for supplier company-code data, and the job wrote an empty file.','STOP. The change does not run without a restore point. The agent raises risk R-31 and the job owner is told.'],
    ['Not asked. No one is asked to approve a change that has no restore point.',''],
    ['Not run.',''],
    ['Not run.',''],
@@ -205,11 +211,11 @@ const S={
   g:[
    ['Agent B proposes the payment-term change in QAS 200.','Scope: one field.'],
    ['Dry run: 1,223 records, 1 field.',''],
-   ['Snapshot 412 MB, restore list read back, row count matches.',''],
+   ['Pre-change extract read back: 1,240 records, row count matches.',''],
    ['Approved by the data migration lead at 10:42.',''],
    ['Applied: 1,223 records updated.',''],
    ['Read-back finds 3 fields changed on 58 records that were not in the plan: a mapping rule also updated the dunning procedure.','STOP. The result does not match what was approved.'],
-   ['Reverted from the snapshot by the same named lead: 1,240 records back to their prior values, read-back matches the snapshot.','The mapping rule goes back to the migration team as risk R-32. Nothing reaches production.']
+   ['Reverted by the same named lead from the pre-change extract, checked field by field against the change documents: 1,240 records back to their prior values.','The mapping rule goes back to the migration team as risk R-32. Nothing reaches production.']
   ]},
  scope:{name:'Agent asks outside its scope',title:'The reporting agent asks to read HR pay data',stop:0,
   g:[
@@ -247,23 +253,32 @@ $('scen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 $('gates').addEventListener('click',e=>{const b=e.target.closest('.gate');if(!b)return;sel=+b.dataset.g;drawRoute()});
 
 const R=[
- ['R-31','Risk','Pre-change snapshots can come out empty when the job’s account cannot read every table.','Agent B','Snapshot log, 8 Dec 10:20: file 0 bytes','c','Basis lead','Open: fix account rights; job to refuse an empty file',1],
- ['R-27','Risk','Mock load 2: 4.1% of business partner records failed validation, against a 2% exit criterion.','Agent A','Migration run MR-2, error table: 2,870 of 70,000','c','Data migration lead','Open: cleansing sprint to 18 Dec',0],
- ['I-12','Issue','Inbound order messages from the warehouse system queue for over 2 hours in system test.','Agent A','Interface monitor, 7 days: median wait 2 h 14 min','c','Integration lead','Open: vendor ticket raised',0],
+ ['R-31','Risk','Pre-change extracts can come out empty when the job\u2019s technical user lacks read authorisation.','Agent B','Job log, 8 Dec 10:20: extract file 0 bytes','c','Security and authorisations lead','Open: fix the role; job to refuse an empty file',1],
+ ['R-27','Risk','Mock load 2: 4.1% of business partner records failed validation, against a 2% exit criterion.','Agent A','Migration Cockpit, mock load 2 messages: 2,870 of 70,000','c','Data migration lead','Open: cleansing sprint to 18 Dec',0],
+ ['I-12','Issue','Inbound order messages from the warehouse system queue for over 2 hours in system test.','Agent A','Interface monitoring, 7 days: median wait 2 h 14 min','c','Integration lead','Open: ticket with the warehouse system supplier',0],
  ['D-09','Dependency','Cutover rehearsal 1 needs the bank file format signed off by treasury.','Agent C','Plan line 4.3.2; sign-off not found in the decision log','q','Finance stream lead','Due 15 Dec',0],
  ['A-05','Assumption','Key users are free 3 days a week for acceptance testing from January.','Person','Resource plan v7; January rosters not yet published','n','PMO lead','Check when rosters arrive',0],
  ['R-29','Risk','An SAP-specific answer used in the fit-to-standard notes disagrees with the SAP Note it cites.','Agent C','Assistant answer vs SAP Note text, 3 Dec','q','Solution architect','Open: person to read the Note',0],
  ['I-14','Issue','Two transports depend on each other but are scheduled for different import windows.','Agent A','Transport list for QAS, import plan wk 24','c','Release manager','Open: windows to be merged',0]
 ];
 const K={c:['c','computed'],q:['','quoted'],n:['n','unknown']};
+const M=[
+ ['Stream status updates','7 stream leads, weekly form in Teams','6 of 7 received; Integration missing','Chase sent by the PMO lead; the report shows Integration as unknown'],
+ ['Meeting actions','Notes from 5 meetings','14 actions found; 12 with an owner and a date','2 without an owner go back to the meeting chair, not guessed'],
+ ['Test progress','SAP Cloud ALM, 06:00 export','412 of 530 cases passed (77.7%)','None'],
+ ['Defects','Test tool, 06:00 export','38 open, 6 of them high priority','Stream leads confirm the 6'],
+ ['RAID changes','RAID register since last Monday','3 new, 1 closed by its owner','Owners confirm the new items'],
+ ['Steering pack','Copilot draft in the client\u2019s Microsoft 365','9 slides drafted from the rows above','PMO lead reads, edits and sends']
+];
+$('monT').innerHTML='<thead><tr><th>Input</th><th>Collected from</th><th>What the agent found</th><th>Needs a person</th></tr></thead><tbody>'+M.map(m=>`<tr><td><b>${esc(m[0])}</b></td><td class="src">${esc(m[1])}</td><td>${esc(m[2])}</td><td>${esc(m[3])}</td></tr>`).join('')+'</tbody>';
 $('raidT').innerHTML='<thead><tr><th>ID</th><th>Type</th><th>Item</th><th>Raised by</th><th>Evidence</th><th>How</th><th>Owner</th><th>Status</th></tr></thead><tbody>'+R.map(r=>`<tr${r[8]?' class="hi"':''}><td class="id">${r[0]}</td><td>${r[1]}</td><td>${esc(r[2])}</td><td>${r[3]}</td><td class="src">${esc(r[4])}</td><td><span class="k ${K[r[5]][0]}">${K[r[5]][1]}</span></td><td>${r[6]}</td><td>${esc(r[7])}</td></tr>`).join('')+'</tbody>';
 
 const fig=[['7','open RAID items'],['1,223','records changed this week, all through the gates'],['2','agent acts stopped by a gate'],['9','audit entries, chain intact']];
 $('figs').innerHTML=fig.map(f=>`<div><b>${f[0]}</b><span>${esc(f[1])}</span></div>`).join('');
 
 const L=[
- ['c','Mock load 2 failed its exit criterion: 4.1% of business partner records rejected against a 2% limit.','Migration run MR-2, error table'],
- ['c','System test: 412 of 530 test cases passed (77.7%), up from 61.3% last week.','Test tool export, Tue 8 Dec 06:00'],
+ ['c','Mock load 2 failed its exit criterion: 4.1% of business partner records rejected against a 2% limit.','Migration Cockpit messages, mock load 2'],
+ ['c','System test: 412 of 530 test cases passed (77.7%), up from 61.3% last week.','SAP Cloud ALM test status, Tue 8 Dec 06:00'],
  ['q','Treasury sign-off on the bank file format is still outstanding; the plan needs it by 15 Dec.','Plan v7 line 4.3.2; decision log has no entry'],
  ['c','2 agent acts were stopped this week: one change (empty backup) and one data request (out of scope). None reached a production system.','Audit trail, entries 2 and 4'],
  ['n','Key-user availability for January testing: unknown until rosters are published.','No source yet'],
@@ -272,9 +287,9 @@ const L=[
 $('repL').innerHTML=L.map(l=>`<li><span class="k ${K[l[0]][0]}">${K[l[0]][1]}</span> ${esc(l[1])}<span class="src">Source: ${esc(l[2])}</span></li>`).join('');
 
 const D=[
- ['D-14','1 Dec','Vendor payment terms harmonised to 30 days net in the test client first.','Finance stream lead','Dry run and record counts from Agent B','Snapshot restore; revert script filed'],
+ ['D-14','1 Dec','Supplier payment terms harmonised to 30 days net, in the test client first.','Finance stream lead','Dry run and record counts from Agent B','Restore from the pre-change extract; change documents as the check'],
  ['D-15','4 Dec','Agents may write only in test systems; production writes stay with people.','Programme director','Rules 2 and 4 on this page','Policy change by the same director'],
- ['D-16','8 Dec','Payment-term change rerun after the empty snapshot is fixed, not before.','Data migration lead','Risk R-31; audit entry 4','Not applied, nothing to undo']
+ ['D-16','8 Dec','Payment-term change rerun after the empty extract is fixed, not before.','Data migration lead','Risk R-31; audit entry 4','Not applied, nothing to undo']
 ];
 $('decT').innerHTML='<thead><tr><th>ID</th><th>Date</th><th>Decision</th><th>Decided by</th><th>On what evidence</th><th>How to undo</th></tr></thead><tbody>'+D.map(d=>`<tr><td class="id">${d[0]}</td><td class="when">${d[1]}</td><td>${esc(d[2])}</td><td>${d[3]}</td><td class="src">${esc(d[4])}</td><td>${esc(d[5])}</td></tr>`).join('')+'</tbody>';
 
@@ -287,10 +302,10 @@ const E0=[
  ['Mon 7 Dec 09:02','Agent A','raised','R-27 from migration run MR-2','done'],
  ['Mon 7 Dec 11:15','Agent C','refused','read HR pay records: outside data scope','refused'],
  ['Tue 8 Dec 10:18','Agent B','dry run','payment terms, QAS 200: 1,223 would change','done'],
- ['Tue 8 Dec 10:20','Agent B','stopped','snapshot 0 bytes: change not run','stopped'],
- ['Tue 8 Dec 10:21','Agent B','raised','R-31, empty snapshot','done'],
- ['Tue 8 Dec 10:35','Data migration lead','decided','D-16: rerun after snapshot fix','done'],
- ['Tue 8 Dec 14:05','Agent B','checkpoint','snapshot 412 MB, read back, 1,240 rows','done'],
+ ['Tue 8 Dec 10:20','Agent B','stopped','extract 0 bytes: change not run','stopped'],
+ ['Tue 8 Dec 10:21','Agent B','raised','R-31, empty extract','done'],
+ ['Tue 8 Dec 10:35','Data migration lead','decided','D-16: rerun after extract fix','done'],
+ ['Tue 8 Dec 14:05','Agent B','checkpoint','extract read back, 1,240 rows','done'],
  ['Tue 8 Dec 14:12','Data migration lead','approved','payment terms, QAS 200, scope 1 field','done'],
  ['Tue 8 Dec 14:14','Agent B','applied','1,223 records; read-back 1,240 of 1,240','done']
 ];
@@ -318,11 +333,11 @@ const RU=[
  ['Dry run before every change.','The agent shows exactly what would change: records, fields, deletions, new rows.'],
  ['A backup counts only if it is proven.','Not empty, reads back, row counts match. No proven restore point, no change.'],
  ['A named person approves.','An agent never approves its own work. Approval names a person and the dry run they saw.'],
- ['Undo is written before apply.','The revert step is filed with the change and tested on the snapshot.'],
+ ['Undo is written before apply.','The revert step is filed with the change and tried on the pre-change extract first.'],
  ['Verify against the plan.','Read the result back and compare it with what was approved, not with the agent’s own report.'],
  ['Every act and every refusal is logged.','Append-only, fingerprint-chained, readable by the programme and the client’s auditors.'],
  ['Client data stays in the client’s tenancy.','No client data goes to an outside model or service without written approval for that use.'],
- ['People send; agents draft.','Mail to vendors, posts and anything that leaves the programme go out only from a person. A stop switch halts every agent at once.']
+ ['People send; agents draft.','Mail to suppliers, posts and anything that leaves the programme go out only from a person. A stop switch halts every agent at once.']
 ];
 $('rulesL').innerHTML=RU.map(r=>`<li><b>${esc(r[0])}</b>${esc(r[1])}</li>`).join('');
 
@@ -330,6 +345,7 @@ const T=[
  ['Microsoft Copilot','Drafting minutes, summaries and first versions of reports inside the client’s Microsoft 365.','Drafts only; a person sends.'],
  ['Claude Cowork','Repeated office tasks: collating status inputs, tidying trackers, preparing packs.','Works on copies; changes listed before they are kept.'],
  ['SAP Joule for Consultants','SAP-specific questions during design and build.','Answers that a decision rests on are checked against the cited SAP documentation by a person (see R-29).'],
+ ['SAP Cloud ALM, test tool, Jira','Where delivery data comes from: plan, tests, defects, transports.','Agents read only; figures are taken as exported, with the time of export.'],
  ['Purpose-built agents (A, B, C)','RAID upkeep, report drafting from delivery data, data changes in test systems.','The seven gates, the ten rules and the audit trail on this page.']
 ];
 $('toolT').innerHTML='<thead><tr><th>Tool</th><th>Used for</th><th>Guard</th></tr></thead><tbody>'+T.map(t=>`<tr><td>${esc(t[0])}</td><td>${esc(t[1])}</td><td>${esc(t[2])}</td></tr>`).join('')+'</tbody>';
