@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>ANKR Digital University: learning as research, in the open</title>
+<meta name="description" content="ANKR's courses run as open research: each asks a question, fixes its pass marks before the run, checks the answer against a known truth, and publishes the misses with the passes.">
+<link rel="canonical" href="https://ankr.in/university.html">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="For AI agents: what this site can do and what each tool needs">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f7f5ef; --panel:#fff; --ink:#0d1321; --ink2:#2f3a4b; --ink3:#3d4a5e; --acc:#0a4d8f; --line:#c7cdd6;
+          --pass:#14532d; --pass-bg:#e3f1e6; --miss:#7a2e0e; --miss-bg:#f8e6dc; --plan:#4a3d00; --plan-bg:#f3ecd2; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#070a10; --panel:#0e131b; --ink:#f2f5f9; --ink2:#c9d2de; --ink3:#b8c3d2;
+          --acc:#8fd3ff; --line:#2a3442; --pass:#9be0b0; --pass-bg:#10291a; --miss:#f4b493; --miss-bg:#2e1a10; --plan:#f0dc8c; --plan-bg:#2a2410; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink2); font: 17px/1.65 Inter, system-ui, sans-serif; }
+  a { color: var(--acc); text-underline-offset: .18em; }
+  :focus-visible { outline: 3px solid var(--acc); outline-offset: 3px; border-radius: 3px; }
+  .wrap { width: min(980px, 100% - 2.5rem); margin-inline: auto; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 14px; }
+  .eyebrow { color: var(--ink3); text-transform: uppercase; font-weight: 600; font-size: 13px; letter-spacing: .14em; }
+  h1, h2, h3 { color: var(--ink); font-family: Fraunces, Georgia, serif; font-weight: 600; line-height: 1.12; margin: 0; }
+  h1 { font-size: clamp(2.2rem, 5.5vw, 3.8rem); }
+  h1 em, h2 em { font-weight: 300; }
+  h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
+  h3 { font-size: 1.2rem; }
+  header { padding: 3.5rem 0 2rem; border-bottom: 1.5px solid var(--line); }
+  .lede { font-size: clamp(1.05rem, 1.6vw, 1.25rem); max-width: 42rem; margin: 1.2rem 0 0; }
+  section { padding: 2.6rem 0; border-bottom: 1.5px solid var(--line); }
+  .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-top: 1.4rem; }
+  .rules div { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 1rem 1.1rem; }
+  .rules strong { display: block; color: var(--ink); margin-bottom: .3rem; }
+  .study { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 1.5rem 1.6rem; margin-top: 1.4rem; }
+  .study dl { display: grid; grid-template-columns: 9.5rem 1fr; gap: .55rem 1.2rem; margin: 1.1rem 0 0; }
+  .study dt { font-weight: 600; color: var(--ink); }
+  .study dd { margin: 0; }
+  @media (max-width: 640px) { .study dl { grid-template-columns: 1fr; } .study dt { margin-top: .5rem; } }
+  .tag { display: inline-block; font: 600 12px/1 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase;
+         padding: .35rem .55rem; border-radius: 4px; margin-left: .5rem; vertical-align: middle; }
+  .t-open { background: var(--miss-bg); color: var(--miss); }
+  .t-live { background: var(--pass-bg); color: var(--pass); }
+  .t-plan { background: var(--plan-bg); color: var(--plan); }
+  table { width: 100%; border-collapse: collapse; margin-top: .8rem; font-size: 15px; }
+  caption { text-align: left; color: var(--ink3); font-size: 14px; padding-bottom: .4rem; }
+  th, td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--ink); font-weight: 600; }
+  td.num { font-family: 'JetBrains Mono', monospace; white-space: nowrap; }
+  .pass { color: var(--pass); font-weight: 600; } .miss { color: var(--miss); font-weight: 600; }
+  .scroll { overflow-x: auto; }
+  ul.q { margin: .8rem 0 0; padding-left: 1.2rem; }
+  ul.q li { margin: .35rem 0; }
+  footer { padding: 2.4rem 0 3.5rem; color: var(--ink3); font-size: 15px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="eyebrow"><a href="/">ANKR</a> · Digital University</p>
+    <h1>Learning as research,<br><em>in the open.</em></h1>
+    <p class="lede">Each course here starts from a question a working engineer or mariner would ask. It fixes its pass marks before the run, checks every answer against a truth it can see, and publishes the misses beside the passes. Where it cannot answer, it says so.</p>
+    <p class="lede" style="font-size:1rem">Written for civil engineers, port designers, naval architects, mariners, researchers and people learning AI. Last updated 10 December 2026.</p>
+  </div>
+</header>
+
+<main>
+<section aria-labelledby="h-method">
+  <div class="wrap">
+    <p class="eyebrow">Method</p>
+    <h2 id="h-method">Four rules every course keeps</h2>
+    <div class="rules">
+      <div><strong>Designed ships, known truth.</strong>The courses teach on a fleet of nine training ships we designed, each a table of offsets, scantlings and an arrangement. Because we hold the true hull, every recovered answer can be checked, which no surveyor at a real ship can do.</div>
+      <div><strong>Pass marks before the run.</strong>Bars and weights are written into the code before an experiment runs, and never moved after the answer is seen.</div>
+      <div><strong>Misses are results.</strong>A run that fails its bars is recorded with the same care as one that passes, with the reason, where we can find it.</div>
+      <div><strong>Compute, quote, or null.</strong>Every figure is computed from the ship's own data or quoted with its source. Where neither is possible, the answer is "not known", never a guess.</div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-s1">
+  <div class="wrap">
+    <p class="eyebrow">Study 1 · NavalArch101 and the Yard simulator</p>
+    <h2 id="h-s1">How much of a hull can a ship's own papers give back? <span class="tag t-open">Open</span></h2>
+    <div class="study">
+      <dl>
+        <dt>Question</dt><dd>Given only what a ship carries (her hydrostatic booklet, the midship section on her general arrangement, and three plan outlines it draws: flat of bottom, load waterline, deck edge), how closely can her full hull be recovered?</dd>
+        <dt>Method</dt><dd>A shape model is fitted to those papers, then compared with the ship's hidden table of 252 offsets. Two checks are held out of the fit altogether: KN at 20° of heel, and the Bonjean area at station 5.</dd>
+        <dt>Bars</dt><dd class="mono">RMS 0.3 % of beam · worst point 1 % of beam · KN at 20° 0.5 % · Bonjean area 0.5 %</dd>
+        <dt>Where</dt><dd>Course: <a href="https://mari8x.com/study/courses/">NavalArch101 in the Academy catalogue</a>. Simulator: <a href="https://mari8x.com/yard">the NavalArch101 Yard</a>.</dd>
+      </dl>
+      <div class="scroll">
+      <table>
+        <caption>Results so far (three plan outlines; 10 December 2026)</caption>
+        <thead><tr><th scope="col">Ship</th><th scope="col">RMS</th><th scope="col">Worst point</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr><td>SAMARTH (training ship)</td><td class="num">0.06 %</td><td class="num">0.34 %</td><td class="pass">Passes all four bars</td></tr>
+          <tr><td>ABHYAS (training bulk carrier)</td><td class="num">0.40 %</td><td class="num">1.90 %</td><td class="miss">Misses. The model can draw her; the papers do not carry enough of her ends.</td></tr>
+          <tr><td>ABHYAS, plus one measured section at the best station (station 1)</td><td class="num">n/a</td><td class="num">1.29 %</td><td class="miss">Closer, still misses. Found by trying every station in hindsight.</td></tr>
+          <tr><td>Test hull with a bulb and a skeg</td><td class="num">2.18 %</td><td class="num">14.2 %</td><td class="miss">Misses. Worst point at the stern.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <h3 style="margin-top:1.4rem">What the bulb taught us</h3>
+      <ul class="q">
+        <li>A bulb holds little volume, so the hydrostatic booklet barely feels it, and the three plan outlines pass below and above it.</li>
+        <li>A side profile shows how far a bulb reaches ahead of the forward perpendicular (recovered 5.3 m, true 5.0 m), but never its breadth.</li>
+        <li>One measured section at the forward perpendicular gives its breadth and height (recovered 1.91 m at 3.88 m above the keel, true 2.10 m at 4.0 m). A section one station aft finds nothing, because the hull there is already wider than the bulb.</li>
+        <li>The question that started this came from a reader of the course: "If you could add just one measured section, where would you take it?"</li>
+      </ul>
+      <h3 style="margin-top:1.4rem">Open questions</h3>
+      <ul class="q">
+        <li>Can a stern with a rise of floor be recovered from the papers, or does the model need a richer stern?</li>
+        <li>How does the method do on a hull we did not draw? We are seeking permission to test on a published research hull.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-s2">
+  <div class="wrap">
+    <p class="eyebrow">Study 2 · Dry Docking 101 and the Dock and Damage Simulator</p>
+    <h2 id="h-s2">What does a ship feel as she settles on the blocks? <span class="tag t-live">Running</span></h2>
+    <div class="study">
+      <dl>
+        <dt>Question</dt><dd>From the first touch on the keel blocks to a flooded car deck: what happens to a ship's stability, and which numbers warn first?</dd>
+        <dt>Method</dt><dd>Every figure is computed from a training ship's own offsets, not taken from a textbook example. The simulator shows each episode in 3D.</dd>
+        <dt>Where</dt><dd>Simulator: <a href="https://mari8x.com/dock">the Dock and Damage Simulator</a>. The episodes run as a series on LinkedIn.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-s3">
+  <div class="wrap">
+    <p class="eyebrow">Study 3 · Study8x, the tutor</p>
+    <h2 id="h-s3">Can a tutor be trusted when a learner is alone with it? <span class="tag t-live">Running</span></h2>
+    <div class="study">
+      <dl>
+        <dt>Question</dt><dd>Can a tutor for seafarers and school children answer only what it can compute or quote, and say "not known" otherwise?</dd>
+        <dt>Method</dt><dd>Every answer is computed, quoted with its source, or null when the corpus does not hold it. The gaps are published per competency rather than filled.</dd>
+        <dt>Scope</dt><dd>Maritime certificates of competency, maritime compliance and law, and India's school curriculum (NCERT classes 6 to 12). The school curriculum, compliance and law are free; the maritime foundation chapters are free.</dd>
+        <dt>Where</dt><dd><a href="https://study8x.ankr.in/">study8x.ankr.in</a>. AI agents: <a href="https://study8x.ankr.in/llms.txt">its tool list</a>.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-s4">
+  <div class="wrap">
+    <p class="eyebrow">Study 4 · Port Basin 101</p>
+    <h2 id="h-s4">What does port water do to a ship? <span class="tag t-plan">Planned, January 2027</span></h2>
+    <div class="study">
+      <dl>
+        <dt>Question</dt><dd>Depth under the keel, squat, the tidal window, eddies at a breakwater and harbour resonance: what port water does to a ship, and how anyone knows a model of it is right.</dd>
+        <dt>Method</dt><dd>Every episode is to show the check that proves its claim, against a known answer (Merian's period for a seiche is one). A primer and nine parts, weekly from January 2027.</dd>
+        <dt>Status</dt><dd>Course plan written; nothing published yet.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-courses">
+  <div class="wrap">
+    <p class="eyebrow">Enrol</p>
+    <h2 id="h-courses">The courses behind the studies</h2>
+    <p class="lede">Ten courses, from Second Mate to Master, naval architecture, dynamic positioning, coding and AI, each listed with its chapters, its fee and what it does not claim.</p>
+    <p style="margin-top:1rem"><a href="https://mari8x.com/study/courses/">See every course in the Academy catalogue →</a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Corrections and questions are welcome: they are how Study 1 changed. Write to captain at ankr.in.</p>
+    <p style="margin-top:.6rem"><a href="/">← ANKR home</a></p>
+  </div>
+</footer>
+</body>
+</html>
