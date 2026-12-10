@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANKR — AI Platform for Domain-Enriched Services</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --teal:  #14b8a6;
+      --cyan:  #06b6d4;
+      --blue:  #3b82f6;
+      --purple:#8b5cf6;
+      --amber: #f59e0b;
+      --red:   #ef4444;
+      --green: #22c55e;
+      --dark:  #0a0e17;
+      --card:  #111827;
+      --bdr:   #1e293b;
+      --text:  #e2e8f0;
+      --muted: #64748b;
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans:  -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+      --mono:  'JetBrains Mono', 'Fira Code', monospace;
+    }
+    html, body { height: 100%; overflow: hidden; font-family: var(--sans); background: var(--dark); color: var(--text); }
+    #deck { width: 100%; height: 100vh; position: relative; }
+    .slide {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; justify-content: flex-start; align-items: center;
+      padding: 2rem 1.8rem 5rem;
+      opacity: 0; pointer-events: none;
+      transform: translateX(40px);
+      transition: opacity .45s ease, transform .45s ease;
+      overflow-y: auto;
+    }
+    .slide.active { opacity: 1; pointer-events: all; transform: translateX(0); }
+    .slide.prev { transform: translateX(-40px); }
+    .si { max-width: 860px; width: 100%; }
+    .slide-dark { background: var(--dark); }
+    .slide-glow {
+      background: radial-gradient(ellipse 80% 60% at 50% 110%, rgba(20,184,166,.12) 0%, transparent 65%), var(--dark);
+    }
+    .slide-glow-top {
+      background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(20,184,166,.08) 0%, transparent 60%), var(--dark);
+    }
+    .slide-glow-purple {
+      background: radial-gradient(ellipse 80% 60% at 50% 110%, rgba(139,92,246,.10) 0%, transparent 65%), var(--dark);
+    }
+    .slide-glow-amber {
+      background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(245,158,11,.08) 0%, transparent 65%), var(--dark);
+    }
+    #nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: .75rem 1.8rem;
+      background: rgba(10,14,23,.88); backdrop-filter: blur(14px);
+      border-top: 1px solid var(--bdr);
+    }
+    #nav .logo { font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); }
+    #nav .nav-r { display: flex; gap: 1rem; align-items: center; }
+    #nav .counter { font-size: .75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .nav-cta {
+      font-size: .75rem; font-weight: 600; padding: .4rem 1rem;
+      border: 1px solid var(--teal); border-radius: 4px; color: var(--teal);
+      text-decoration: none; letter-spacing: .06em; text-transform: uppercase; transition: all .2s;
+    }
+    .nav-cta:hover { background: var(--teal); color: #fff; }
+    #progress-bar {
+      position: fixed; bottom: 2.8rem; left: 0; height: 2px; z-index: 300;
+      background: linear-gradient(90deg, var(--teal), var(--cyan), var(--blue));
+      transition: width .4s ease;
+    }
+    .arrow {
+      position: fixed; top: 50%; transform: translateY(-50%);
+      z-index: 200; width: 44px; height: 44px;
+      border: 1px solid var(--bdr); border-radius: 50%;
+      background: rgba(10,14,23,.7); backdrop-filter: blur(8px);
+      color: var(--muted); cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all .2s; user-select: none; font-size: 1.2rem;
+    }
+    .arrow:hover { border-color: var(--teal); color: var(--teal); }
+    .arrow.disabled { opacity: .2; pointer-events: none; }
+    #prev { left: .8rem; }
+    #next { right: .8rem; }
+    #dots {
+      position: fixed; bottom: 3.6rem; left: 50%; transform: translateX(-50%);
+      display: flex; gap: .45rem; z-index: 200;
+    }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--bdr); cursor: pointer; transition: all .25s; }
+    .dot.active { background: var(--teal); transform: scale(1.4); }
+    .tag { font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; color: var(--teal); margin-bottom: .9rem; display: block; }
+    h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.8rem, 5vw, 3.6rem); line-height: 1.18; margin-bottom: 1.2rem; }
+    h1 em { font-style: normal; color: var(--teal); }
+    h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.45rem, 3.4vw, 2.5rem); line-height: 1.22; margin-bottom: 1rem; }
+    h2 strong { font-weight: 700; }
+    .lead { font-size: clamp(.88rem, 1.6vw, 1rem); color: #94a3b8; max-width: 700px; line-height: 1.65; margin-bottom: .8rem; }
+    .teal-bar { height: 3px; width: 80px; background: linear-gradient(90deg, var(--teal), var(--cyan)); border-radius: 2px; margin-bottom: 2rem; }
+    .stats { display: grid; gap: .85rem; margin: 1.4rem 0; }
+    .stats-4 { grid-template-columns: repeat(4, 1fr); }
+    .stats-3 { grid-template-columns: repeat(3, 1fr); }
+    .stats-2 { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width:640px) { .stats-4, .stats-3, .stats-2 { grid-template-columns: 1fr 1fr; } }
+    .stat { background: var(--card); border: 1px solid var(--bdr); border-radius: 8px; padding: 1.1rem 1rem; }
+    .stat .num { font-size: clamp(1.4rem, 3.6vw, 2.3rem); font-weight: 900; line-height: 1; letter-spacing: -1px; }
+    .stat .lbl { font-size: .75rem; color: var(--muted); margin-top: .4rem; line-height: 1.4; }
+    .num.teal { color: var(--teal); } .num.cyan { color: var(--cyan); } .num.blue { color: var(--blue); }
+    .num.purple { color: var(--purple); } .num.amber { color: var(--amber); } .num.green { color: var(--green); }
+    .quote { border-left: 3px solid var(--teal); padding: .75rem 1.2rem; margin: 1.1rem 0; font-family: var(--serif); font-style: italic; font-size: clamp(.9rem, 1.8vw, 1.15rem); color: #cbd5e1; line-height: 1.55; }
+    .quote cite { display: block; margin-top: .5rem; font-size: .75rem; font-style: normal; color: var(--muted); }
+    .pc { background: var(--card); border: 1px solid var(--bdr); border-radius: 10px; padding: 1.1rem; margin-bottom: .6rem; }
+    .pc h3 { font-size: .95rem; margin-bottom: .2rem; }
+    .pc .dm { font-size: .65rem; color: var(--teal); letter-spacing: .1em; text-transform: uppercase; margin-bottom: .4rem; }
+    .pc p { font-size: .8rem; color: #94a3b8; line-height: 1.5; }
+    .domain-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin: 1rem 0; }
+    @media (max-width:640px) { .domain-grid { grid-template-columns: 1fr 1fr; } }
+    .domain-pill { background: var(--card); border: 1px solid var(--bdr); border-radius: 8px; padding: .8rem; text-align: center; }
+    .domain-pill .name { font-size: .85rem; font-weight: 600; margin-bottom: .2rem; }
+    .domain-pill .count { font-size: 1.4rem; font-weight: 900; color: var(--teal); }
+    .domain-pill .sub { font-size: .65rem; color: var(--muted); margin-top: .2rem; }
+  </style>
+</head>
+<body>
+<div id="deck">
+
+<!-- ═══ 1: TITLE ═══ -->
+<div class="slide slide-glow active">
+  <div class="si" style="display:flex;flex-direction:column;justify-content:center;min-height:75vh;text-align:center">
+    <span class="tag">April 2026</span>
+    <h1>An AI Platform for Creating <em>Domain-Enriched Services</em></h1>
+    <div class="teal-bar" style="margin:0 auto 2rem"></div>
+    <p class="lead" style="margin:0 auto 2rem">500+ services. 12 business domains. 800+ npm packages. One platform that understands industries — not just code.</p>
+    <div class="stats stats-4" style="max-width:700px;margin:0 auto">
+      <div class="stat"><div class="num teal">500+</div><div class="lbl">AI-Native Services</div></div>
+      <div class="stat"><div class="num cyan">12</div><div class="lbl">Business Domains</div></div>
+      <div class="stat"><div class="num purple">800+</div><div class="lbl">npm Packages</div></div>
+      <div class="stat"><div class="num amber">66</div><div class="lbl">Published Papers</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 2: THE THESIS ═══ -->
+<div class="slide slide-dark">
+  <div class="si" style="padding-top:3rem">
+    <span class="tag">The Thesis</span>
+    <h2>AI Without <strong>Domain Knowledge</strong> Is a Parrot</h2>
+    <div class="teal-bar"></div>
+    <p class="lead">GPT can write code. It cannot tell you that a Bill of Lading must be surrendered before cargo release. Or that SOLAS VGM is mandatory before container gate-in. Or that detention charges escalate at 1.5x after day 7.</p>
+    <p class="lead">That knowledge lives in industries, not in training data. ANKR captures it.</p>
+    <div class="quote">
+      We don't build AI that generates answers. We build AI that understands domains — and the answers become inevitable.
+    </div>
+    <div class="stats stats-3">
+      <div class="stat"><div class="num teal">461</div><div class="lbl">Domain rules captured (compliance alone)</div></div>
+      <div class="stat"><div class="num cyan">110+</div><div class="lbl">Business rules in SuperDomain registry</div></div>
+      <div class="stat"><div class="num purple">3</div><div class="lbl">Knowledge layers: SHASTRA / YUKTI / VIVEKA</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 3: 12 DOMAINS ═══ -->
+<div class="slide slide-glow-top">
+  <div class="si" style="padding-top:2.5rem">
+    <span class="tag">Depth, Not Breadth</span>
+    <h2><strong>12 Domains.</strong> Each With Its Own AI Brain.</h2>
+    <div class="teal-bar"></div>
+    <div class="domain-grid">
+      <div class="domain-pill"><div class="count">48</div><div class="name">Maritime</div><div class="sub">Vessels, ports, chartering, AIS, eBL, S&P</div></div>
+      <div class="domain-pill"><div class="count">32</div><div class="name">Logistics</div><div class="sub">Freight exchange, TMS, WMS, tracking</div></div>
+      <div class="domain-pill"><div class="count">28</div><div class="name">Compliance</div><div class="sub">GST, MCA, customs, trade, FTA</div></div>
+      <div class="domain-pill"><div class="count">22</div><div class="name">Finance</div><div class="sub">Trade finance, invoicing, payments, ERP</div></div>
+      <div class="domain-pill"><div class="count">18</div><div class="name">AI/ML</div><div class="sub">NLP, signals, agents, RAG, SLM</div></div>
+      <div class="domain-pill"><div class="count">16</div><div class="name">Infrastructure</div><div class="sub">Auth, SSO, proxy, gateway, monitoring</div></div>
+      <div class="domain-pill"><div class="count">14</div><div class="name">CRM</div><div class="sub">Customer 360, lead, pipeline, WhatsApp</div></div>
+      <div class="domain-pill"><div class="count">12</div><div class="name">Carbon / ESG</div><div class="sub">EU ETS, CII, FuelEU, emissions</div></div>
+      <div class="domain-pill"><div class="count">10</div><div class="name">Education</div><div class="sub">LMS, curriculum, NCERT, academy</div></div>
+      <div class="domain-pill"><div class="count">8</div><div class="name">DevTools</div><div class="sub">Code review, testing, CI/CD, docs</div></div>
+      <div class="domain-pill"><div class="count">8</div><div class="name">Communication</div><div class="sub">WhatsApp, Telegram, voice, email, SMS</div></div>
+      <div class="domain-pill"><div class="count">8</div><div class="name">Analytics</div><div class="sub">Dashboards, reporting, BI, signals</div></div>
+    </div>
+    <p class="lead" style="text-align:center">Each domain is not a label. It's a <strong>knowledge system</strong> — with rules, reasoning patterns, and pre-computed inferences.</p>
+  </div>
+</div>
+
+<!-- ═══ 4: MARITIME — THE PROOF ═══ -->
+<div class="slide slide-dark">
+  <div class="si" style="padding-top:2.5rem">
+    <span class="tag">Maritime — Proof of Concept #1</span>
+    <h2>The Deepest Vertical AI Platform in <strong>Shipping</strong></h2>
+    <div class="teal-bar"></div>
+    <div class="pc"><div class="dm">Mari8x</div><h3>Maritime Intelligence Platform</h3><p>638 source files. 265,000+ vessels in its registry, from AIS. Port congestion, Baltic index, charter party workflows, fixture matching. The demo product — 80% built.</p></div>
+    <div class="pc"><div class="dm">FreightBox</div><h3>NVOCC Freight Management</h3><p>22 Prisma models. Container tracking with own carrier adapters (Maersk, MSC direct). Electronic Bill of Lading with blockchain. DCSA v3.0 compliant. Live at freightbox.org.</p></div>
+    <div class="pc"><div class="dm">Por8x + Watch8x + Ship8XOS</div><h3>The 8x Family — Vessel to Shore</h3><p>Ship OS (onboard, offline-first), officer career passport (GREEN/AMBER/RED data taxonomy), shore management (crew, maintenance, compliance). VSK crypto for sign-off wipes.</p></div>
+    <div class="pc"><div class="dm">FR8X</div><h3>Multi-Modal Freight Exchange</h3><p>84 Prisma models. 9 carrier types. Dynamic pricing, backhaul optimization, escrow payments. Road, rail, air, ocean, multimodal. 36 frontend pages.</p></div>
+  </div>
+</div>
+
+<!-- ═══ 5: BEYOND MARITIME ═══ -->
+<div class="slide slide-glow">
+  <div class="si" style="padding-top:2.5rem">
+    <span class="tag">Not Just Maritime</span>
+    <h2>Every Domain Gets the <strong>Same Depth</strong></h2>
+    <div class="teal-bar"></div>
+    <div class="pc"><div class="dm">Compliance</div><h3>ComplyMitra + TradeMitra + LegalMitra</h3><p>461 compliance rules. 35 categories. India tax (GST, TDS, EPF, PT), company law (MCA filing), trade (14 FTA agreements), legal AI. TimescaleDB for rule versioning.</p></div>
+    <div class="pc"><div class="dm">Trading Intelligence</div><h3>Vyomo Algorithm Blackbox</h3><p>NSE market data, genetic algorithm optimization, regime detection, options analytics (Iron Condor, Greeks), paper trading with P&L. Signal confluence engine.</p></div>
+    <div class="pc"><div class="dm">Sustainability</div><h3>CarbonX — EU ETS Compliance</h3><p>Fleet emission tracking, CII rating (A-E), FuelEU Maritime, well-to-wake analysis, EUA allowance management. The compliance layer shipping companies will need by law.</p></div>
+    <div class="pc"><div class="dm">Knowledge</div><h3>GRANTHX + SuperDomain</h3><p>16,000+ rules across 268 apps. Semantic search. SHASTRA (what is true) / YUKTI (how experts reason) / VIVEKA (pre-computed inferences). The knowledge OS underneath everything.</p></div>
+  </div>
+</div>
+
+<!-- ═══ 6: THE PLATFORM LAYER ═══ -->
+<div class="slide slide-dark">
+  <div class="si" style="padding-top:2.5rem">
+    <span class="tag">Platform Architecture</span>
+    <h2>500+ Services Are Not Products. They Are <strong>Primitives.</strong></h2>
+    <div class="teal-bar"></div>
+    <p class="lead">A shipping company doesn't use "service #47." They use a booking system that happens to be composed of 12 services working together — booking, container, tracking, BL, invoice, payment, compliance, notifications, documents, analytics, AI, and auth.</p>
+    <p class="lead">ANKR's 500+ services are the <strong>building blocks</strong>. The products are compositions.</p>
+    <div class="stats stats-4">
+      <div class="stat"><div class="num teal">500+</div><div class="lbl">Service Primitives</div></div>
+      <div class="stat"><div class="num cyan">800+</div><div class="lbl">npm Packages</div></div>
+      <div class="stat"><div class="num purple">16K+</div><div class="lbl">Source Files</div></div>
+      <div class="stat"><div class="num amber">120+</div><div class="lbl">GraphQL Operations (per major service)</div></div>
+    </div>
+    <div class="quote">
+      Every product is a composition. Every composition is discoverable. Every capability is a query, not a meeting.
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 7: ANVILOS ═══ -->
+<div class="slide slide-glow-purple">
+  <div class="si" style="padding-top:2.5rem">
+    <span class="tag">The OS</span>
+    <h2><strong>AnvilOS</strong> — Vibecode Products From Domain Primitives</h2>
+    <div class="teal-bar" style="background:linear-gradient(90deg,var(--purple),var(--blue))"></div>
+    <p class="lead">AnvilOS is the operating system that composes products from ANKR's 500+ services. It doesn't need documentation — it understands what each service can do by reading the code directly.</p>
+    <p class="lead"><strong>Tasher</strong> (the agent) orchestrates. <strong>@ankr/vibecoder</strong> generates. <strong>@ankr/sandbox</strong> validates. The human describes what they want. The platform builds it from existing primitives.</p>
+    <div class="stats stats-2">
+      <div class="stat"><div class="num purple">90%</div><div class="lbl">Of AnvilOS is existing ANKR services — it's glue, not greenfield</div></div>
+      <div class="stat"><div class="num blue">3</div><div class="lbl">Packages: vibecoder + vibecoding-tools + sandbox</div></div>
+    </div>
+    <div class="quote" style="border-color:var(--purple)">
+      The best code is code you don't write. AnvilOS composes from what already exists. 500+ services. 800 packages. The building is done. The orchestration is the product.
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 8: SLM STRATEGY ═══ -->
+<div class="slide slide-dark">
+  <div class="si" style="padding-top:2.5rem">
+    <span class="tag">AI Strategy</span>
+    <h2>SLM = Reasoning. RAG = Knowledge. <strong>Never Train From Scratch.</strong></h2>
+    <div class="teal-bar"></div>
+    <p class="lead">ANKR doesn't fine-tune GPT-4 on maritime data. That's expensive and brittle. Instead:</p>
+    <div class="pc"><div class="dm">Small Language Model (PRATYAKSHA)</div><h3>The Reasoning Engine</h3><p>Runs on vessel edge hardware (16GB). TurboQuant makes KV cache elastic: 16K to 96K context. Handles agentic reasoning, drift correction, and null boundary detection. The brain that THINKS.</p></div>
+    <div class="pc"><div class="dm">RAG via GRANTHX + Forja</div><h3>The Knowledge Layer</h3><p>Facts don't go in the model. Facts go in RAG. 16,000+ rules, searchable in milliseconds. When the SLM needs to know "what's the GST rate for shipping services?" — it queries, doesn't hallucinate.</p></div>
+    <div class="pc"><div class="dm">LoRA Adapters</div><h3>Domain Specialization</h3><p>Behavior goes in LoRA. One adapter per domain. Maritime LoRA knows chartering terminology. Compliance LoRA knows Indian tax law. Switch adapters, switch expertise. No retraining.</p></div>
+    <div class="quote">Facts go in RAG. Behavior goes in LoRA. Reasoning stays in the base model. Never cross the streams.</div>
+  </div>
+</div>
+
+<!-- ═══ 9: LIVE NOW ═══ -->
+<div class="slide slide-glow">
+  <div class="si" style="padding-top:2.5rem">
+    <span class="tag">Live Right Now</span>
+    <h2><strong>265,000+ Vessels.</strong> In the Registry. Own Engine.</h2>
+    <div class="teal-bar"></div>
+    <p class="lead">FreightBox has its own container tracking engine. No third-party dependency. Direct carrier APIs (Maersk, MSC) + AISStream.io for live vessel positions. This is what "domain depth" means in practice — building the data pipeline yourself.</p>
+    <div class="stats stats-3">
+      <div class="stat"><div class="num teal">265K+</div><div class="lbl">Vessels in the registry (AIS)</div></div>
+      <div class="stat"><div class="num cyan">14</div><div class="lbl">Shipping lines auto-detected from container prefix</div></div>
+      <div class="stat"><div class="num green">30</div><div class="lbl">Public-facing services on nginx</div></div>
+    </div>
+    <p class="lead" style="margin-top:1rem"><strong>Domains live today:</strong> freightbox.org &middot; fr8x.org &middot; mari8x.com &middot; complymitra.in &middot; vyomo.in &middot; por8x.com &middot; dodd-erp.org &middot; bharatcrm.org &middot; granthx.in &middot; carbonx.ankr.in &middot; + 20 more</p>
+  </div>
+</div>
+
+<!-- ═══ 10: RESEARCH ═══ -->
+<div class="slide slide-dark">
+  <div class="si" style="padding-top:2.5rem">
+    <span class="tag">Published Research</span>
+    <h2><strong>100+ Papers.</strong> Open IP. Timestamped on Zenodo.</h2>
+    <div class="teal-bar"></div>
+    <p class="lead">Every architectural decision is published with DOI. Not trade secrets — open building blocks. The more we share, the faster the ecosystem grows.</p>
+    <div class="pc"><div class="dm">Claude Code Architecture Study</div><h3>205 design rules extracted from Claude Code's 1,902-file architecture</h3><p>Six-layer recursive descent. 134 EXP rules + 81 formal rules + 10 universal builder tenets. The unconscious DNA of how Claude builds — made explicit, made auditable, transferred to ANKR's 500+ services.</p></div>
+    <div class="pc"><div class="dm">PRAMANA Protocol</div><h3>Self-Verifying Cognition — DOI 10.5281/zenodo.19273330</h3><p>If an AI system cannot verify its own reasoning, it cannot be trusted. Every conclusion traces to evidence, every evidence traces to source. The audit trail for AI decisions.</p></div>
+    <div class="pc"><div class="dm">Bitmask Trust</div><h3>Machine-Provable Knowledge at 200+ Service Scale</h3><p>At 200 services, interpretation equals hallucination. Binary truth: a bit is set or it isn't. Sub-millisecond capability discovery across the entire platform.</p></div>
+  </div>
+</div>
+
+<!-- ═══ 11: THE KNOWLEDGE SYSTEM ═══ -->
+<div class="slide slide-glow-top">
+  <div class="si" style="padding-top:2.5rem">
+    <span class="tag">Three-Layer Knowledge</span>
+    <h2><strong>SHASTRA / YUKTI / VIVEKA</strong> — The AnkrGuru Way</h2>
+    <div class="teal-bar"></div>
+    <p class="lead">Inspired by Indian epistemology. Every domain in ANKR encodes knowledge in three layers:</p>
+    <div class="pc"><div class="dm">Layer A — SHASTRA (What Is True)</div><h3>Statutes, invariants, domain laws</h3><p>"A Bill of Lading must be surrendered before cargo release." "VGM is mandatory before gate-in." "CII rating E triggers operational constraints." These are facts. They don't change with context.</p></div>
+    <div class="pc"><div class="dm">Layer B — YUKTI (How Experts Reason)</div><h3>Decision patterns, heuristics, meta-reasoning</h3><p>"If the charter party has a BIMCO clause and the vessel is CII-D, check FuelEU penalty exposure before accepting." This is how a senior broker thinks. Now codified.</p></div>
+    <div class="pc"><div class="dm">Layer C — VIVEKA (Pre-Computed Inferences)</div><h3>If X then Y — ready-made conclusions</h3><p>"If container free time remaining &le; 3 days AND status is not DELIVERED, THEN flag for D&D risk." No reasoning needed at runtime — the inference is pre-computed.</p></div>
+  </div>
+</div>
+
+<!-- ═══ 12: SELF-DISCOVERING ═══ -->
+<div class="slide slide-dark">
+  <div class="si" style="padding-top:2.5rem">
+    <span class="tag">Self-Discovering Platform</span>
+    <h2>Every Service <strong>Knows Itself</strong></h2>
+    <div class="teal-bar"></div>
+    <p class="lead">ANKR doesn't document services. Services document themselves — from their source code. A daemon (Sarvekshan) reads every file, understands what it does, and maintains a machine-queryable truth layer.</p>
+    <p class="lead">When a new service is created, it's automatically discovered, classified, and made queryable. No forms. No wikis. No manual entry.</p>
+    <div class="stats stats-3">
+      <div class="stat"><div class="num teal">16,305</div><div class="lbl">Source files indexed</div></div>
+      <div class="stat"><div class="num cyan">110+</div><div class="lbl">Domain rules in SuperDomain</div></div>
+      <div class="stat"><div class="num green">18/18</div><div class="lbl">Public services at 100% discovery depth</div></div>
+    </div>
+    <div class="quote">
+      "Which of these 500+ services can create a booking?" — answered in 0.001 seconds. Not by searching docs. By querying a bitmask. A CPU instruction.
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 13: TEAM ═══ -->
+<div class="slide slide-glow">
+  <div class="si" style="padding-top:2.5rem">
+    <span class="tag">The Team</span>
+    <h2>One Founder. <strong>Claude Code.</strong> 500+ Services.</h2>
+    <div class="teal-bar"></div>
+    <p class="lead">Capt. Anil Sharma — 25+ years maritime industry. Master Mariner. Built and sailed ships. Now builds the AI that understands them.</p>
+    <p class="lead">The development methodology: founder domain expertise + Claude Code as co-builder. Every service, every line, every rule — built in conversation. No offshore team. No venture-funded burn rate. Just depth.</p>
+    <div class="quote">
+      "I was more productive at 62 than in my entire prior life. Not because of AI. Because AI finally understood what I was trying to build."
+      <cite>Capt. Anil Sharma, Founder</cite>
+    </div>
+    <p class="lead" style="margin-top:1rem">The 100+ Zenodo papers. The 500+ services. The 461 compliance rules. The 265,000+ vessels. All from this combination: one person who understands the domain + one AI that understands the code.</p>
+  </div>
+</div>
+
+<!-- ═══ 14: CAPP-A(d,i) ═══ -->
+<div class="slide slide-dark">
+  <div class="si" style="padding-top:2.5rem">
+    <span class="tag" style="color:var(--purple)">The Human Index</span>
+    <h2><strong>CAPP-A(d,i)</strong> — Why One Person + AI = 500+ Services</h2>
+    <div class="teal-bar" style="background:linear-gradient(90deg,var(--purple),var(--teal))"></div>
+    <p class="lead">Human performance in the AI age is multiplicative, not additive. One zero collapses everything. The lowest number is the highest leverage.</p>
+    <div style="background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:1.2rem;margin:1rem 0;font-family:var(--mono);font-size:.85rem">
+      <span style="color:var(--muted)">Disruption Velocity =</span><br>
+      &nbsp;&nbsp;<span style="color:var(--cyan)">C</span><span style="color:var(--muted)">uriosity</span> &times;
+      <span style="color:var(--cyan)">A</span><span style="color:var(--muted)">ttitude</span> &times;
+      <span style="color:var(--cyan)">P</span><span style="color:var(--muted)">assion</span> &times;
+      <span style="color:var(--cyan)">P</span><span style="color:var(--muted)">ersistence</span> &times;
+      <span style="color:var(--teal)">A(d)</span><span style="color:var(--muted)">omain</span> &times;
+      <span style="color:var(--teal)">A(e)</span><span style="color:var(--muted)"> AI</span> &times;
+      <span style="color:var(--amber)">Kair</span><span style="color:var(--muted)">OS</span>
+    </div>
+    <div class="stats stats-3" style="margin:1rem 0">
+      <div class="stat"><div class="num purple" style="font-size:1.4rem">10&times;10&times;10&times;10</div><div class="lbl">CAPP — the human engine</div></div>
+      <div class="stat"><div class="num teal" style="font-size:1.4rem">10 &times; 9</div><div class="lbl">A(d) domain &times; A(e) AI<br><span style="font-size:.65rem">25 years sea &times; Claude Code</span></div></div>
+      <div class="stat"><div class="num amber" style="font-size:1.4rem">= 900,000</div><div class="lbl">Human Index: 90/100</div></div>
+    </div>
+    <p class="lead" style="font-size:.85rem">ChatGPT wrapper: A(d)=0 &times; A(e)=8 = <strong>0</strong>. Domain depth or death.<br>Funded startup, no domain: 13,440. Ratio to ANKR: <strong>67:1</strong>.</p>
+    <div class="quote" style="border-color:var(--purple);font-size:.85rem">
+      The domain knowledge TELLS the AI what to build. The AI BUILDS what the domain knowledge dictates. Neither works alone. Together: 900,000.<br>
+      <cite>100+ papers on Zenodo (103 by October 2026) &middot; CAPA framework (2026-03-29) &middot; CAPP-A(d,i) extension (2026-04-03)</cite>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SLIDE 15: THE FRUGAL WAY ═══ -->
+<div class="slide slide-glow-amber">
+  <div class="si" style="display:flex;flex-direction:column;justify-content:center;min-height:75vh;text-align:center">
+    <span class="tag" style="color:var(--amber)">The Frugal Way</span>
+    <h1 style="font-size:clamp(1.8rem,5vw,3.4rem)">500+ AI Services.<br><em>44,000 rupees a month.</em></h1>
+    <div class="teal-bar" style="margin:0 auto 2rem;background:linear-gradient(90deg,var(--amber),var(--teal))"></div>
+    <p class="lead" style="margin:0 auto 1.5rem;max-width:600px">One VM. One founder. One AI co-builder. Twelve business domains. Thirty public services. Nineteen thousand vessels tracked live.</p>
+    <p class="lead" style="margin:0 auto 1.5rem;max-width:600px">Not because we couldn't afford more. Because more wasn't needed.</p>
+    <p class="lead" style="margin:0 auto 2rem;max-width:600px;color:var(--amber);font-weight:600;font-size:1.1rem">When you eliminate everything that isn't essential, what remains is architecture. That's the ANKR way.</p>
+    <div class="stats stats-3" style="max-width:500px;margin:0 auto">
+      <div class="stat"><div class="num amber" style="font-size:1.6rem">&#8377;44,000</div><div class="lbl">Monthly infrastructure</div></div>
+      <div class="stat"><div class="num teal">500+</div><div class="lbl">Services registered</div></div>
+      <div class="stat"><div class="num green">12</div><div class="lbl">Domains deep</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 15: CONTACT ═══ -->
+<div class="slide slide-dark">
+  <div class="si" style="display:flex;flex-direction:column;justify-content:center;min-height:75vh;text-align:center">
+    <span class="tag">Let's Build Together</span>
+    <h1>Domain Depth. <em>AI Platform.</em></h1>
+    <div class="teal-bar" style="margin:0 auto 2rem"></div>
+    <p class="lead" style="margin:0 auto 2rem">ANKR builds the infrastructure for AI-native enterprises. Every service understands its domain. Every domain enriches the platform. The platform creates the next service.</p>
+    <div style="font-size:.9rem;color:var(--muted);line-height:2">
+      <a href="https://ankr.in" style="color:var(--teal);text-decoration:none">ankr.in</a> &middot;
+      <a href="https://freightbox.org" style="color:var(--teal);text-decoration:none">freightbox.org</a> &middot;
+      <a href="https://fr8x.org" style="color:var(--teal);text-decoration:none">fr8x.org</a> &middot;
+      <a href="https://mari8x.com" style="color:var(--teal);text-decoration:none">mari8x.com</a><br>
+      <span style="color:var(--text)">captain at ankr.in</span><br><br>
+      <span style="font-size:.72rem;color:#334155">PowerpBox IT Solutions Pvt Ltd &middot; DPIIT82415 &middot; CIN U72900HR2020PTC086256 &middot; Gurgaon, Haryana</span><br>
+      <span style="font-size:.72rem;color:#334155">Jai Guru Ji</span>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<div id="progress-bar"></div>
+<div id="dots"></div>
+<div class="arrow" id="prev">&larr;</div>
+<div class="arrow" id="next">&rarr;</div>
+<div id="nav">
+  <span class="logo">ANKR</span>
+  <div class="nav-r">
+    <span class="counter" id="counter">1 / 16</span>
+    <a class="nav-cta" id="nav-connect" href="#">Connect</a>
+  </div>
+</div>
+
+<script>
+  const slides=document.querySelectorAll('.slide'),dotsEl=document.getElementById('dots'),counter=document.getElementById('counter'),progressBar=document.getElementById('progress-bar'),prevBtn=document.getElementById('prev'),nextBtn=document.getElementById('next'),navConnect=document.getElementById('nav-connect'),N=slides.length;let cur=0;
+  for(let i=0;i<N;i++){const d=document.createElement('div');d.className='dot'+(i===0?' active':'');d.onclick=()=>goTo(i);dotsEl.appendChild(d)}
+  function goTo(idx){slides[cur].classList.remove('active');slides[cur].classList.add('prev');setTimeout(()=>slides[cur].classList.remove('prev'),500);cur=idx;slides[cur].classList.add('active');dotsEl.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i===cur));counter.textContent=`${cur+1} / ${N}`;progressBar.style.width=`${((cur+1)/N)*100}%`;prevBtn.classList.toggle('disabled',cur===0);nextBtn.classList.toggle('disabled',cur===N-1);navConnect.onclick=cur!==N-1?(e)=>{e.preventDefault();goTo(N-1)}:null}
+  function go(dir){goTo(Math.max(0,Math.min(N-1,cur+dir)))}
+  document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key===' '){e.preventDefault();go(1)}if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();go(-1)}});
+  let tx=0;document.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});document.addEventListener('touchend',e=>{const dx=tx-e.changedTouches[0].clientX;if(Math.abs(dx)>40)go(dx>0?1:-1)});
+  progressBar.style.width=`${(1/N)*100}%`;navConnect.onclick=(e)=>{e.preventDefault();goTo(N-1)};
+</script>
+</body>
+</html>
