@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DP Trust Map and ASOG Cyber Triggers: a worksheet for older DP vessels</title>
+<meta name="description" content="A one-page worksheet for older dynamic positioning vessels: check the FMEA against the vessel as fitted, map which references share a satellite signal, network or power source, and write ASOG triggers as disagreements the crew can see.">
+<style>
+/* VOICE a surveyor's worksheet: plain, ruled, printable, filled in by hand on board
+   COLOUR paper white, black ink, one navy rule colour; ASOG colours only where a level is named
+   TYPE system serif for text, system sans for tables and labels
+   LAYOUT one column, parts A to E in order, blank cells to write in, prints on A4 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15171a);--ink:light-dark(#111,#e9e7e3);--soft:light-dark(#555,#a9a59e);--rule:light-dark(#1f3a5f,#7f9cc2);--line:light-dark(#c9c9c9,#3b3f45);--fill:light-dark(#f6f6f3,#1d2024)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,"Times New Roman",serif}
+main{max-width:980px;margin:0 auto;padding:40px 20px 60px}
+h1{font:700 clamp(26px,3.6vw,36px)/1.15 system-ui,sans-serif;margin:0 0 8px;letter-spacing:-.01em}
+h2{font:700 21px/1.25 system-ui,sans-serif;margin:36px 0 8px;padding-top:10px;border-top:2px solid var(--rule)}
+p{margin:0 0 10px;max-width:72ch}
+.meta{font:14px/1.4 system-ui,sans-serif;color:var(--soft);margin-bottom:22px}
+.lede{font-size:18px}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:14px 0}
+dt{font:700 15px/1.5 system-ui,sans-serif}
+dd{margin:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font:14px/1.4 system-ui,sans-serif;margin:10px 0 8px}
+th,td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:var(--fill);font-weight:700}
+td.blank{min-width:90px;height:34px}
+.note{font-size:15px;color:var(--soft)}
+.lv{font-weight:700;white-space:nowrap}
+.lv-y{color:light-dark(#8a6a00,#e6c04f)}
+.lv-r{color:light-dark(#b3261e,#ff8a80)}
+ol li{margin-bottom:8px;max-width:72ch}
+.changes{font:14px/1.5 system-ui,sans-serif;color:var(--soft);border-top:1px solid var(--line);margin-top:40px;padding-top:12px}
+@media print{body{font-size:12pt}main{padding:0;max-width:none}h2{break-after:avoid}table{break-inside:auto}tr{break-inside:avoid}.noprint{display:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>DP Trust Map and ASOG Cyber Triggers</h1>
+<p class="meta">A worksheet for older DP vessels · version of 10 December 2026 · <a class="noprint" href="javascript:window.print()">print this page</a></p>
+
+<p class="lede">This worksheet records, for one DP vessel, which position and heading references stay trustworthy when the screens disagree. It turns that into ASOG triggers a crew can act on without diagnosing a cyber attack. In the moment the first response to a fault and to interference is the same, so the worksheet is about disagreement between independent references.</p>
+
+<dl>
+<dt>For</dt><dd>DP vessels built before the class cyber rules for new ships (IACS UR E26/E27, ships contracted from 1 July 2024), which often have no written map of shared networks and outside access.</dd>
+<dt>Filled by</dt><dd>The DP FMEA practitioner or surveyor, with the Chief Engineer, a senior DPO and the electro-technical officer on board. One vessel per copy.</dd>
+<dt>When</dt><dd>Before the next annual DP trials, and again after any change to DP hardware, software, network or remote-access arrangements.</dd>
+<dt>Output</dt><dd>Part A2 checks the FMEA against the vessel as fitted; Parts B and C give the trust map; Part D gives the ASOG cyber triggers; Part E gives the scenarios to add to the trials programme.</dd>
+<dt>Not</dt><dd>A penetration test, a class notation, or a replacement for the DP FMEA or for a cyber risk assessment. It is an addendum that asks the FMEA's question about common digital failure.</dd>
+</dl>
+
+<h2>Part A: Vessel and DP system</h2>
+<table>
+<tr><th style="width:45%">Item</th><th>Entry</th></tr>
+<tr><td>Vessel type and year built</td><td class="blank"></td></tr>
+<tr><td>DP class / equipment class</td><td class="blank"></td></tr>
+<tr><td>DP control system make, model, software version</td><td class="blank"></td></tr>
+<tr><td>Date of current DP FMEA and who wrote it</td><td class="blank"></td></tr>
+<tr><td>Date of last annual DP trials</td><td class="blank"></td></tr>
+<tr><td>Cyber notation, if any</td><td class="blank"></td></tr>
+<tr><td>Cyber risk section in the SMS (yes / no, date)</td><td class="blank"></td></tr>
+<tr><td>Who holds the network drawing, and its date</td><td class="blank"></td></tr>
+<tr><td>Filled by, roles, date</td><td class="blank"></td></tr>
+</table>
+
+<h2>Part A2: The FMEA against the vessel as fitted</h2>
+<p>An older vessel's FMEA often describes the DP system as delivered. Refits, sensor replacements and remote-access links added since may not be in it. Walk the vessel with the FMEA drawings and record each difference before filling Parts B and C.</p>
+<div class="scroll"><table>
+<tr><th>What is fitted today</th><th>In the FMEA drawings? (yes / no / different)</th><th>Added or changed when, by whom</th><th>FMEA revision needed?</th></tr>
+<tr><td>DP network switches, routers, firewalls</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td>Links from the DP network to other ship systems</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td>Remote-support or satellite connections to DP equipment</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td>Replaced or added position references and sensors</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td>DP software versions now installed</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+</table></div>
+<p class="note">Any "no" or "different" is a finding for the FMEA owner, whatever Parts B to E show.</p>
+
+<h2>Part B: Trust map</h2>
+<p>One row per DP input. The last column is the point of the exercise: can this input be checked by something that shares none of its digital path? The example entries show the kind expected; replace them with the vessel's own equipment.</p>
+<div class="scroll"><table>
+<tr><th>DP input</th><th>How it measures (physical principle)</th><th>Shares a satellite signal with</th><th>Shares a network switch or link with</th><th>Shares power or time source with</th><th>Independent cross-check the crew can make</th></tr>
+<tr><td>DGNSS 1</td><td>Satellite ranging + correction signal</td><td>DGNSS 2</td><td class="blank"></td><td class="blank"></td><td>Taut wire, HPR, visual bearing and range to the installation</td></tr>
+<tr><td>DGNSS 2</td><td>Satellite ranging + correction signal</td><td>DGNSS 1</td><td class="blank"></td><td class="blank"></td><td>As above</td></tr>
+<tr><td>Hydroacoustic (HPR)</td><td>Acoustic range and bearing to seabed transponder</td><td>None</td><td class="blank"></td><td class="blank"></td><td>Taut wire, visual</td></tr>
+<tr><td>Taut wire</td><td>Mechanical wire angle and length</td><td>None</td><td class="blank"></td><td class="blank"></td><td>Visual, HPR</td></tr>
+<tr><td>Laser / radar relative reference</td><td>Range and bearing to targets on the installation</td><td>None</td><td class="blank"></td><td class="blank"></td><td>Visual, radar on the bridge</td></tr>
+<tr><td>Gyro 1 / 2 / 3</td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td>Magnetic compass, visual heading on a fixed mark</td></tr>
+<tr><td>MRU 1 / 2</td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td>Wind sensors</td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td>Observation on deck, met report</td></tr>
+<tr><td>Thruster feedback (pitch, rpm, azimuth)</td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td>Local indication in the thruster room</td></tr>
+</table></div>
+<p class="note">Where two inputs share an entry in columns 3 to 5, they can fail together. A DP system that votes between them may then agree with itself while both are wrong.</p>
+
+<h2>Part C: Common points and ways in</h2>
+<p>Each row is a place where one digital failure or one intrusion could reach both sides of the redundancy at once. Note whether the FMEA already treats it as a single point, and whether the separate cyber risk assessment covers it.</p>
+<div class="scroll"><table>
+<tr><th>Common point or way in</th><th>Present on board (where, which equipment)</th><th>Reaches which DP inputs or controllers</th><th>Treated in the FMEA?</th><th>Who controls it, and how is use logged</th><th>In the separate cyber risk assessment?</th></tr>
+<tr><td>DP network switches and links between redundancy groups</td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td>Shared GNSS antenna, splitter or correction-signal receiver</td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td>Time source (GNSS time, NTP server)</td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td>UPS and power to DP controllers and network</td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td>Vendor remote-support connection (satellite link, VPN, modem)</td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td>USB ports and service laptops on DP consoles</td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td>Software update and configuration change procedure</td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td>Links from the DP network to the office network, power management or other ship systems</td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td>Same software, operating system or firmware version on both redundancy groups</td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td>Same passwords, accounts or engineering workstation used for both redundancy groups</td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+</table></div>
+<p class="note">A row with an entry in the second column and "no" in the fourth is a finding for the FMEA owner. A "no" in the last column is a finding for whoever owns the vessel's cyber risk assessment: the FMEA and that assessment should cover the same list.</p>
+<p class="note">Physically separate networks are not proof against a common compromise. The last two rows can reach both groups even when no cable joins them, so a failure-based FMEA may not list them as single points.</p>
+
+<h2>Part D: ASOG cyber triggers</h2>
+<p>These rows sit beside the vessel's existing ASOG and use its colours. Each trigger is a disagreement the crew can see, not a judgement that an attack is under way. The levels and actions below are a starting point; the Master and the DP FMEA owner set the final ones for the vessel and the activity.</p>
+<div class="scroll"><table>
+<tr><th>Observation (what the crew sees)</th><th>Suggested level</th><th>First action</th></tr>
+<tr><td>Two references that share a satellite signal agree with each other but disagree with an independent one (taut wire, HPR, visual) beyond the set limit</td><td class="lv lv-y">Yellow</td><td>Deselect the shared pair, hold on the independent reference, inform the installation</td></tr>
+<tr><td>Position or heading moves on screen while the vessel holds steady by visual check, or the reverse</td><td class="lv lv-y">Yellow</td><td>Visual check by a second person, prepare manual control</td></tr>
+<tr><td>A sensor value stays perfectly constant where it normally varies (frozen at a plausible value)</td><td class="lv">Advisory</td><td>Compare with its pair and with local indication</td></tr>
+<tr><td>An alarm clears itself with no action and no change in the condition</td><td class="lv">Advisory</td><td>Log it, check the alarm history, inform the Chief Engineer</td></tr>
+<tr><td>Thruster feedback on the console disagrees with local indication in the thruster room</td><td class="lv lv-y">Yellow</td><td>Treat the console value as unreliable for that thruster</td></tr>
+<tr><td>Console, network or controller behaviour changes after a remote-support session, update or USB use</td><td class="lv">Advisory</td><td>Check the change was planned and logged; if not, inform the Master</td></tr>
+<tr><td>More than one redundancy group shows the same unexplained fault at the same time</td><td class="lv lv-r">Red</td><td>Stop the activity, move to safe distance, manual control as per ASOG</td></tr>
+</table></div>
+<p class="note">After any trigger, keep the recorded sensor data and the alarm log unchanged for the investigation, whatever the cause turns out to be.</p>
+
+<h2>Part E: Scenarios for the annual DP trials</h2>
+<p>Each scenario is run in open water, away from any installation, with the vessel's DP vendor or FMEA practitioner present. They test whether the triggers in Part D are seen and acted on, not whether the system can be broken. Agree the method with the vendor before the trials; some may need a simulator or a test mode rather than the live system.</p>
+<ol>
+<li><b>Loss of both satellite references together.</b> Both DGNSS deselected or masked at the same moment. Expected: the DP holds on the remaining references; the crew identifies which references are left.</li>
+<li><b>A satellite reference that drifts slowly.</b> A gradual offset on one or both DGNSS, if the vendor can simulate it. Expected: the crew sees the disagreement with the independent reference before the vessel moves beyond the set limit.</li>
+<li><b>A frozen sensor value.</b> One gyro or MRU held at its last value. Expected: the frozen value is noticed by the system or the crew within the time set in Part D.</li>
+<li><b>Loss of a network link between redundancy groups.</b> Expected: each group keeps running on its own; the result is written into the FMEA as a tested common point.</li>
+<li><b>Console versus local indication.</b> A thruster's console feedback compared with local reading during a manoeuvre. Expected: the crew can read local indication and knows who goes to read it.</li>
+<li><b>Remote-access check.</b> Confirm with the vendor that remote support cannot connect during the trials without the Master's approval. Expected: a written statement of how remote access is opened, closed and logged.</li>
+</ol>
+<p class="note">Record for each: date, who ran it, what the crew saw, time to first action, and any change made to the ASOG or the FMEA as a result.</p>
+
+<h2>Limits and sign-off</h2>
+<p>This check shows where the redundancy can fail together and gives the crew rules for when the screens disagree. It does not show that the DP software is free of faults or intrusion, and it does not replace class surveys, the DP FMEA or the company's cyber risk management under its SMS. A clean result holds only for the equipment and arrangements on the date of the check.</p>
+<table>
+<tr><th>Role</th><th>Name</th><th>Date</th><th>Signature</th></tr>
+<tr><td>Master</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td>Chief Engineer</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td>Senior DPO</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td>DP FMEA owner / surveyor</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+</table>
+<p class="note">Open question for reviewers: which entries in Part D would you change for a construction or diving vessel compared with a supply vessel?</p>
+
+<div class="changes">
+<p><b>Changes</b></p>
+<p>10 Dec 2026: first version. Free to use and adapt; no warranty. Comments welcome at captain@ankr.in.</p>
+<p>Published by ANKR Labs, ankr.in.</p>
+</div>
+</main>
+</body>
+</html>
